@@ -136,3 +136,20 @@ python3 -m coverage report --sort=cover | tail -1
 未测量（明确写清，不猜）：GPU/DDP/NCCL 实机路径（共享机禁 GPU 重活）、`verify_all.ps1` 的 59 项（PowerShell，Linux 无）、`m3_mpc_eval.py` 真实数据评测（无数据）、`elastic_data_cursor_ledger` 多进程争用（需长跑）。
 
 **一句话：最值得先做的是第 3.1 节的 `pipefail`——它已经修好，因为在这之前本仓的验收目标可以在一条检查都没跑的情况下返回 0。**
+
+## 落地记录（本地 commit，未 push）
+
+- 本地 commit：`cc71656`（`fix(ci): 离线契约脚本 fail-closed（bash + pipefail），并登记五问 full 级审计`）。
+- 提交内容：`scripts/run_offline_chaos_contract.sh`（shebang `sh`→`bash`、`set -eu`→`set -euo pipefail`，共 2 行）、本报告；未动任何业务模块。
+- 修后复跑原文（两向均实测）：
+  ```
+  $ env -i PATH=/usr/bin:/bin HOME=/tmp ARTIFACT_DIR=/tmp/fq/art4 bash scripts/run_offline_chaos_contract.sh; echo $?
+  scripts/run_offline_chaos_contract.sh: line 8: python: command not found
+  127                                             ← 修前同一命令返回 0 且 11/12 产物为空
+  $ PATH=/tmp/fq/bin:$PATH ARTIFACT_DIR=/tmp/fq/art3 bash scripts/run_offline_chaos_contract.sh; echo $?
+  0                                               ← 14 个产物全非空
+  $ PATH=/tmp/fq/bin:$PATH make eval; echo $?
+  0
+  $ python3 -m pytest test_*.py tests/ -q
+  19 passed in 4.81s
+  ```
