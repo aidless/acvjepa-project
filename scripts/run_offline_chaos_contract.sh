@@ -1,6 +1,6 @@
-#!/usr/bin/env sh
+#!/usr/bin/env bash
 # Offline logical contract only: no cluster, network, RDMA, KV, or deployment operation.
-set -eu
+set -euo pipefail
 
 ARTIFACT_DIR="${ARTIFACT_DIR:-/tmp/artifacts}"
 mkdir -p "$ARTIFACT_DIR"
