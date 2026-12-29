@@ -1,0 +1,331 @@
+{
+  "meta": {
+    "data_source": "built_in_synthetic_fixture",
+    "synthetic": true,
+    "experiment_kind": "p9_real_stream_gate",
+    "closed_loop": false,
+    "n_records": 188,
+    "n_dropped": 0,
+    "vector_dims": [
+      8
+    ],
+    "role_rows": {
+      "source_train": 40,
+      "source_cal": 40,
+      "target_stream": 72,
+      "target_eval": 36
+    },
+    "role_trajectories": {
+      "source_train": 4,
+      "source_cal": 4,
+      "target_stream": 6,
+      "target_eval": 3
+    },
+    "action_vocabulary": [
+      "click",
+      "scroll",
+      "search",
+      "submit"
+    ],
+    "unseen_by_role": {
+      "source_train": {
+        "rows": 40,
+        "unseen_action_rows": 0,
+        "unseen_action_ratio": 0.0
+      },
+      "source_cal": {
+        "rows": 40,
+        "unseen_action_rows": 0,
+        "unseen_action_ratio": 0.0
+      },
+      "target_stream": {
+        "rows": 72,
+        "unseen_action_rows": 0,
+        "unseen_action_ratio": 0.0
+      },
+      "target_eval": {
+        "rows": 36,
+        "unseen_action_rows": 0,
+        "unseen_action_ratio": 0.0
+      }
+    },
+    "config_source": "default_thresholds",
+    "timestamp": "20261229-115703"
+  },
+  "config": {
+    "warmup": 20,
+    "ridge_alpha": 1.0,
+    "bootstrap": 500,
+    "seed": 0,
+    "min_rows_source_train": 20,
+    "min_rows_source_cal": 10,
+    "min_rows_target_stream": 20,
+    "min_rows_target_eval": 10,
+    "min_trajectories_source_train": 1,
+    "min_trajectories_source_cal": 1,
+    "min_trajectories_target_stream": 2,
+    "min_trajectories_target_eval": 2,
+    "max_unseen_action_ratio": 0.1,
+    "min_ood_auroc": 0.7,
+    "min_target_flag_rate": 0.5
+  },
+  "threshold_note": "默认 min_rows / min_trajectories / min_ood_auroc / min_target_flag_rate 均为教学或 CI 占位阈值，需按真实数据与任务校准；通过合成 fixture 只证明管线可运行，不构成真实环境证据。",
+  "checks": [
+    {
+      "id": "data.roles",
+      "name": "四类角色齐全（source_train / source_cal / target_stream / target_eval）",
+      "status": "PASS",
+      "severity": "BLOCK",
+      "measured": {
+        "role_counts": {
+          "source_train": 40,
+          "source_cal": 40,
+          "target_stream": 72,
+          "target_eval": 36
+        },
+        "missing_roles": []
+      },
+      "threshold": "每类角色至少 1 条有效记录",
+      "evidence": "四类角色均有有效记录。",
+      "remediation": "—"
+    },
+    {
+      "id": "data.invalid_rows",
+      "name": "无效行显式记录（不静默丢弃）",
+      "status": "PASS",
+      "severity": "WARN",
+      "measured": {
+        "n_dropped": 0,
+        "samples": [],
+        "reasons": {}
+      },
+      "threshold": "0 条无效行",
+      "evidence": "没有无效行。",
+      "remediation": "—"
+    },
+    {
+      "id": "data.dimension_consistent",
+      "name": "向量维度一致（且 state 与 next_state 同维）",
+      "status": "PASS",
+      "severity": "BLOCK",
+      "measured": {
+        "vector_dims": [
+          8
+        ]
+      },
+      "threshold": "恰好 1 个向量维度",
+      "evidence": "检测到维度 [8]。",
+      "remediation": "—"
+    },
+    {
+      "id": "data.duplicate_step_keys",
+      "name": "同一角色内 (trajectory_id, step) 不重复",
+      "status": "PASS",
+      "severity": "BLOCK",
+      "measured": {
+        "n_duplicates": 0,
+        "samples": []
+      },
+      "threshold": "0 个重复键",
+      "evidence": "无重复步骤键。",
+      "remediation": "—"
+    },
+    {
+      "id": "data.step_order",
+      "name": "轨迹内输入步骤递增（评估前按 step 排序）",
+      "status": "PASS",
+      "severity": "WARN",
+      "measured": {
+        "n_unordered_trajectories": 0,
+        "samples": []
+      },
+      "threshold": "每条轨迹输入顺序严格递增",
+      "evidence": "所有轨迹步序递增。",
+      "remediation": "—"
+    },
+    {
+      "id": "data.split_leakage",
+      "name": "源/目标与训练/校准/评估轨迹不重叠，源/目标环境 id 不重叠",
+      "status": "PASS",
+      "severity": "BLOCK",
+      "measured": {
+        "trajectory_overlap": {},
+        "environment_overlap": []
+      },
+      "threshold": "所有交集为空",
+      "evidence": "无轨迹或环境重叠。",
+      "remediation": "—"
+    },
+    {
+      "id": "data.sample_size",
+      "name": "各角色行数与轨迹数达到最低要求",
+      "status": "PASS",
+      "severity": "WARN",
+      "measured": {
+        "role_rows": {
+          "source_train": 40,
+          "source_cal": 40,
+          "target_stream": 72,
+          "target_eval": 36
+        },
+        "role_trajectories": {
+          "source_train": 4,
+          "source_cal": 4,
+          "target_stream": 6,
+          "target_eval": 3
+        },
+        "failures": []
+      },
+      "threshold": {
+        "min_rows_source_train": 20,
+        "min_rows_source_cal": 10,
+        "min_rows_target_stream": 20,
+        "min_rows_target_eval": 10,
+        "min_trajectories_source_train": 1,
+        "min_trajectories_source_cal": 1,
+        "min_trajectories_target_stream": 2,
+        "min_trajectories_target_eval": 2
+      },
+      "evidence": "各角色样本量达标。",
+      "remediation": "—"
+    },
+    {
+      "id": "data.unseen_actions",
+      "name": "动作词表仅来自 source_train；未见动作比例受限",
+      "status": "PASS",
+      "severity": "WARN",
+      "measured": {
+        "vocabulary_size": 4,
+        "by_role": {
+          "source_train": {
+            "rows": 40,
+            "unseen_action_rows": 0,
+            "unseen_action_ratio": 0.0
+          },
+          "source_cal": {
+            "rows": 40,
+            "unseen_action_rows": 0,
+            "unseen_action_ratio": 0.0
+          },
+          "target_stream": {
+            "rows": 72,
+            "unseen_action_rows": 0,
+            "unseen_action_ratio": 0.0
+          },
+          "target_eval": {
+            "rows": 36,
+            "unseen_action_rows": 0,
+            "unseen_action_ratio": 0.0
+          }
+        },
+        "over_threshold": {}
+      },
+      "threshold": "每类角色 unseen_action_ratio <= 0.1",
+      "evidence": "各角色未见动作比例均未超阈值。",
+      "remediation": "—"
+    },
+    {
+      "id": "eval.ttt_improvement",
+      "name": "target_stream 上 TTT 是否降低误差",
+      "status": "PASS",
+      "severity": "GATE",
+      "measured": {
+        "n_stream": 72,
+        "n_tail": 52,
+        "n_tail_groups": 5,
+        "frozen_mse_tail": 0.12129811936877297,
+        "ttt_mse_tail": 0.04209148496965706,
+        "ttt_minus_frozen": {
+          "diff": -0.07920663439911588,
+          "ci95_low": -0.08954338520404034,
+          "ci95_high": -0.06862740866145711,
+          "resamples": 500,
+          "unit": "group"
+        }
+      },
+      "threshold": "配对 bootstrap 95% CI 上界 < 0",
+      "evidence": "tail 52 行；frozen=0.1213, TTT=0.0421, diff 95% CI=[-0.0895, -0.0686]",
+      "remediation": "—"
+    },
+    {
+      "id": "eval.ood_separation",
+      "name": "OOD 残差门禁是否分开源校准流与目标流",
+      "status": "PASS",
+      "severity": "GATE",
+      "measured": {
+        "auroc": 0.996875,
+        "source_flag_rate": 0.05,
+        "target_flag_rate": 1.0,
+        "threshold": 0.04172623827529081
+      },
+      "threshold": {
+        "min_ood_auroc": 0.7,
+        "min_target_flag_rate": 0.5
+      },
+      "evidence": "AUROC=0.9969, source_flag=0.0500, target_flag=1.0000",
+      "remediation": "—"
+    },
+    {
+      "id": "eval.target_eval_adaptation",
+      "name": "适应后模型在 target_eval 上是否保持优势",
+      "status": "PASS",
+      "severity": "GATE",
+      "measured": {
+        "n_rows": 36,
+        "n_trajectories": 3,
+        "frozen_mse": 0.11828912748303215,
+        "adapted_mse": 0.026246265737721108,
+        "adapted_minus_frozen": {
+          "diff": -0.09204286174531105,
+          "ci95_low": -0.09672958593096756,
+          "ci95_high": -0.08964790228574677,
+          "resamples": 500,
+          "unit": "group"
+        }
+      },
+      "threshold": "配对 bootstrap 95% CI 上界 < 0",
+      "evidence": "n=36, frozen=0.1183, adapted=0.0262, diff 95% CI=[-0.0967, -0.0896]",
+      "remediation": "—"
+    }
+  ],
+  "metrics": {
+    "action_space_size": 4,
+    "source_cal_residual": {
+      "n": 40,
+      "mean": 0.0178292114229887,
+      "threshold_p95": 0.04172623827529081
+    },
+    "ood": {
+      "auroc": 0.996875,
+      "threshold_p95_source": 0.04172623827529081,
+      "source_flag_rate": 0.05,
+      "target_flag_rate": 1.0,
+      "source_residual_mean": 0.0178292114229887,
+      "target_residual_mean": 0.12266011998156465
+    },
+    "ttt_stream": {
+      "frozen_mse_all": 0.12266011998156465,
+      "ttt_mse_all": 0.05688878704619977,
+      "n_tail": 52,
+      "n_tail_groups": 5,
+      "frozen_mse_tail": 0.12129811936877297,
+      "ttt_mse_tail": 0.04209148496965706,
+      "ttt_minus_frozen": {
+        "diff": -0.07920663439911588,
+        "ci95_low": -0.08954338520404034,
+        "ci95_high": -0.06862740866145711,
+        "resamples": 500,
+        "unit": "group"
+      }
+    },
+    "target_eval": {
+      "n_rows": 36,
+      "frozen_mse": 0.11828912748303215,
+      "adapted_mse": 0.026246265737721108,
+      "frozen_cosine": 0.8313407558604695,
+      "adapted_cosine": 0.973061898421668
+    }
+  },
+  "overall_status": "PASS",
+  "exit_code": 0
+}

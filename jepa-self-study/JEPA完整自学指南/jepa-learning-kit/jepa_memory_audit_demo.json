@@ -1,0 +1,133 @@
+{
+  "n_total": 1006,
+  "n_train": 805,
+  "n_test": 201,
+  "dim": 1024,
+  "split": "random_pair",
+  "test_ratio": 0.2,
+  "seed": 42,
+  "knn_k": 10,
+  "ridge_alpha": 1.0,
+  "raw_space": {
+    "identity": {
+      "cos_mean": 0.6818485924238576,
+      "cos_std": 0.014765648837588774,
+      "variance_ratio": 1.0041112248621669,
+      "hit_rate_cos_gt_0_8": 0.0,
+      "hit_at_5": 0.029850746268656716,
+      "bootstrap_minus_global_mean": {
+        "diff": -0.14238516538435678,
+        "ci95_low": -0.14420884662583028,
+        "ci95_high": -0.14063222737953804,
+        "resamples": 1000,
+        "unit": "pair"
+      }
+    },
+    "global_mean": {
+      "cos_mean": 0.8242337578082143,
+      "cos_std": 0.007417824299451366,
+      "variance_ratio": 0.6807833361836587,
+      "hit_rate_cos_gt_0_8": 0.9950248756218906,
+      "hit_at_5": 0.024875621890547265,
+      "bootstrap_minus_global_mean": {
+        "diff": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "resamples": 1000,
+        "unit": "pair"
+      }
+    },
+    "source_knn_mean": {
+      "cos_mean": 0.8055677455961446,
+      "cos_std": 0.008248008858031196,
+      "variance_ratio": 0.7145043883255288,
+      "hit_rate_cos_gt_0_8": 0.746268656716418,
+      "hit_at_5": 0.01990049751243781,
+      "bootstrap_minus_global_mean": {
+        "diff": -0.018666012212069687,
+        "ci95_low": -0.019173171476439144,
+        "ci95_high": -0.01817375769394754,
+        "resamples": 1000,
+        "unit": "pair"
+      }
+    },
+    "ridge": {
+      "cos_mean": 0.7986659003688369,
+      "cos_std": 0.009079315960416348,
+      "variance_ratio": 0.7265246898727822,
+      "hit_rate_cos_gt_0_8": 0.44776119402985076,
+      "hit_at_5": 0.029850746268656716,
+      "bootstrap_minus_global_mean": {
+        "diff": -0.02556785743937748,
+        "ci95_low": -0.026290696623636523,
+        "ci95_high": -0.024890945408915427,
+        "resamples": 1000,
+        "unit": "pair"
+      }
+    }
+  },
+  "standardized_space": {
+    "identity": {
+      "cos_mean": 0.0056038365696733745,
+      "cos_std": 0.03133846251690657,
+      "variance_ratio": 0.9996910203604749,
+      "hit_rate_cos_gt_0_8": 0.0,
+      "hit_at_5": 0.03482587064676617,
+      "bootstrap_minus_global_mean": {
+        "diff": 0.005598985029351725,
+        "ci95_low": 0.0014653778841088514,
+        "ci95_high": 0.00973694110458816,
+        "resamples": 1000,
+        "unit": "pair"
+      }
+    },
+    "global_mean": {
+      "cos_mean": 4.851540321650409e-06,
+      "cos_std": 0.001007533525565165,
+      "variance_ratio": 1.2635358723275561e-30,
+      "hit_rate_cos_gt_0_8": 0.0,
+      "hit_at_5": 0.024875621890547265,
+      "bootstrap_minus_global_mean": {
+        "diff": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "resamples": 1000,
+        "unit": "pair"
+      }
+    },
+    "source_knn_mean": {
+      "cos_mean": -0.0024090779944990716,
+      "cos_std": 0.030376443150798287,
+      "variance_ratio": 0.09831416718428639,
+      "hit_rate_cos_gt_0_8": 0.0,
+      "hit_at_5": 0.01990049751243781,
+      "bootstrap_minus_global_mean": {
+        "diff": -0.002413929534820721,
+        "ci95_low": -0.006686370506986923,
+        "ci95_high": 0.0018995304089096134,
+        "resamples": 1000,
+        "unit": "pair"
+      }
+    },
+    "ridge": {
+      "cos_mean": -0.0018108650680252337,
+      "cos_std": 0.03142138956445968,
+      "variance_ratio": 3.5493847252667936,
+      "hit_rate_cos_gt_0_8": 0.0,
+      "hit_at_5": 0.029850746268656716,
+      "bootstrap_minus_global_mean": {
+        "diff": -0.0018157166083468844,
+        "ci95_low": -0.006317921043434726,
+        "ci95_high": 0.002735533687799286,
+        "resamples": 1000,
+        "unit": "pair"
+      }
+    }
+  },
+  "notes": [
+    "Cosine and variance ratios are process metrics; downstream hit@k/task success are primary.",
+    "Pair bootstrap assumes independent rows; use group bootstrap for user/session/node clusters.",
+    "A predictor below global/source-conditional mean should not be shipped as a retrieval signal.",
+    "This script does not implement JEPA training, EMA target encoders, SIGReg, or action conditioning."
+  ]
+}
