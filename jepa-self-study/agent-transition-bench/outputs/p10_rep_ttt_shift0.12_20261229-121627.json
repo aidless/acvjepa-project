@@ -1,0 +1,878 @@
+{
+  "config": {
+    "package_version": "0.1.0",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "dim": 8,
+    "n_actions": 5,
+    "source_envs": 4,
+    "source_n": 150,
+    "source_eval_n": 100,
+    "source_var": 0.12,
+    "shift": 0.12,
+    "trajectories": 40,
+    "horizon": 20,
+    "warmup": 20,
+    "eval_trajectories": 20,
+    "ridge_alpha": 1.0,
+    "noise": 0.05,
+    "bootstrap": 500,
+    "block_size": 25,
+    "rollout_horizon": 4,
+    "o_dim": 32,
+    "obs_noise": 0.1,
+    "z_dim": 8,
+    "rep_hidden": 32,
+    "rep_steps": 400,
+    "rep_batch": 64,
+    "rep_lr": 0.005,
+    "ema_tau": 0.99,
+    "rep_ttt_lr": 0.01,
+    "direct_hidden": 32,
+    "direct_steps": 400,
+    "direct_batch": 64,
+    "direct_lr": 0.02,
+    "direct_ttt_lr": 0.01,
+    "grad_clip": 5.0,
+    "decoder_alpha": 0.01,
+    "experiment_kind": "synthetic_dynamics_shift_representation_ttt",
+    "closed_loop": false,
+    "semantics": "Offline synthetic transition prediction from noisy observations. P10 encoder/target encoder are trained on source latent prediction; target TTT updates the predictor readout (primary) or the whole predictor (secondary) against the frozen target encoder's next-observation embedding. A ridge decoder maps embeddings to observations for the common observation-space metric. No reward, no action selection, no execution.",
+    "elapsed_seconds": 2.094
+  },
+  "aggregate": {
+    "one_step_latent": {
+      "rep_frozen": {
+        "mse": {
+          "mean": 0.024672455283934386,
+          "std": 0.001550575131490575
+        },
+        "mse_tail": {
+          "mean": 0.024689890955466653,
+          "std": 0.001607468425133083
+        },
+        "cosine": {
+          "mean": 0.818387861360384,
+          "std": 0.04555308299022798
+        },
+        "cosine_tail": {
+          "mean": 0.8185541675232384,
+          "std": 0.045496171717919476
+        }
+      },
+      "rep_readout_ttt": {
+        "mse": {
+          "mean": 0.024782592668592424,
+          "std": 0.001695630442448798
+        },
+        "mse_tail": {
+          "mean": 0.024678289660676426,
+          "std": 0.001734245180982451
+        },
+        "cosine": {
+          "mean": 0.8292652020127484,
+          "std": 0.03916856024609914
+        },
+        "cosine_tail": {
+          "mean": 0.8307425944104514,
+          "std": 0.03827859085087088
+        }
+      },
+      "rep_predictor_ttt": {
+        "mse": {
+          "mean": 0.024751630828878636,
+          "std": 0.0017502822506533957
+        },
+        "mse_tail": {
+          "mean": 0.024564614900919858,
+          "std": 0.0017604710492365942
+        },
+        "cosine": {
+          "mean": 0.8316733273989012,
+          "std": 0.03732433927025739
+        },
+        "cosine_tail": {
+          "mean": 0.8337021742958587,
+          "std": 0.03645782909005939
+        }
+      }
+    },
+    "one_step_obs": {
+      "rep_frozen": {
+        "mse": {
+          "mean": 0.09397063924354766,
+          "std": 0.018218457395434134
+        },
+        "mse_tail": {
+          "mean": 0.09380792100227675,
+          "std": 0.018119886209438114
+        },
+        "cosine": {
+          "mean": 0.7663593604530616,
+          "std": 0.03821685862051964
+        },
+        "cosine_tail": {
+          "mean": 0.7664281929908501,
+          "std": 0.03934584159074539
+        }
+      },
+      "rep_readout_ttt": {
+        "mse": {
+          "mean": 0.09700368626390944,
+          "std": 0.021266260261383108
+        },
+        "mse_tail": {
+          "mean": 0.09648817931210482,
+          "std": 0.020749653913973907
+        },
+        "cosine": {
+          "mean": 0.7713537039230453,
+          "std": 0.02205623798289049
+        },
+        "cosine_tail": {
+          "mean": 0.7724352830099808,
+          "std": 0.022609556508327387
+        }
+      },
+      "rep_predictor_ttt": {
+        "mse": {
+          "mean": 0.09915641802703253,
+          "std": 0.02224424791664032
+        },
+        "mse_tail": {
+          "mean": 0.09843602298471868,
+          "std": 0.02152005056418077
+        },
+        "cosine": {
+          "mean": 0.7679535692742262,
+          "std": 0.02266988087395972
+        },
+        "cosine_tail": {
+          "mean": 0.7693609258049527,
+          "std": 0.023732104297600073
+        }
+      },
+      "direct_obs_frozen": {
+        "mse": {
+          "mean": 0.028178276398191898,
+          "std": 0.00267845720766011
+        },
+        "mse_tail": {
+          "mean": 0.02823262327016805,
+          "std": 0.0027229591061089177
+        },
+        "cosine": {
+          "mean": 0.9315630833107074,
+          "std": 0.028920813263086872
+        },
+        "cosine_tail": {
+          "mean": 0.931337999255452,
+          "std": 0.029233273458985347
+        }
+      },
+      "direct_obs_ttt": {
+        "mse": {
+          "mean": 0.03605337943561624,
+          "std": 0.0028747774350587935
+        },
+        "mse_tail": {
+          "mean": 0.03573561699457521,
+          "std": 0.002886157977284954
+        },
+        "cosine": {
+          "mean": 0.9214613847314574,
+          "std": 0.018421465888925296
+        },
+        "cosine_tail": {
+          "mean": 0.9220163779448264,
+          "std": 0.018545173889865808
+        }
+      }
+    },
+    "paired": {
+      "rep_readout_ttt_minus_rep_frozen_latent": {
+        "diff": {
+          "mean": -1.160129479022753e-05,
+          "std": 0.0020668028016394904
+        },
+        "n_seeds_ci95_high_below_zero": 1,
+        "n_seeds": 5
+      },
+      "rep_predictor_ttt_minus_rep_frozen_latent": {
+        "diff": {
+          "mean": -0.00012527605454679293,
+          "std": 0.0020844133626047577
+        },
+        "n_seeds_ci95_high_below_zero": 1,
+        "n_seeds": 5
+      },
+      "rep_readout_ttt_minus_rep_frozen_obs": {
+        "diff": {
+          "mean": 0.0026802583098280795,
+          "std": 0.006971808016794939
+        },
+        "n_seeds_ci95_high_below_zero": 1,
+        "n_seeds": 5
+      },
+      "rep_predictor_ttt_minus_rep_frozen_obs": {
+        "diff": {
+          "mean": 0.00462810198244195,
+          "std": 0.007631913265277724
+        },
+        "n_seeds_ci95_high_below_zero": 1,
+        "n_seeds": 5
+      },
+      "direct_obs_ttt_minus_direct_obs_frozen": {
+        "diff": {
+          "mean": 0.007502993724407163,
+          "std": 0.004520986417544024
+        },
+        "n_seeds_ci95_high_below_zero": 0,
+        "n_seeds": 5
+      },
+      "rep_readout_ttt_minus_direct_obs_ttt": {
+        "diff": {
+          "mean": 0.06075256231752961,
+          "std": 0.018989503783501716
+        },
+        "n_seeds_ci95_high_below_zero": 0,
+        "n_seeds": 5
+      },
+      "rep_predictor_ttt_minus_direct_obs_ttt": {
+        "diff": {
+          "mean": 0.06270040599014348,
+          "std": 0.01979108834016078
+        },
+        "n_seeds_ci95_high_below_zero": 0,
+        "n_seeds": 5
+      }
+    },
+    "source_diagnostics": {
+      "source_eval_latent_mse": {
+        "mean": 0.025317435441988688,
+        "std": 0.001571655849436414
+      },
+      "source_eval_decode_mse": {
+        "mean": 0.11222756760847914,
+        "std": 0.021491049425101667
+      },
+      "probe_r2": {
+        "mean": 0.6180385058884106,
+        "std": 0.034676427725641584
+      },
+      "rep_loss_tail": {
+        "mean": 0.021106063133358534,
+        "std": 0.0013106799858175985
+      },
+      "rep_loss_head": {
+        "mean": 0.3347334706524164,
+        "std": 0.02613790162287722
+      }
+    },
+    "counts": {
+      "n_source_rows": 600,
+      "n_target_rows": 800
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 42,
+      "n_source_rows": 600,
+      "n_target_rows": 800,
+      "source_diagnostics": {
+        "source_eval_latent_mse": 0.023708962044794123,
+        "source_eval_decode_mse": 0.09491784495918519,
+        "probe_r2": 0.6370016199547838,
+        "rep_loss_tail": 0.01990969139076971,
+        "rep_loss_head": 0.3078102761160462
+      },
+      "one_step_latent": {
+        "rep_frozen": {
+          "mse": 0.02539488420516729,
+          "mse_tail": 0.025373563405981476,
+          "cosine": 0.7339307482094253,
+          "cosine_tail": 0.7333978963148398
+        },
+        "rep_readout_ttt": {
+          "mse": 0.022831598582351936,
+          "mse_tail": 0.022654780856204614,
+          "cosine": 0.7778072535812944,
+          "cosine_tail": 0.7795043515263488
+        },
+        "rep_predictor_ttt": {
+          "mse": 0.022385288385284453,
+          "mse_tail": 0.02215870353237268,
+          "cosine": 0.7830170982882152,
+          "cosine_tail": 0.7851104060328528
+        }
+      },
+      "one_step_obs": {
+        "rep_frozen": {
+          "mse": 0.07126967290618477,
+          "mse_tail": 0.07163232580886944,
+          "cosine": 0.6952627605376912,
+          "cosine_tail": 0.6925680018930659
+        },
+        "rep_readout_ttt": {
+          "mse": 0.06403752179861417,
+          "mse_tail": 0.06417251103988449,
+          "cosine": 0.7581839624556068,
+          "cosine_tail": 0.7570280969180245
+        },
+        "rep_predictor_ttt": {
+          "mse": 0.06402423258854543,
+          "mse_tail": 0.06404659214395328,
+          "cosine": 0.7526171023752375,
+          "cosine_tail": 0.7517551201351897
+        },
+        "direct_obs_frozen": {
+          "mse": 0.031850976564714785,
+          "mse_tail": 0.03198917078972377,
+          "cosine": 0.8764119833625201,
+          "cosine_tail": 0.8755600321165488
+        },
+        "direct_obs_ttt": {
+          "mse": 0.0349784985286028,
+          "mse_tail": 0.03488514659056845,
+          "cosine": 0.8864541908950233,
+          "cosine_tail": 0.886674026293254
+        }
+      },
+      "paired": {
+        "rep_readout_ttt_minus_rep_frozen_latent": {
+          "diff": -0.002718782549776863,
+          "ci95_low": -0.003703239723533453,
+          "ci95_high": -0.0017884809987824316,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "rep_predictor_ttt_minus_rep_frozen_latent": {
+          "diff": -0.003214859873608798,
+          "ci95_low": -0.004253869511401705,
+          "ci95_high": -0.002147194755528301,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "rep_readout_ttt_minus_rep_frozen_obs": {
+          "diff": -0.007459814768984958,
+          "ci95_low": -0.011612791164012072,
+          "ci95_high": -0.0031861961531288166,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "rep_predictor_ttt_minus_rep_frozen_obs": {
+          "diff": -0.007585733664916156,
+          "ci95_low": -0.01215018225068996,
+          "ci95_high": -0.0030082282486469827,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "direct_obs_ttt_minus_direct_obs_frozen": {
+          "diff": 0.0028959758008446804,
+          "ci95_low": 0.000871265698195145,
+          "ci95_high": 0.004937904740134534,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "rep_readout_ttt_minus_direct_obs_ttt": {
+          "diff": 0.02928736444931604,
+          "ci95_low": 0.025083240004180867,
+          "ci95_high": 0.03364952668074361,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "rep_predictor_ttt_minus_direct_obs_ttt": {
+          "diff": 0.02916144555338484,
+          "ci95_low": 0.024604202262770457,
+          "ci95_high": 0.03335585625306025,
+          "resamples": 500,
+          "unit": "group"
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "n_source_rows": 600,
+      "n_target_rows": 800,
+      "source_diagnostics": {
+        "source_eval_latent_mse": 0.024305440368617575,
+        "source_eval_decode_mse": 0.14466748344325034,
+        "probe_r2": 0.559008741184096,
+        "rep_loss_tail": 0.020613826797350028,
+        "rep_loss_head": 0.3668712550311499
+      },
+      "one_step_latent": {
+        "rep_frozen": {
+          "mse": 0.026070043515547932,
+          "mse_tail": 0.026277360183479533,
+          "cosine": 0.8621377221526582,
+          "cosine_tail": 0.8608008944580038
+        },
+        "rep_readout_ttt": {
+          "mse": 0.025445964369762715,
+          "mse_tail": 0.02547867325511905,
+          "cosine": 0.8768666946003693,
+          "cosine_tail": 0.8770180172874187
+        },
+        "rep_predictor_ttt": {
+          "mse": 0.02555024869721345,
+          "mse_tail": 0.025459165515338292,
+          "cosine": 0.8774212590069723,
+          "cosine_tail": 0.8784972639723998
+        }
+      },
+      "one_step_obs": {
+        "rep_frozen": {
+          "mse": 0.12256076597096645,
+          "mse_tail": 0.1225276583656611,
+          "cosine": 0.7883237280823705,
+          "cosine_tail": 0.7887407379909128
+        },
+        "rep_readout_ttt": {
+          "mse": 0.12224693339184489,
+          "mse_tail": 0.12036468436645215,
+          "cosine": 0.7966784561672011,
+          "cosine_tail": 0.8007701234888044
+        },
+        "rep_predictor_ttt": {
+          "mse": 0.12601829915507953,
+          "mse_tail": 0.12328895338699263,
+          "cosine": 0.7960913322242328,
+          "cosine_tail": 0.8016343876223698
+        },
+        "direct_obs_frozen": {
+          "mse": 0.02728353561242366,
+          "mse_tail": 0.02736936827498404,
+          "cosine": 0.9549032135090543,
+          "cosine_tail": 0.9547393440087923
+        },
+        "direct_obs_ttt": {
+          "mse": 0.04136250127853505,
+          "mse_tail": 0.041092210951239064,
+          "cosine": 0.9352322388705088,
+          "cosine_tail": 0.9355126828030069
+        }
+      },
+      "paired": {
+        "rep_readout_ttt_minus_rep_frozen_latent": {
+          "diff": -0.0007986869283604811,
+          "ci95_low": -0.002031487714125343,
+          "ci95_high": 0.0006409158492508552,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "rep_predictor_ttt_minus_rep_frozen_latent": {
+          "diff": -0.0008181946681412378,
+          "ci95_low": -0.0024033122513759772,
+          "ci95_high": 0.0009377294708037424,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "rep_readout_ttt_minus_rep_frozen_obs": {
+          "diff": -0.002162973999208938,
+          "ci95_low": -0.00603865474859554,
+          "ci95_high": 0.0017652382648882903,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "rep_predictor_ttt_minus_rep_frozen_obs": {
+          "diff": 0.0007612950213315465,
+          "ci95_low": -0.004167390371273312,
+          "ci95_high": 0.005641588574747135,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "direct_obs_ttt_minus_direct_obs_frozen": {
+          "diff": 0.01372284267625503,
+          "ci95_low": 0.011171209006157812,
+          "ci95_high": 0.016499759646263615,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "rep_readout_ttt_minus_direct_obs_ttt": {
+          "diff": 0.07927247341521308,
+          "ci95_low": 0.07355732689337977,
+          "ci95_high": 0.08540615909656409,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "rep_predictor_ttt_minus_direct_obs_ttt": {
+          "diff": 0.08219674243575358,
+          "ci95_low": 0.07629934020121987,
+          "ci95_high": 0.08772546773593204,
+          "resamples": 500,
+          "unit": "group"
+        }
+      }
+    },
+    {
+      "seed": 44,
+      "n_source_rows": 600,
+      "n_target_rows": 800,
+      "source_diagnostics": {
+        "source_eval_latent_mse": 0.02454848747445828,
+        "source_eval_decode_mse": 0.10547494422415106,
+        "probe_r2": 0.6622926208721045,
+        "rep_loss_tail": 0.020302272682228045,
+        "rep_loss_head": 0.30033855067500825
+      },
+      "one_step_latent": {
+        "rep_frozen": {
+          "mse": 0.021652921875832412,
+          "mse_tail": 0.021598171480209944,
+          "cosine": 0.8221761610171221,
+          "cosine_tail": 0.8239428152921001
+        },
+        "rep_readout_ttt": {
+          "mse": 0.02385168998173651,
+          "mse_tail": 0.023702687455160243,
+          "cosine": 0.8121514153234614,
+          "cosine_tail": 0.815141913681212
+        },
+        "rep_predictor_ttt": {
+          "mse": 0.023804920645476166,
+          "mse_tail": 0.02360042168961571,
+          "cosine": 0.8128759148638112,
+          "cosine_tail": 0.8162996645150955
+        }
+      },
+      "one_step_obs": {
+        "rep_frozen": {
+          "mse": 0.08880102345267227,
+          "mse_tail": 0.08837849729061927,
+          "cosine": 0.7574407621337612,
+          "cosine_tail": 0.7591252726371739
+        },
+        "rep_readout_ttt": {
+          "mse": 0.09917091902170089,
+          "mse_tail": 0.09883814228003455,
+          "cosine": 0.7384572248779938,
+          "cosine_tail": 0.7404990624312004
+        },
+        "rep_predictor_ttt": {
+          "mse": 0.102004630141274,
+          "mse_tail": 0.10177483863058268,
+          "cosine": 0.734706172149123,
+          "cosine_tail": 0.7364004182895425
+        },
+        "direct_obs_frozen": {
+          "mse": 0.02952148857809958,
+          "mse_tail": 0.0296006018340623,
+          "cosine": 0.9336159046620156,
+          "cosine_tail": 0.93351396904925
+        },
+        "direct_obs_ttt": {
+          "mse": 0.03436785744379477,
+          "mse_tail": 0.034109318714235976,
+          "cosine": 0.9198835948444904,
+          "cosine_tail": 0.920712141963261
+        }
+      },
+      "paired": {
+        "rep_readout_ttt_minus_rep_frozen_latent": {
+          "diff": 0.0021045159749502993,
+          "ci95_low": 0.0012723848365542348,
+          "ci95_high": 0.0029513221846431746,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "rep_predictor_ttt_minus_rep_frozen_latent": {
+          "diff": 0.0020022502094057698,
+          "ci95_low": 0.0007080269576664089,
+          "ci95_high": 0.003391423201908411,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "rep_readout_ttt_minus_rep_frozen_obs": {
+          "diff": 0.010459644989415295,
+          "ci95_low": 0.00628494897424007,
+          "ci95_high": 0.014250427055474727,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "rep_predictor_ttt_minus_rep_frozen_obs": {
+          "diff": 0.013396341339963409,
+          "ci95_low": 0.00874835877765758,
+          "ci95_high": 0.019406647742255048,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "direct_obs_ttt_minus_direct_obs_frozen": {
+          "diff": 0.004508716880173675,
+          "ci95_low": 0.0026947101804236937,
+          "ci95_high": 0.006443371891450643,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "rep_readout_ttt_minus_direct_obs_ttt": {
+          "diff": 0.06472882356579858,
+          "ci95_low": 0.05994342747280695,
+          "ci95_high": 0.06914865047729511,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "rep_predictor_ttt_minus_direct_obs_ttt": {
+          "diff": 0.0676655199163467,
+          "ci95_low": 0.06308707885635219,
+          "ci95_high": 0.07263603277091057,
+          "resamples": 500,
+          "unit": "group"
+        }
+      }
+    },
+    {
+      "seed": 45,
+      "n_source_rows": 600,
+      "n_target_rows": 800,
+      "source_diagnostics": {
+        "source_eval_latent_mse": 0.028108464092101784,
+        "source_eval_decode_mse": 0.12897513421600112,
+        "probe_r2": 0.6059206462945632,
+        "rep_loss_tail": 0.02360997935054891,
+        "rep_loss_head": 0.35429845047887354
+      },
+      "one_step_latent": {
+        "rep_frozen": {
+          "mse": 0.025012411245763234,
+          "mse_tail": 0.024964341999029062,
+          "cosine": 0.8190638225942288,
+          "cosine_tail": 0.8202825081539092
+        },
+        "rep_readout_ttt": {
+          "mse": 0.027736017140037105,
+          "mse_tail": 0.02763961861670604,
+          "cosine": 0.806251810068849,
+          "cosine_tail": 0.8085846293755533
+        },
+        "rep_predictor_ttt": {
+          "mse": 0.027593559771182656,
+          "mse_tail": 0.027369843476880856,
+          "cosine": 0.811572038995723,
+          "cosine_tail": 0.8147166677752271
+        }
+      },
+      "one_step_obs": {
+        "rep_frozen": {
+          "mse": 0.10585521116416619,
+          "mse_tail": 0.10539492475249788,
+          "cosine": 0.7960885464055377,
+          "cosine_tail": 0.7969191983946579
+        },
+        "rep_readout_ttt": {
+          "mse": 0.11586179423883115,
+          "mse_tail": 0.11556850942459818,
+          "cosine": 0.7690689962095761,
+          "cosine_tail": 0.7693870627681365
+        },
+        "rep_predictor_ttt": {
+          "mse": 0.11760579093142642,
+          "mse_tail": 0.11710580690653077,
+          "cosine": 0.7674933236611357,
+          "cosine_tail": 0.7682405632923136
+        },
+        "direct_obs_frozen": {
+          "mse": 0.02374228212636088,
+          "mse_tail": 0.023728689175578643,
+          "cosine": 0.9550640459999178,
+          "cosine_tail": 0.9551945312992046
+        },
+        "direct_obs_ttt": {
+          "mse": 0.03649520967999792,
+          "mse_tail": 0.035945188782167244,
+          "cosine": 0.9359409328995294,
+          "cosine_tail": 0.9366506434032279
+        }
+      },
+      "paired": {
+        "rep_readout_ttt_minus_rep_frozen_latent": {
+          "diff": 0.0026752766176769845,
+          "ci95_low": 0.0017296289436001433,
+          "ci95_high": 0.003679395257990084,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "rep_predictor_ttt_minus_rep_frozen_latent": {
+          "diff": 0.0024055014778517985,
+          "ci95_low": 0.001166987976783326,
+          "ci95_high": 0.0036701806143128917,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "rep_readout_ttt_minus_rep_frozen_obs": {
+          "diff": 0.010173584672100293,
+          "ci95_low": 0.005595671773950019,
+          "ci95_high": 0.015079129734869754,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "rep_predictor_ttt_minus_rep_frozen_obs": {
+          "diff": 0.01171088215403288,
+          "ci95_low": 0.008404562968242886,
+          "ci95_high": 0.015336309030855607,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "direct_obs_ttt_minus_direct_obs_frozen": {
+          "diff": 0.0122164996065886,
+          "ci95_low": 0.009181204916841889,
+          "ci95_high": 0.014834244061268412,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "rep_readout_ttt_minus_direct_obs_ttt": {
+          "diff": 0.07962332064243093,
+          "ci95_low": 0.07409871639325569,
+          "ci95_high": 0.08548539192552253,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "rep_predictor_ttt_minus_direct_obs_ttt": {
+          "diff": 0.08116061812436352,
+          "ci95_low": 0.07694776248885905,
+          "ci95_high": 0.08552380801438592,
+          "resamples": 500,
+          "unit": "group"
+        }
+      }
+    },
+    {
+      "seed": 46,
+      "n_source_rows": 600,
+      "n_target_rows": 800,
+      "source_diagnostics": {
+        "source_eval_latent_mse": 0.025915823229971675,
+        "source_eval_decode_mse": 0.08710243119980796,
+        "probe_r2": 0.6259689011365053,
+        "rep_loss_tail": 0.02109454544589598,
+        "rep_loss_head": 0.34434882096100383
+      },
+      "one_step_latent": {
+        "rep_frozen": {
+          "mse": 0.02523201557736107,
+          "mse_tail": 0.025236017708633263,
+          "cosine": 0.8546308528284854,
+          "cosine_tail": 0.8543467233973391
+        },
+        "rep_readout_ttt": {
+          "mse": 0.024047693269073855,
+          "mse_tail": 0.023915688120192184,
+          "cosine": 0.8732488364897677,
+          "cosine_tail": 0.873464060181724
+        },
+        "rep_predictor_ttt": {
+          "mse": 0.024424136645236447,
+          "mse_tail": 0.024234940290391763,
+          "cosine": 0.8734803258397839,
+          "cosine_tail": 0.8738868691837183
+        }
+      },
+      "one_step_obs": {
+        "rep_frozen": {
+          "mse": 0.0813665227237486,
+          "mse_tail": 0.08110619879373604,
+          "cosine": 0.7946810051059472,
+          "cosine_tail": 0.7947877540384395
+        },
+        "rep_readout_ttt": {
+          "mse": 0.08370126286855611,
+          "mse_tail": 0.08349704944955474,
+          "cosine": 0.7943798799048484,
+          "cosine_tail": 0.7944920694437384
+        },
+        "rep_predictor_ttt": {
+          "mse": 0.08612913731883717,
+          "mse_tail": 0.0859639238555341,
+          "cosine": 0.7888599159614023,
+          "cosine_tail": 0.7887741396853477
+        },
+        "direct_obs_frozen": {
+          "mse": 0.028493099109360587,
+          "mse_tail": 0.028475286276491492,
+          "cosine": 0.9378202690200288,
+          "cosine_tail": 0.937682119803464
+        },
+        "direct_obs_ttt": {
+          "mse": 0.03306283024715065,
+          "mse_tail": 0.03264621993466532,
+          "cosine": 0.9297959661477351,
+          "cosine_tail": 0.9305323952613822
+        }
+      },
+      "paired": {
+        "rep_readout_ttt_minus_rep_frozen_latent": {
+          "diff": -0.0013203295884410774,
+          "ci95_low": -0.00231705671158686,
+          "ci95_high": 1.967288285394555e-05,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "rep_predictor_ttt_minus_rep_frozen_latent": {
+          "diff": -0.0010010774182414972,
+          "ci95_low": -0.002410673830439564,
+          "ci95_high": 0.0005489275372231882,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "rep_readout_ttt_minus_rep_frozen_obs": {
+          "diff": 0.002390850655818705,
+          "ci95_low": -0.0003894185232199492,
+          "ci95_high": 0.005211886139994194,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "rep_predictor_ttt_minus_rep_frozen_obs": {
+          "diff": 0.004857725061798069,
+          "ci95_low": 0.0014373087509479692,
+          "ci95_high": 0.00862116570600658,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "direct_obs_ttt_minus_direct_obs_frozen": {
+          "diff": 0.004170933658173829,
+          "ci95_low": 0.0025915676370315143,
+          "ci95_high": 0.005714501365159149,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "rep_readout_ttt_minus_direct_obs_ttt": {
+          "diff": 0.05085082951488942,
+          "ci95_low": 0.04812553618042715,
+          "ci95_high": 0.05395941997895653,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "rep_predictor_ttt_minus_direct_obs_ttt": {
+          "diff": 0.05331770392086879,
+          "ci95_low": 0.050598866615915755,
+          "ci95_high": 0.05656364799424679,
+          "resamples": 500,
+          "unit": "group"
+        }
+      }
+    }
+  ],
+  "boundary_note": "In-distribution control: shift == source_var, so target dynamics are drawn like a source environment. The target environment is still a new environment; TTT adapts to it. Interpret the observation-space comparison with this control in mind.",
+  "interpretation": [
+    "P10 predicts in a learned latent space from noisy observations; its predictions are decoded back to observation space with a source-only ridge decoder for comparison with the direct observation MLP.",
+    "The primary arm adapts only the predictor readout on the target stream; the secondary arm adapts the whole predictor; the encoder and target encoder stay frozen from source training.",
+    "The direct observation MLP predicts next observations directly and adapts all its weights prequentially; it is the fair observation-space baseline.",
+    "The primary comparison is rep_readout_ttt minus direct_obs_ttt on post-warmup observation MSE; a negative paired CI supports the representation approach in this toy.",
+    "If the rep-minus-direct difference is positive with CI above zero, the representation bottleneck/readout-only TTT does not beat the direct observation MLP in this toy; report that negative result rather than hiding it.",
+    "The shift == source_var control does not guarantee TTT improvement: single-row online updates on noisy observations can drift or hurt; the control is reported as-is.",
+    "All numbers are synthetic toy results; no statement about real Agent environments or real JEPA models."
+  ],
+  "disclaimer": "【合成玩具实验】本报告由 atb 包内合成动力学、随机观测投影、NumPy 手写小 encoder/predictor 与 Ridge 解码器生成；不代表真实 Agent 轨迹、真实嵌入或已训练的 JEPA 世界模型，也不代表任何真实环境中的测试时适应。指标仅用于验证离线评测管线、对照设计与统计口径。",
+  "report_meta": {
+    "stage": "p10_rep_ttt",
+    "synthetic": true,
+    "disclaimer": "【合成实验】本报告全部数据由 atb 包内合成器生成；不代表真实 Agent 轨迹、真实嵌入或已训练的 JEPA 模型。指标仅用于验证离线评测管线与基线行为。",
+    "timestamp": "20261229-121627",
+    "seed": 42,
+    "package": "atb"
+  }
+}

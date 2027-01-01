@@ -28,6 +28,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   offline-contract:
     name: Offline chaos contract
@@ -35,9 +39,9 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Checkout repository
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Set up Python
-        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
           check-latest: false
@@ -47,7 +51,7 @@ jobs:
         run: ARTIFACT_DIR=artifacts bash scripts/run_offline_chaos_contract.sh
       - name: Upload sanitized offline diagnostics
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2 hash retired by GitHub (auto-fail)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v4.6.2 hash retired by GitHub (auto-fail)
         with:
           name: kubernetes-chaos-offline-${{ github.run_id }}-${{ github.run_attempt }}
           path: artifacts/
@@ -65,9 +69,9 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Checkout repository
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Set up Python
-        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
           check-latest: false
@@ -78,7 +82,7 @@ jobs:
           CHAOS_CONTRACT_IMAGE: ${{ inputs.chaos_contract_image }}
         run: python render_kubernetes_chaos_contract.py --image "$CHAOS_CONTRACT_IMAGE" --output rendered/offline-chaos-contract.yaml
       - name: Upload reviewed GitOps input
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2 hash retired by GitHub (auto-fail)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v4.6.2 hash retired by GitHub (auto-fail)
         with:
           name: reviewed-chaos-lab-manifest-${{ github.run_id }}
           path: rendered/offline-chaos-contract.yaml

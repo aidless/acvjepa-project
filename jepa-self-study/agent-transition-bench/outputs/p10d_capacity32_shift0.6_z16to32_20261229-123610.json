@@ -1,0 +1,321 @@
+{
+  "config": {
+    "package_version": "0.1.0",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "seed_base": 42,
+    "dim": 8,
+    "n_actions": 5,
+    "source_envs": 4,
+    "source_n": 150,
+    "source_eval_n": 100,
+    "source_var": 0.12,
+    "shift": 0.6,
+    "trajectories": 40,
+    "horizon": 20,
+    "warmup": 20,
+    "eval_trajectories": 20,
+    "ridge_alpha": 1.0,
+    "noise": 0.05,
+    "bootstrap": 500,
+    "o_dim": 32,
+    "obs_noise": 0.1,
+    "z_dim_small": 16,
+    "z_dim_large": 32,
+    "rep_hidden": 32,
+    "rep_steps": 400,
+    "rep_batch": 64,
+    "rep_lr": 0.005,
+    "ema_tau": 0.99,
+    "rep_ttt_lr": 0.01,
+    "direct_hidden": 32,
+    "direct_steps": 400,
+    "direct_batch": 64,
+    "direct_lr": 0.02,
+    "direct_ttt_lr": 0.01,
+    "grad_clip": 5.0,
+    "decoder_alpha": 0.01,
+    "dec_hidden": 32,
+    "dec_steps": 400,
+    "dec_batch": 64,
+    "dec_lr": 0.02,
+    "experiment_kind": "synthetic_dynamics_shift_representation_capacity_final_point",
+    "closed_loop": false,
+    "semantics": "Only z_dim changes between the two arms (16 vs 32); stream, seeds, decoders and direct observation baseline are identical to P10c. Floors decode the true target embedding; paired large-minus-small differences are over the same seeds.",
+    "elapsed_seconds": 5.7693,
+    "continuity_with_p10c": {
+      "verified": true,
+      "max_abs_diff": 0.0,
+      "tolerance": 1e-09,
+      "compared": "p10d.cap_small(z=16) vs p10c.cap_large(z=16)"
+    }
+  },
+  "arms": {
+    "cap_small": {
+      "floor_linear_source_eval": {
+        "mean": 0.04654914574711574,
+        "std": 0.010230665147232759
+      },
+      "floor_linear_target_true": {
+        "mean": 0.05614286385320209,
+        "std": 0.011762163354392835
+      },
+      "floor_mlp_source_eval": {
+        "mean": 0.04555071307516765,
+        "std": 0.008936017109655355
+      },
+      "floor_mlp_target_true": {
+        "mean": 0.05797468809008812,
+        "std": 0.014260278254002189
+      },
+      "obs_frozen_linear": {
+        "mean": 0.212541479672462,
+        "std": 0.01137130382711707
+      },
+      "obs_readout_linear": {
+        "mean": 0.09549391916451999,
+        "std": 0.01425899607939151
+      },
+      "obs_predictor_linear": {
+        "mean": 0.09006259005528781,
+        "std": 0.012594673292170086
+      },
+      "obs_frozen_mlp_decoder": {
+        "mean": 0.21763558150953077,
+        "std": 0.01642129996009265
+      },
+      "obs_readout_mlp_decoder": {
+        "mean": 0.09662662246453665,
+        "std": 0.01398743487569402
+      },
+      "latent_frozen": {
+        "mean": 0.10634460595310577,
+        "std": 0.03234297048343604
+      },
+      "latent_readout": {
+        "mean": 0.03618259065737278,
+        "std": 0.005223363054157248
+      },
+      "latent_predictor": {
+        "mean": 0.02723893760693145,
+        "std": 0.0017334115047740104
+      },
+      "direct_obs_frozen": {
+        "mean": 0.19104542984072148,
+        "std": 0.01888348603536258
+      },
+      "direct_obs_ttt": {
+        "mean": 0.04491015646049691,
+        "std": 0.0036537362409249812
+      },
+      "readout_minus_direct": {
+        "diff": {
+          "mean": 0.050583762704023094,
+          "std": 0.012769280889223638
+        },
+        "n_seeds_ci95_high_below_zero": 0,
+        "n_seeds": 5
+      }
+    },
+    "cap_large": {
+      "floor_linear_source_eval": {
+        "mean": 0.008039904383646075,
+        "std": 0.0017020377830833917
+      },
+      "floor_linear_target_true": {
+        "mean": 0.009452427713889832,
+        "std": 0.0033614722985835857
+      },
+      "floor_mlp_source_eval": {
+        "mean": 0.010412391883265943,
+        "std": 0.00215608775312732
+      },
+      "floor_mlp_target_true": {
+        "mean": 0.011665758017507933,
+        "std": 0.003816108010010918
+      },
+      "obs_frozen_linear": {
+        "mean": 0.20681890244418383,
+        "std": 0.015557828289539543
+      },
+      "obs_readout_linear": {
+        "mean": 0.0716732731255684,
+        "std": 0.009029461543252439
+      },
+      "obs_predictor_linear": {
+        "mean": 0.07204920295728114,
+        "std": 0.009261968862289907
+      },
+      "obs_frozen_mlp_decoder": {
+        "mean": 0.2074683199268975,
+        "std": 0.016197614385254643
+      },
+      "obs_readout_mlp_decoder": {
+        "mean": 0.0692784402156987,
+        "std": 0.009010945134007848
+      },
+      "latent_frozen": {
+        "mean": 0.09608961078124226,
+        "std": 0.021751084575953844
+      },
+      "latent_readout": {
+        "mean": 0.037237279897853096,
+        "std": 0.005080923396290805
+      },
+      "latent_predictor": {
+        "mean": 0.03436638930329607,
+        "std": 0.002078311852158397
+      },
+      "direct_obs_frozen": {
+        "mean": 0.19104542984072148,
+        "std": 0.01888348603536258
+      },
+      "direct_obs_ttt": {
+        "mean": 0.04491015646049691,
+        "std": 0.0036537362409249812
+      },
+      "readout_minus_direct": {
+        "diff": {
+          "mean": 0.026763116665071494,
+          "std": 0.007805131825232686
+        },
+        "n_seeds_ci95_high_below_zero": 0,
+        "n_seeds": 5
+      }
+    }
+  },
+  "paired_large_minus_small": {
+    "floor_linear_source_eval": {
+      "large_minus_small": {
+        "mean": -0.038509241363469664,
+        "std": 0.009358203672744366
+      },
+      "n_seeds_large_lower": 5,
+      "n_seeds": 5
+    },
+    "floor_linear_target_true": {
+      "large_minus_small": {
+        "mean": -0.046690436139312265,
+        "std": 0.009758677037990531
+      },
+      "n_seeds_large_lower": 5,
+      "n_seeds": 5
+    },
+    "floor_mlp_source_eval": {
+      "large_minus_small": {
+        "mean": -0.0351383211919017,
+        "std": 0.0078089493868258595
+      },
+      "n_seeds_large_lower": 5,
+      "n_seeds": 5
+    },
+    "floor_mlp_target_true": {
+      "large_minus_small": {
+        "mean": -0.04630893007258019,
+        "std": 0.012654798952659176
+      },
+      "n_seeds_large_lower": 5,
+      "n_seeds": 5
+    },
+    "obs_frozen_linear": {
+      "large_minus_small": {
+        "mean": -0.005722577228278203,
+        "std": 0.006729206089192736
+      },
+      "n_seeds_large_lower": 3,
+      "n_seeds": 5
+    },
+    "obs_readout_linear": {
+      "large_minus_small": {
+        "mean": -0.0238206460389516,
+        "std": 0.019395255638030993
+      },
+      "n_seeds_large_lower": 4,
+      "n_seeds": 5
+    },
+    "obs_predictor_linear": {
+      "large_minus_small": {
+        "mean": -0.01801338709800668,
+        "std": 0.007174148180243693
+      },
+      "n_seeds_large_lower": 5,
+      "n_seeds": 5
+    },
+    "obs_frozen_mlp_decoder": {
+      "large_minus_small": {
+        "mean": -0.010167261582633296,
+        "std": 0.01122329693245365
+      },
+      "n_seeds_large_lower": 4,
+      "n_seeds": 5
+    },
+    "obs_readout_mlp_decoder": {
+      "large_minus_small": {
+        "mean": -0.02734818224883797,
+        "std": 0.020115042008399975
+      },
+      "n_seeds_large_lower": 4,
+      "n_seeds": 5
+    },
+    "latent_frozen": {
+      "large_minus_small": {
+        "mean": -0.010254995171863526,
+        "std": 0.01600539678971959
+      },
+      "n_seeds_large_lower": 4,
+      "n_seeds": 5
+    },
+    "latent_readout": {
+      "large_minus_small": {
+        "mean": 0.001054689240480309,
+        "std": 0.005293433406042055
+      },
+      "n_seeds_large_lower": 2,
+      "n_seeds": 5
+    },
+    "latent_predictor": {
+      "large_minus_small": {
+        "mean": 0.007127451696364621,
+        "std": 0.0012237980881931087
+      },
+      "n_seeds_large_lower": 0,
+      "n_seeds": 5
+    },
+    "direct_obs_frozen": {
+      "large_minus_small": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "n_seeds_large_lower": 0,
+      "n_seeds": 5
+    },
+    "direct_obs_ttt": {
+      "large_minus_small": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "n_seeds_large_lower": 0,
+      "n_seeds": 5
+    }
+  },
+  "interpretation": [
+    "Floors are MSE of decoding the true target embedding E_t(o_{t+1}) to o_{t+1}; a lower floor means the representation retains more observation information.",
+    "Only z_dim changes; z=16 is the P10c large arm, so the small arm must reproduce it numerically (continuity check).",
+    "If the z=32 floor stops improving or the readout observation MSE still exceeds the direct observation MLP-TTT, the P10 line closes as a resolution limit plus negative result under this synthetic observation setup.",
+    "Result is synthetic toy only; no real JEPA encoder and no real Agent data."
+  ],
+  "disclaimer": "【合成玩具实验】本报告由 atb 包内合成动力学、随机观测投影、NumPy 手写小 encoder/predictor 与 Ridge 解码器生成；不代表真实 Agent 轨迹、真实嵌入或已训练的 JEPA 世界模型，也不代表任何真实环境中的测试时适应。指标仅用于验证离线评测管线、对照设计与统计口径。",
+  "report_meta": {
+    "stage": "p10d_capacity32",
+    "synthetic": true,
+    "disclaimer": "【合成实验】本报告全部数据由 atb 包内合成器生成；不代表真实 Agent 轨迹、真实嵌入或已训练的 JEPA 模型。指标仅用于验证离线评测管线与基线行为。",
+    "timestamp": "20261229-123610",
+    "seed": 42,
+    "package": "atb"
+  }
+}
