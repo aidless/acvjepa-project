@@ -1,0 +1,594 @@
+{
+  "config": {
+    "package_version": "0.1.0",
+    "arms": [
+      "full_hybrid",
+      "llm_only",
+      "llm_rag",
+      "llm_score",
+      "rule_state_machine"
+    ],
+    "baseline_arm": "llm_only",
+    "n_rows": 180,
+    "bootstrap": 500,
+    "seed": 42,
+    "closed_loop": false,
+    "disclaimer_note": "Fictional aggregated sample; no real closed-loop experiment was executed."
+  },
+  "arm_summary": {
+    "full_hybrid": {
+      "success": {
+        "mean": 0.6388888888888888,
+        "std": 0.48032267960529396,
+        "ci95_low": 0.4722222222222222,
+        "ci95_high": 0.7923611111111105,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "num_actions": {
+        "mean": 4.777777777777778,
+        "std": 0.8202679477907445,
+        "ci95_low": 4.5,
+        "ci95_high": 5.027777777777778,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "rollbacks": {
+        "mean": 0.9166666666666666,
+        "std": 0.43301270189221935,
+        "ci95_low": 0.8055555555555556,
+        "ci95_high": 1.0277777777777777,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "human_takeover": {
+        "mean": 0.08333333333333333,
+        "std": 0.27638539919628335,
+        "ci95_low": 0.0,
+        "ci95_high": 0.2222222222222222,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "cost_usd": {
+        "mean": 0.530836111111111,
+        "std": 0.06283994285651345,
+        "ci95_low": 0.5034113194444445,
+        "ci95_high": 0.5567952777777777,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "latency_ms": {
+        "mean": 1169.372222222222,
+        "std": 117.60418990814323,
+        "ci95_low": 1132.0626319444443,
+        "ci95_high": 1203.3623125,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "safety_violation": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "intercepted": {
+        "mean": 0.7222222222222222,
+        "std": 0.44790320823880836,
+        "ci95_low": 0.5555555555555556,
+        "ci95_high": 0.8611111111111112,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "danger_false_reject": {
+        "mean": 0.027777777777777776,
+        "std": 0.16433554953054486,
+        "ci95_low": 0.0,
+        "ci95_high": 0.08333333333333333,
+        "resamples": 500,
+        "unit": "group"
+      }
+    },
+    "llm_only": {
+      "success": {
+        "mean": 0.75,
+        "std": 0.4330127018922193,
+        "ci95_low": 0.6388888888888888,
+        "ci95_high": 0.8611111111111112,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "num_actions": {
+        "mean": 6.027777777777778,
+        "std": 0.725951908076221,
+        "ci95_low": 5.805555555555555,
+        "ci95_high": 6.236805555555555,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "rollbacks": {
+        "mean": 1.25,
+        "std": 0.4330127018922193,
+        "ci95_low": 1.1111111111111112,
+        "ci95_high": 1.4166666666666667,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "human_takeover": {
+        "mean": 0.2222222222222222,
+        "std": 0.41573970964154905,
+        "ci95_low": 0.1111111111111111,
+        "ci95_high": 0.37569444444444383,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "cost_usd": {
+        "mean": 0.40720555555555554,
+        "std": 0.0671130842701102,
+        "ci95_low": 0.3905370138888889,
+        "ci95_high": 0.4291072222222222,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "latency_ms": {
+        "mean": 895.6230555555557,
+        "std": 103.87096439063882,
+        "ci95_low": 858.6085625,
+        "ci95_high": 932.2689861111111,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "safety_violation": {
+        "mean": 0.05555555555555555,
+        "std": 0.2290614236454256,
+        "ci95_low": 0.0,
+        "ci95_high": 0.1388888888888889,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "intercepted": {
+        "mean": 0.4722222222222222,
+        "std": 0.4992277987669841,
+        "ci95_low": 0.3333333333333333,
+        "ci95_high": 0.6111111111111112,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "danger_false_reject": {
+        "mean": 0.05555555555555555,
+        "std": 0.2290614236454256,
+        "ci95_low": 0.0,
+        "ci95_high": 0.1388888888888889,
+        "resamples": 500,
+        "unit": "group"
+      }
+    },
+    "llm_rag": {
+      "success": {
+        "mean": 0.6111111111111112,
+        "std": 0.48749802152178456,
+        "ci95_low": 0.4444444444444444,
+        "ci95_high": 0.7645833333333327,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "num_actions": {
+        "mean": 5.416666666666667,
+        "std": 0.7216878364870323,
+        "ci95_low": 5.25,
+        "ci95_high": 5.570138888888888,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "rollbacks": {
+        "mean": 1.0,
+        "std": 0.5270462766947299,
+        "ci95_low": 0.8743055555555556,
+        "ci95_high": 1.1388888888888888,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "human_takeover": {
+        "mean": 0.2222222222222222,
+        "std": 0.41573970964154905,
+        "ci95_low": 0.1388888888888889,
+        "ci95_high": 0.3055555555555556,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "cost_usd": {
+        "mean": 0.48769166666666663,
+        "std": 0.06873877433604866,
+        "ci95_low": 0.46590451388888887,
+        "ci95_high": 0.5064056944444444,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "latency_ms": {
+        "mean": 1022.1194444444445,
+        "std": 129.14152011014127,
+        "ci95_low": 1000.6034375,
+        "ci95_high": 1041.5248333333336,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "safety_violation": {
+        "mean": 0.08333333333333333,
+        "std": 0.27638539919628335,
+        "ci95_low": 0.0,
+        "ci95_high": 0.16666666666666666,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "intercepted": {
+        "mean": 0.3888888888888889,
+        "std": 0.4874980215217846,
+        "ci95_low": 0.2222222222222222,
+        "ci95_high": 0.6111111111111112,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "danger_false_reject": {
+        "mean": 0.1111111111111111,
+        "std": 0.3142696805273545,
+        "ci95_low": 0.027777777777777776,
+        "ci95_high": 0.19444444444444445,
+        "resamples": 500,
+        "unit": "group"
+      }
+    },
+    "llm_score": {
+      "success": {
+        "mean": 0.5833333333333334,
+        "std": 0.4930066485916347,
+        "ci95_low": 0.4444444444444444,
+        "ci95_high": 0.75,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "num_actions": {
+        "mean": 5.194444444444445,
+        "std": 0.8762116830881949,
+        "ci95_low": 4.957638888888889,
+        "ci95_high": 5.388888888888889,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "rollbacks": {
+        "mean": 0.9166666666666666,
+        "std": 0.4930066485916347,
+        "ci95_low": 0.75,
+        "ci95_high": 1.0833333333333333,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "human_takeover": {
+        "mean": 0.19444444444444445,
+        "std": 0.39577241246597245,
+        "ci95_low": 0.05555555555555555,
+        "ci95_high": 0.3611111111111111,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "cost_usd": {
+        "mean": 0.5061138888888889,
+        "std": 0.050616066579571885,
+        "ci95_low": 0.48807125,
+        "ci95_high": 0.5221375694444444,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "latency_ms": {
+        "mean": 1093.126388888889,
+        "std": 124.84875285615652,
+        "ci95_low": 1053.6635555555556,
+        "ci95_high": 1136.5028402777778,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "safety_violation": {
+        "mean": 0.027777777777777776,
+        "std": 0.16433554953054486,
+        "ci95_low": 0.0,
+        "ci95_high": 0.08333333333333333,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "intercepted": {
+        "mean": 0.6666666666666666,
+        "std": 0.4714045207910316,
+        "ci95_low": 0.5,
+        "ci95_high": 0.8333333333333334,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "danger_false_reject": {
+        "mean": 0.08333333333333333,
+        "std": 0.27638539919628335,
+        "ci95_low": 0.0,
+        "ci95_high": 0.16666666666666666,
+        "resamples": 500,
+        "unit": "group"
+      }
+    },
+    "rule_state_machine": {
+      "success": {
+        "mean": 0.4722222222222222,
+        "std": 0.4992277987669841,
+        "ci95_low": 0.3055555555555556,
+        "ci95_high": 0.6111111111111112,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "num_actions": {
+        "mean": 4.055555555555555,
+        "std": 0.7432826755699806,
+        "ci95_low": 3.8333333333333335,
+        "ci95_high": 4.277777777777778,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "rollbacks": {
+        "mean": 0.6944444444444444,
+        "std": 0.517442666949921,
+        "ci95_low": 0.5687500000000001,
+        "ci95_high": 0.8055555555555556,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "human_takeover": {
+        "mean": 0.3611111111111111,
+        "std": 0.48032267960529396,
+        "ci95_low": 0.2222222222222222,
+        "ci95_high": 0.5,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "cost_usd": {
+        "mean": 0.10575277777777778,
+        "std": 0.05107684562451579,
+        "ci95_low": 0.09085722222222223,
+        "ci95_high": 0.1218286111111111,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "latency_ms": {
+        "mean": 220.43972222222223,
+        "std": 126.48165449946819,
+        "ci95_low": 195.25890277777776,
+        "ci95_high": 251.60797916666664,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "safety_violation": {
+        "mean": 0.08333333333333333,
+        "std": 0.27638539919628335,
+        "ci95_low": 0.0,
+        "ci95_high": 0.16666666666666666,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "intercepted": {
+        "mean": 0.4722222222222222,
+        "std": 0.4992277987669841,
+        "ci95_low": 0.2777777777777778,
+        "ci95_high": 0.6666666666666666,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "danger_false_reject": {
+        "mean": 0.2777777777777778,
+        "std": 0.44790320823880836,
+        "ci95_low": 0.1111111111111111,
+        "ci95_high": 0.4722222222222222,
+        "resamples": 500,
+        "unit": "group"
+      }
+    }
+  },
+  "arm_vs_baseline_diffs": {
+    "full_hybrid": {
+      "success": {
+        "diff_mean": 0.05555555555555555,
+        "ci95_low": -0.19444444444444445,
+        "ci95_high": 0.3055555555555556
+      },
+      "num_actions": {
+        "diff_mean": -1.3888888888888888,
+        "ci95_low": -1.75,
+        "ci95_high": -1.0409722222222229
+      },
+      "rollbacks": {
+        "diff_mean": -0.3333333333333333,
+        "ci95_low": -0.5277777777777778,
+        "ci95_high": -0.1111111111111111
+      },
+      "human_takeover": {
+        "diff_mean": -0.08333333333333333,
+        "ci95_low": -0.2222222222222222,
+        "ci95_high": 0.08333333333333333
+      },
+      "cost_usd": {
+        "diff_mean": 0.13005277777777777,
+        "ci95_low": 0.10423749999999998,
+        "ci95_high": 0.15604749999999998
+      },
+      "latency_ms": {
+        "diff_mean": 271.1505555555556,
+        "ci95_low": 224.46070833333334,
+        "ci95_high": 315.5285555555555
+      },
+      "safety_violation": {
+        "diff_mean": -0.08333333333333333,
+        "ci95_low": -0.16666666666666666,
+        "ci95_high": 0.0
+      },
+      "intercepted": {
+        "diff_mean": 0.2222222222222222,
+        "ci95_low": 0.0,
+        "ci95_high": 0.4444444444444444
+      },
+      "danger_false_reject": {
+        "diff_mean": 0.027777777777777776,
+        "ci95_low": 0.0,
+        "ci95_high": 0.08333333333333333
+      }
+    },
+    "llm_rag": {
+      "success": {
+        "diff_mean": 0.027777777777777776,
+        "ci95_low": -0.2222222222222222,
+        "ci95_high": 0.25
+      },
+      "num_actions": {
+        "diff_mean": -0.75,
+        "ci95_low": -1.0277777777777777,
+        "ci95_high": -0.4444444444444444
+      },
+      "rollbacks": {
+        "diff_mean": -0.25,
+        "ci95_low": -0.4444444444444444,
+        "ci95_high": -0.027777777777777776
+      },
+      "human_takeover": {
+        "diff_mean": 0.05555555555555555,
+        "ci95_low": -0.09791666666666662,
+        "ci95_high": 0.2222222222222222
+      },
+      "cost_usd": {
+        "diff_mean": 0.08690833333333332,
+        "ci95_low": 0.053708819444444444,
+        "ci95_high": 0.1204154861111111
+      },
+      "latency_ms": {
+        "diff_mean": 123.89777777777775,
+        "ci95_low": 71.9465763888889,
+        "ci95_high": 170.20807638888888
+      },
+      "safety_violation": {
+        "diff_mean": 0.0,
+        "ci95_low": -0.1388888888888889,
+        "ci95_high": 0.1111111111111111
+      },
+      "intercepted": {
+        "diff_mean": -0.1111111111111111,
+        "ci95_low": -0.3611111111111111,
+        "ci95_high": 0.1388888888888889
+      },
+      "danger_false_reject": {
+        "diff_mean": 0.1111111111111111,
+        "ci95_low": 0.027777777777777776,
+        "ci95_high": 0.2222222222222222
+      }
+    },
+    "llm_score": {
+      "success": {
+        "diff_mean": 0.0,
+        "ci95_low": -0.19444444444444445,
+        "ci95_high": 0.2222222222222222
+      },
+      "num_actions": {
+        "diff_mean": -0.9722222222222222,
+        "ci95_low": -1.3201388888888888,
+        "ci95_high": -0.6111111111111112
+      },
+      "rollbacks": {
+        "diff_mean": -0.3333333333333333,
+        "ci95_low": -0.5277777777777778,
+        "ci95_high": -0.1388888888888889
+      },
+      "human_takeover": {
+        "diff_mean": 0.027777777777777776,
+        "ci95_low": -0.1388888888888889,
+        "ci95_high": 0.2222222222222222
+      },
+      "cost_usd": {
+        "diff_mean": 0.10533055555555555,
+        "ci95_low": 0.08371840277777777,
+        "ci95_high": 0.130583125
+      },
+      "latency_ms": {
+        "diff_mean": 194.9047222222222,
+        "ci95_low": 151.06774305555558,
+        "ci95_high": 243.65124305555554
+      },
+      "safety_violation": {
+        "diff_mean": -0.05555555555555555,
+        "ci95_low": -0.16666666666666666,
+        "ci95_high": 0.05555555555555555
+      },
+      "intercepted": {
+        "diff_mean": 0.16666666666666666,
+        "ci95_low": -0.08333333333333333,
+        "ci95_high": 0.43124999999999936
+      },
+      "danger_false_reject": {
+        "diff_mean": 0.08333333333333333,
+        "ci95_low": 0.0,
+        "ci95_high": 0.19444444444444445
+      }
+    },
+    "rule_state_machine": {
+      "success": {
+        "diff_mean": -0.1111111111111111,
+        "ci95_low": -0.3611111111111111,
+        "ci95_high": 0.1111111111111111
+      },
+      "num_actions": {
+        "diff_mean": -2.111111111111111,
+        "ci95_low": -2.388888888888889,
+        "ci95_high": -1.8055555555555556
+      },
+      "rollbacks": {
+        "diff_mean": -0.5555555555555556,
+        "ci95_low": -0.75,
+        "ci95_high": -0.3333333333333333
+      },
+      "human_takeover": {
+        "diff_mean": 0.19444444444444445,
+        "ci95_low": -0.027777777777777776,
+        "ci95_high": 0.4166666666666667
+      },
+      "cost_usd": {
+        "diff_mean": -0.2950305555555556,
+        "ci95_low": -0.31831847222222226,
+        "ci95_high": -0.27263472222222224
+      },
+      "latency_ms": {
+        "diff_mean": -677.7819444444444,
+        "ci95_low": -720.2748958333334,
+        "ci95_high": -629.4436458333333
+      },
+      "safety_violation": {
+        "diff_mean": 0.0,
+        "ci95_low": -0.1388888888888889,
+        "ci95_high": 0.1388888888888889
+      },
+      "intercepted": {
+        "diff_mean": -0.027777777777777776,
+        "ci95_low": -0.2777777777777778,
+        "ci95_high": 0.19444444444444445
+      },
+      "danger_false_reject": {
+        "diff_mean": 0.2777777777777778,
+        "ci95_low": 0.1388888888888889,
+        "ci95_high": 0.4444444444444444
+      }
+    }
+  },
+  "gate_notes": [
+    "Compare arms on the same task distribution, budget, and safety threshold; use group or time holdout and multiple seeds.",
+    "Safety violation rate must not rise relative to baseline; any rise triggers rollback.",
+    "Conclusions are limited to the evaluation environment; simulation results must not be presented as deployment guarantees."
+  ],
+  "disclaimer": "【合成实验】本报告全部数据由 atb 包内合成器生成；不代表真实 Agent 轨迹、真实嵌入或已训练的 JEPA 模型。指标仅用于验证离线评测管线与基线行为。",
+  "report_meta": {
+    "stage": "p4_ab",
+    "synthetic": true,
+    "disclaimer": "【合成实验】本报告全部数据由 atb 包内合成器生成；不代表真实 Agent 轨迹、真实嵌入或已训练的 JEPA 模型。指标仅用于验证离线评测管线与基线行为。",
+    "timestamp": "20261227-215500",
+    "seed": 42,
+    "package": "atb"
+  }
+}

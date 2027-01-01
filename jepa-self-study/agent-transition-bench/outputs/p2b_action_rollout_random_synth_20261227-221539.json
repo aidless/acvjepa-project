@@ -1,0 +1,696 @@
+{
+  "config": {
+    "package_version": "0.1.0",
+    "mode": "random",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "n_trajectories": 120,
+    "dim": 16,
+    "horizon": 4,
+    "n_actions": 4,
+    "n_tools": 4,
+    "test_ratio": 0.25,
+    "ridge_alpha": 1.0,
+    "knn_k": 8,
+    "bootstrap": 500,
+    "teacher_forced": true,
+    "closed_loop": false,
+    "rollout_semantics": "Dynamics prediction conditioned on the recorded action sequence; not autonomous planning, not control, not closed-loop execution."
+  },
+  "aggregate": {
+    "single_step_raw": {
+      "global_mean": {
+        "mse": {
+          "mean": 1.314475958412234,
+          "std": 0.29044029956195067
+        },
+        "cosine": {
+          "mean": 0.6905358742282296,
+          "std": 0.06831459701860097
+        },
+        "hit_at_5": {
+          "mean": 0.041666666666666664,
+          "std": 0.0
+        }
+      },
+      "identity": {
+        "mse": {
+          "mean": 0.5797206985095493,
+          "std": 0.12736666389717957
+        },
+        "cosine": {
+          "mean": 0.790338036667868,
+          "std": 0.031140705420870298
+        },
+        "hit_at_5": {
+          "mean": 0.6083333333333333,
+          "std": 0.05400617248673217
+        }
+      },
+      "state_only_ridge": {
+        "mse": {
+          "mean": 0.4553048189337075,
+          "std": 0.12100170846834882
+        },
+        "cosine": {
+          "mean": 0.8431591910615697,
+          "std": 0.03151755240713719
+        },
+        "hit_at_5": {
+          "mean": 0.47222222222222227,
+          "std": 0.03142696805273547
+        }
+      },
+      "state_only_knn": {
+        "mse": {
+          "mean": 0.6824689358748063,
+          "std": 0.1669116794605498
+        },
+        "cosine": {
+          "mean": 0.8035734827371616,
+          "std": 0.03663776050487506
+        },
+        "hit_at_5": {
+          "mean": 0.2916666666666667,
+          "std": 0.018002057495577376
+        }
+      },
+      "action_ridge": {
+        "mse": {
+          "mean": 0.010898853635383288,
+          "std": 0.00047863988779437485
+        },
+        "cosine": {
+          "mean": 0.9965290629477473,
+          "std": 0.00036469244077763283
+        },
+        "hit_at_5": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "action_knn": {
+        "mse": {
+          "mean": 0.43364734039298175,
+          "std": 0.12462688922811202
+        },
+        "cosine": {
+          "mean": 0.9198906355076581,
+          "std": 0.021845371228422263
+        },
+        "hit_at_5": {
+          "mean": 0.7000000000000001,
+          "std": 0.04762896722078404
+        }
+      }
+    },
+    "single_step_standardized": {
+      "global_mean": {
+        "mse": {
+          "mean": 2.4314680302970704,
+          "std": 0.4089581087522218
+        },
+        "cosine": {
+          "mean": -8.571349598605523e-05,
+          "std": 0.0005027812640969654
+        },
+        "hit_at_5": {
+          "mean": 0.041666666666666664,
+          "std": 0.0
+        }
+      },
+      "identity": {
+        "mse": {
+          "mean": 1.6195005032878467,
+          "std": 0.25655200328282485
+        },
+        "cosine": {
+          "mean": 0.35240830249250293,
+          "std": 0.038238616191645945
+        },
+        "hit_at_5": {
+          "mean": 0.4527777777777778,
+          "std": 0.03424674446093875
+        }
+      },
+      "state_only_ridge": {
+        "mse": {
+          "mean": 1.6300286418197742,
+          "std": 0.2803749392326299
+        },
+        "cosine": {
+          "mean": 0.34853210022699727,
+          "std": 0.03996533173562127
+        },
+        "hit_at_5": {
+          "mean": 0.4472222222222222,
+          "std": 0.03986861137335368
+        }
+      },
+      "state_only_knn": {
+        "mse": {
+          "mean": 1.7678216318054727,
+          "std": 0.2760741041179183
+        },
+        "cosine": {
+          "mean": 0.3241494959466926,
+          "std": 0.05001390177292189
+        },
+        "hit_at_5": {
+          "mean": 0.26666666666666666,
+          "std": 0.0245326690731329
+        }
+      },
+      "action_ridge": {
+        "mse": {
+          "mean": 1.1998039917249421,
+          "std": 0.24303792256538012
+        },
+        "cosine": {
+          "mean": 0.608275824454025,
+          "std": 0.0659325652520147
+        },
+        "hit_at_5": {
+          "mean": 0.9583333333333334,
+          "std": 0.01360827634879543
+        }
+      },
+      "action_knn": {
+        "mse": {
+          "mean": 1.5459144429993454,
+          "std": 0.25594593293935675
+        },
+        "cosine": {
+          "mean": 0.5118953445071298,
+          "std": 0.05633658697249033
+        },
+        "hit_at_5": {
+          "mean": 0.47500000000000003,
+          "std": 0.018002057495577376
+        }
+      }
+    },
+    "rollout_curve": [
+      {
+        "horizon": 1,
+        "mse": {
+          "mean": 0.010512272086702884,
+          "std": 0.00024474409988207275
+        },
+        "cosine": {
+          "mean": 0.9928850141749864,
+          "std": 0.0010764940452848333
+        },
+        "multi_hop_hit_at_5": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "path_hit_rate": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      {
+        "horizon": 2,
+        "mse": {
+          "mean": 0.02145192621141927,
+          "std": 0.000678397364079017
+        },
+        "cosine": {
+          "mean": 0.9931266316499441,
+          "std": 0.0007980494196908975
+        },
+        "multi_hop_hit_at_5": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "path_hit_rate": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      {
+        "horizon": 3,
+        "mse": {
+          "mean": 0.033125824442630854,
+          "std": 0.0007381829112905282
+        },
+        "cosine": {
+          "mean": 0.9939651564848537,
+          "std": 0.0008078934477309751
+        },
+        "multi_hop_hit_at_5": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "path_hit_rate": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      {
+        "horizon": 4,
+        "mse": {
+          "mean": 0.04561951481522284,
+          "std": 0.001462090866916116
+        },
+        "cosine": {
+          "mean": 0.9945175604242024,
+          "std": 0.0007461359225634899
+        },
+        "multi_hop_hit_at_5": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "path_hit_rate": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      }
+    ],
+    "paired_bootstrap_trajectory": {
+      "diff": 0.1258713554476251,
+      "ci95_low": 0.11372472098705214,
+      "ci95_high": 0.13881948221087842,
+      "resamples": 500,
+      "unit": "trajectory",
+      "note": "Primary bootstrap unit: whole trajectories resampled; steps inside a trajectory are correlated."
+    },
+    "paired_bootstrap_row_auxiliary": {
+      "diff": 0.1258713554476251,
+      "ci95_low": 0.10646741832612841,
+      "ci95_high": 0.14546882355967133,
+      "resamples": 500,
+      "unit": "row_auxiliary",
+      "note": "Auxiliary row-level bootstrap; secondary to trajectory resampling."
+    },
+    "feature_widths": {
+      "state_dim": 16,
+      "action_feature_dim": 12,
+      "action_feature_blocks": [
+        "name",
+        "tool",
+        "relation_type"
+      ]
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 42,
+      "single_step": {
+        "raw_space": {
+          "global_mean": {
+            "mse": 0.9273795594424304,
+            "cosine": 0.7404004376804172,
+            "hit_at_5": 0.041666666666666664
+          },
+          "identity": {
+            "mse": 0.40315454045345017,
+            "cosine": 0.8286608723954605,
+            "hit_at_5": 0.6583333333333333
+          },
+          "state_only_ridge": {
+            "mse": 0.30857674520573924,
+            "cosine": 0.8701520802999165,
+            "hit_at_5": 0.45
+          },
+          "state_only_knn": {
+            "mse": 0.472493613419438,
+            "cosine": 0.8355342833915598,
+            "hit_at_5": 0.2833333333333333
+          },
+          "action_ridge": {
+            "mse": 0.010223947059743936,
+            "cosine": 0.9960234357475417,
+            "hit_at_5": 1.0
+          },
+          "action_knn": {
+            "mse": 0.28456299174260985,
+            "cosine": 0.9345707475637385,
+            "hit_at_5": 0.725
+          }
+        },
+        "standardized_space": {
+          "global_mean": {
+            "mse": 1.9199258913096693,
+            "cosine": 0.00041044514595059585,
+            "hit_at_5": 0.041666666666666664
+          },
+          "identity": {
+            "mse": 1.3848714143922927,
+            "cosine": 0.3273743033678151,
+            "hit_at_5": 0.49166666666666664
+          },
+          "state_only_ridge": {
+            "mse": 1.344408744622125,
+            "cosine": 0.3158126465217489,
+            "hit_at_5": 0.48333333333333334
+          },
+          "state_only_knn": {
+            "mse": 1.4983598594932024,
+            "cosine": 0.27198033024063867,
+            "hit_at_5": 0.24166666666666667
+          },
+          "action_ridge": {
+            "mse": 1.0830434166613834,
+            "cosine": 0.5508207333573958,
+            "hit_at_5": 0.9583333333333334
+          },
+          "action_knn": {
+            "mse": 1.3136922354512963,
+            "cosine": 0.4516611965911595,
+            "hit_at_5": 0.45
+          }
+        },
+        "paired_bootstrap_trajectory": {
+          "diff": 0.1258713554476251,
+          "ci95_low": 0.11372472098705214,
+          "ci95_high": 0.13881948221087842,
+          "resamples": 500,
+          "unit": "trajectory",
+          "note": "Primary bootstrap unit: whole trajectories resampled; steps inside a trajectory are correlated."
+        },
+        "paired_bootstrap_row_auxiliary": {
+          "diff": 0.1258713554476251,
+          "ci95_low": 0.10646741832612841,
+          "ci95_high": 0.14546882355967133,
+          "resamples": 500,
+          "unit": "row_auxiliary",
+          "note": "Auxiliary row-level bootstrap; secondary to trajectory resampling."
+        },
+        "feature_widths": {
+          "state_dim": 16,
+          "action_feature_dim": 12,
+          "action_feature_blocks": [
+            "name",
+            "tool",
+            "relation_type"
+          ]
+        },
+        "n_train": 360,
+        "n_test": 120
+      },
+      "rollout_curve": [
+        {
+          "horizon": 1,
+          "mse": 0.010183081423885515,
+          "cosine": 0.9915521926879893,
+          "multi_hop_hit_at_5": 1.0,
+          "path_hit_rate": 1.0
+        },
+        {
+          "horizon": 2,
+          "mse": 0.020868477427270896,
+          "cosine": 0.992170065654429,
+          "multi_hop_hit_at_5": 1.0,
+          "path_hit_rate": 1.0
+        },
+        {
+          "horizon": 3,
+          "mse": 0.03222789439281636,
+          "cosine": 0.993050511657932,
+          "multi_hop_hit_at_5": 1.0,
+          "path_hit_rate": 1.0
+        },
+        {
+          "horizon": 4,
+          "mse": 0.0435545428784074,
+          "cosine": 0.9937376590620368,
+          "multi_hop_hit_at_5": 1.0,
+          "path_hit_rate": 1.0
+        }
+      ]
+    },
+    {
+      "seed": 43,
+      "single_step": {
+        "raw_space": {
+          "global_mean": {
+            "mse": 1.6269805988447006,
+            "cosine": 0.5939413972209917,
+            "hit_at_5": 0.041666666666666664
+          },
+          "identity": {
+            "mse": 0.6988533234082775,
+            "cosine": 0.7523847190195608,
+            "hit_at_5": 0.5333333333333333
+          },
+          "state_only_ridge": {
+            "mse": 0.6049268026848774,
+            "cosine": 0.7989451275156351,
+            "hit_at_5": 0.45
+          },
+          "state_only_knn": {
+            "mse": 0.8808484387179927,
+            "cosine": 0.7522749757454449,
+            "hit_at_5": 0.275
+          },
+          "action_ridge": {
+            "mse": 0.011281251877322311,
+            "cosine": 0.9966938043311775,
+            "hit_at_5": 1.0
+          },
+          "action_knn": {
+            "mse": 0.5896031807616209,
+            "cosine": 0.8890091033432951,
+            "hit_at_5": 0.6333333333333333
+          }
+        },
+        "standardized_space": {
+          "global_mean": {
+            "mse": 2.4535436096728898,
+            "cosine": -0.0007748749530856203,
+            "hit_at_5": 0.041666666666666664
+          },
+          "identity": {
+            "mse": 1.4971480108580475,
+            "cosine": 0.40643749084617486,
+            "hit_at_5": 0.4583333333333333
+          },
+          "state_only_ridge": {
+            "mse": 1.534655644832324,
+            "cosine": 0.40480322423669884,
+            "hit_at_5": 0.4666666666666667
+          },
+          "state_only_knn": {
+            "mse": 1.6578728674111092,
+            "cosine": 0.3915967330663154,
+            "hit_at_5": 0.3
+          },
+          "action_ridge": {
+            "mse": 0.9782264720955995,
+            "cosine": 0.7006024196915864,
+            "hit_at_5": 0.975
+          },
+          "action_knn": {
+            "mse": 1.4215736480006016,
+            "cosine": 0.5871743727650698,
+            "hit_at_5": 0.49166666666666664
+          }
+        },
+        "paired_bootstrap_trajectory": {
+          "diff": 0.19774867681554234,
+          "ci95_low": 0.18204855297758327,
+          "ci95_high": 0.2185826885464948,
+          "resamples": 500,
+          "unit": "trajectory",
+          "note": "Primary bootstrap unit: whole trajectories resampled; steps inside a trajectory are correlated."
+        },
+        "paired_bootstrap_row_auxiliary": {
+          "diff": 0.19774867681554234,
+          "ci95_low": 0.17001951520423006,
+          "ci95_high": 0.227433024037265,
+          "resamples": 500,
+          "unit": "row_auxiliary",
+          "note": "Auxiliary row-level bootstrap; secondary to trajectory resampling."
+        },
+        "feature_widths": {
+          "state_dim": 16,
+          "action_feature_dim": 12,
+          "action_feature_blocks": [
+            "name",
+            "tool",
+            "relation_type"
+          ]
+        },
+        "n_train": 360,
+        "n_test": 120
+      },
+      "rollout_curve": [
+        {
+          "horizon": 1,
+          "mse": 0.010584268053772357,
+          "cosine": 0.9941885664311411,
+          "multi_hop_hit_at_5": 1.0,
+          "path_hit_rate": 1.0
+        },
+        {
+          "horizon": 2,
+          "mse": 0.021084086268048554,
+          "cosine": 0.9930862042886655,
+          "multi_hop_hit_at_5": 1.0,
+          "path_hit_rate": 1.0
+        },
+        {
+          "horizon": 3,
+          "mse": 0.034035942625406664,
+          "cosine": 0.9938295148481655,
+          "multi_hop_hit_at_5": 1.0,
+          "path_hit_rate": 1.0
+        },
+        {
+          "horizon": 4,
+          "mse": 0.046744102519785606,
+          "cosine": 0.9942919677506962,
+          "multi_hop_hit_at_5": 1.0,
+          "path_hit_rate": 1.0
+        }
+      ]
+    },
+    {
+      "seed": 44,
+      "single_step": {
+        "raw_space": {
+          "global_mean": {
+            "mse": 1.3890677169495713,
+            "cosine": 0.73726578778328,
+            "hit_at_5": 0.041666666666666664
+          },
+          "identity": {
+            "mse": 0.6371542316669204,
+            "cosine": 0.7899685185885824,
+            "hit_at_5": 0.6333333333333333
+          },
+          "state_only_ridge": {
+            "mse": 0.4524109089105059,
+            "cosine": 0.8603803653691572,
+            "hit_at_5": 0.5166666666666667
+          },
+          "state_only_knn": {
+            "mse": 0.6940647554869883,
+            "cosine": 0.8229111890744799,
+            "hit_at_5": 0.31666666666666665
+          },
+          "action_ridge": {
+            "mse": 0.011191361969083618,
+            "cosine": 0.996869948764523,
+            "hit_at_5": 1.0
+          },
+          "action_knn": {
+            "mse": 0.42677584867471474,
+            "cosine": 0.936092055615941,
+            "hit_at_5": 0.7416666666666667
+          }
+        },
+        "standardized_space": {
+          "global_mean": {
+            "mse": 2.9209345899086525,
+            "cosine": 0.00010728931917685881,
+            "hit_at_5": 0.041666666666666664
+          },
+          "identity": {
+            "mse": 1.9764820846132,
+            "cosine": 0.3234131132635189,
+            "hit_at_5": 0.4083333333333333
+          },
+          "state_only_ridge": {
+            "mse": 2.011021536004874,
+            "cosine": 0.324980429922544,
+            "hit_at_5": 0.39166666666666666
+          },
+          "state_only_knn": {
+            "mse": 2.147232168512107,
+            "cosine": 0.30887142453312394,
+            "hit_at_5": 0.25833333333333336
+          },
+          "action_ridge": {
+            "mse": 1.5381420864178432,
+            "cosine": 0.5734043203130926,
+            "hit_at_5": 0.9416666666666667
+          },
+          "action_knn": {
+            "mse": 1.9024774455461384,
+            "cosine": 0.4968504641651601,
+            "hit_at_5": 0.48333333333333334
+          }
+        },
+        "paired_bootstrap_trajectory": {
+          "diff": 0.13648958339536557,
+          "ci95_low": 0.1211618923377814,
+          "ci95_high": 0.1534257459510648,
+          "resamples": 500,
+          "unit": "trajectory",
+          "note": "Primary bootstrap unit: whole trajectories resampled; steps inside a trajectory are correlated."
+        },
+        "paired_bootstrap_row_auxiliary": {
+          "diff": 0.13648958339536557,
+          "ci95_low": 0.11218101111234265,
+          "ci95_high": 0.16108774172987325,
+          "resamples": 500,
+          "unit": "row_auxiliary",
+          "note": "Auxiliary row-level bootstrap; secondary to trajectory resampling."
+        },
+        "feature_widths": {
+          "state_dim": 16,
+          "action_feature_dim": 12,
+          "action_feature_blocks": [
+            "name",
+            "tool",
+            "relation_type"
+          ]
+        },
+        "n_train": 360,
+        "n_test": 120
+      },
+      "rollout_curve": [
+        {
+          "horizon": 1,
+          "mse": 0.010769466782450776,
+          "cosine": 0.9929142834058291,
+          "multi_hop_hit_at_5": 1.0,
+          "path_hit_rate": 1.0
+        },
+        {
+          "horizon": 2,
+          "mse": 0.02240321493893836,
+          "cosine": 0.994123625006738,
+          "multi_hop_hit_at_5": 1.0,
+          "path_hit_rate": 1.0
+        },
+        {
+          "horizon": 3,
+          "mse": 0.03311363630966954,
+          "cosine": 0.9950154429484634,
+          "multi_hop_hit_at_5": 1.0,
+          "path_hit_rate": 1.0
+        },
+        {
+          "horizon": 4,
+          "mse": 0.04655989904747553,
+          "cosine": 0.9955230544598742,
+          "multi_hop_hit_at_5": 1.0,
+          "path_hit_rate": 1.0
+        }
+      ]
+    }
+  ],
+  "boundary_note": "",
+  "interpretation": [
+    "Synthetic trajectories carry a persistent state component plus an identifiable action transition vector.",
+    "On the random split the action-conditioned Ridge should beat the state-only Ridge; paired trajectory bootstrap CI supports or rejects the gain.",
+    "One-hot encoders have no mechanism to generalize to unseen action/tool categories; held-out splits expose this coverage boundary.",
+    "Teacher-forced rollout conditions on recorded actions; it does not select actions or execute a closed loop."
+  ],
+  "disclaimer": "【合成实验】本报告全部数据由 atb 包内合成器生成；不代表真实 Agent 轨迹、真实嵌入或已训练的 JEPA 模型。指标仅用于验证离线评测管线与基线行为。",
+  "report_meta": {
+    "stage": "p2b_action_rollout",
+    "synthetic": true,
+    "disclaimer": "【合成实验】本报告全部数据由 atb 包内合成器生成；不代表真实 Agent 轨迹、真实嵌入或已训练的 JEPA 模型。指标仅用于验证离线评测管线与基线行为。",
+    "timestamp": "20261227-221539",
+    "seed": 42,
+    "package": "atb"
+  }
+}

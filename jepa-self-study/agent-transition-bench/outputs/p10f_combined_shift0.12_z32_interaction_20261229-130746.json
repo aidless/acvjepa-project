@@ -1,0 +1,194 @@
+{
+  "config": {
+    "package_version": "0.1.0",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "dim": 8,
+    "n_actions": 5,
+    "source_envs": 4,
+    "source_n": 150,
+    "source_eval_n": 100,
+    "source_var": 0.12,
+    "shift": 0.12,
+    "trajectories": 40,
+    "horizon": 20,
+    "warmup": 20,
+    "eval_trajectories": 20,
+    "ridge_alpha": 1.0,
+    "noise": 0.05,
+    "bootstrap": 500,
+    "block_size": 25,
+    "rollout_horizon": 4,
+    "o_dim": 32,
+    "obs_noise": 0.1,
+    "z_dim": 32,
+    "rep_hidden": 32,
+    "rep_steps": 400,
+    "rep_batch": 64,
+    "rep_lr": 0.005,
+    "ema_tau": 0.99,
+    "rep_ttt_lr": 0.01,
+    "direct_hidden": 32,
+    "direct_steps": 400,
+    "direct_batch": 64,
+    "direct_lr": 0.02,
+    "direct_ttt_lr": 0.01,
+    "grad_clip": 5.0,
+    "decoder_alpha": 0.01,
+    "readout_loss": "latent",
+    "experiment_kind": "synthetic_dynamics_shift_readout_loss_capacity_interaction",
+    "closed_loop": false,
+    "semantics": "At fixed z_dim=32, only the readout-TTT loss changes: latent MSE to E_t(o_{t+1}) vs observation MSE through the same source-fit ridge decoder D. Stream, seeds, encoder/target encoder, decoder, learning rate and direct observation baseline are identical; the latent arm must reproduce P10d's z=32 arm.",
+    "elapsed_seconds": 5.4524,
+    "readout_loss_arms": [
+      "latent",
+      "obs"
+    ],
+    "continuity_with_p10d": {
+      "verified": true,
+      "max_abs_diff": 0.0,
+      "tolerance": 1e-09,
+      "compared": "p10f.latent(z=32) vs p10d.cap_large(z=32)"
+    }
+  },
+  "arms": {
+    "latent": {
+      "obs_readout_mse_tail": {
+        "mean": 0.035578278946439876,
+        "std": 0.002589546701966359
+      },
+      "latent_readout_mse_tail": {
+        "mean": 0.02399608522725048,
+        "std": 0.0011104174927297585
+      },
+      "obs_predictor_mse_tail": {
+        "mean": 0.05514093333323561,
+        "std": 0.007870609513484134
+      },
+      "obs_frozen_mse_tail": {
+        "mean": 0.04364018796475259,
+        "std": 0.0021786659771572616
+      },
+      "direct_obs_ttt_mse_tail": {
+        "mean": 0.03573561699457521,
+        "std": 0.002886157977284954
+      },
+      "readout_minus_direct_diff": {
+        "mean": -0.00015733804813533088,
+        "std": 0.0031488198289645365
+      },
+      "readout_minus_direct": {
+        "diff": {
+          "mean": -0.00015733804813533088,
+          "std": 0.0031488198289645365
+        },
+        "n_seeds_ci95_high_below_zero": 2,
+        "n_seeds": 5
+      }
+    },
+    "obs": {
+      "obs_readout_mse_tail": {
+        "mean": 0.06281293626072926,
+        "std": 0.01274030159637625
+      },
+      "latent_readout_mse_tail": {
+        "mean": 0.02302655611160327,
+        "std": 0.0018840886419873293
+      },
+      "obs_predictor_mse_tail": {
+        "mean": 0.05514093333323561,
+        "std": 0.007870609513484134
+      },
+      "obs_frozen_mse_tail": {
+        "mean": 0.04364018796475259,
+        "std": 0.0021786659771572616
+      },
+      "direct_obs_ttt_mse_tail": {
+        "mean": 0.03573561699457521,
+        "std": 0.002886157977284954
+      },
+      "readout_minus_direct_diff": {
+        "mean": 0.027077319266154053,
+        "std": 0.012324636297089046
+      },
+      "readout_minus_direct": {
+        "diff": {
+          "mean": 0.027077319266154053,
+          "std": 0.012324636297089046
+        },
+        "n_seeds_ci95_high_below_zero": 0,
+        "n_seeds": 5
+      }
+    }
+  },
+  "paired_obs_minus_latent": {
+    "obs_readout_mse_tail": {
+      "obs_minus_latent": {
+        "mean": 0.02723465731428939,
+        "std": 0.011028123514837115
+      },
+      "n_seeds_obs_lower": 0,
+      "n_seeds": 5
+    },
+    "latent_readout_mse_tail": {
+      "obs_minus_latent": {
+        "mean": -0.0009695291156472087,
+        "std": 0.0009416515508349524
+      },
+      "n_seeds_obs_lower": 4,
+      "n_seeds": 5
+    },
+    "obs_predictor_mse_tail": {
+      "obs_minus_latent": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "n_seeds_obs_lower": 0,
+      "n_seeds": 5
+    },
+    "obs_frozen_mse_tail": {
+      "obs_minus_latent": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "n_seeds_obs_lower": 0,
+      "n_seeds": 5
+    },
+    "direct_obs_ttt_mse_tail": {
+      "obs_minus_latent": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "n_seeds_obs_lower": 0,
+      "n_seeds": 5
+    },
+    "readout_minus_direct_diff": {
+      "obs_minus_latent": {
+        "mean": 0.027234657314289378,
+        "std": 0.011028123514837113
+      },
+      "n_seeds_obs_lower": 0,
+      "n_seeds": 5
+    }
+  },
+  "interpretation": [
+    "The latent arm at z=32 must reproduce P10d's large arm (readout, direct, gap mean/std); verified by the --p10d-json gate or omitted when not supplied.",
+    "P10e at z=8 found the observation-aligned readout halved the gap; P10f tests whether that fix transfers to z=32.",
+    "If obs_readout_mse_tail is lower than the latent arm on all seeds at z=32, the two fixes combine; if it is higher, loss space and capacity interact.",
+    "Best-known-configuration check only; still synthetic toy, no real JEPA encoder, no real Agent data, no closed loop."
+  ],
+  "disclaimer": "【合成玩具实验】本报告由 atb 包内合成动力学、随机观测投影、NumPy 手写小 encoder/predictor 与 Ridge 解码器生成；不代表真实 Agent 轨迹、真实嵌入或已训练的 JEPA 世界模型，也不代表任何真实环境中的测试时适应。指标仅用于验证离线评测管线、对照设计与统计口径。",
+  "report_meta": {
+    "stage": "p10f_combined",
+    "synthetic": true,
+    "disclaimer": "【合成实验】本报告全部数据由 atb 包内合成器生成；不代表真实 Agent 轨迹、真实嵌入或已训练的 JEPA 模型。指标仅用于验证离线评测管线与基线行为。",
+    "timestamp": "20261229-130746",
+    "seed": 42,
+    "package": "atb"
+  }
+}
