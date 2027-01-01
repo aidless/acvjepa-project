@@ -7,7 +7,7 @@ torch==2.5.1+cu121            # or a CPU-only build; Windows wheels lack libuv -
 numpy==2.5.1
 
 # --- config / crypto / observability ---
-PyYAML==6.0.3
+PyYAML==6.0.4
 cryptography==50.0.0          # Ed25519 HITL ledger
 prometheus-client==0.26.0     # distributed_training_observability.py
 
