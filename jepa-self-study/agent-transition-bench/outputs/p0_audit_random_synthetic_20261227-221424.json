@@ -1,0 +1,138 @@
+{
+  "config": {
+    "package_version": "0.1.0",
+    "n_total": 400,
+    "n_train": 320,
+    "n_test": 80,
+    "dim": 32,
+    "split": "random",
+    "test_ratio": 0.2,
+    "seed": 42,
+    "knn_k": 10,
+    "ridge_alpha": 1.0,
+    "bootstrap": 1000
+  },
+  "raw_space": {
+    "identity": {
+      "cos_mean": 0.9857721303486684,
+      "cos_std": 0.003432997997852319,
+      "variance_ratio": 1.000062855510403,
+      "hit_at_5": 0.0375,
+      "bootstrap_minus_global_mean": {
+        "diff": -0.007018106558719972,
+        "ci95_low": -0.007436586565232709,
+        "ci95_high": -0.0066456640125271416,
+        "resamples": 1000,
+        "unit": "group"
+      }
+    },
+    "global_mean": {
+      "cos_mean": 0.9927902369073884,
+      "cos_std": 0.00183355416449707,
+      "variance_ratio": 0.9875014536470688,
+      "hit_at_5": 0.0625,
+      "bootstrap_minus_global_mean": {
+        "diff": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "resamples": 1000,
+        "unit": "group"
+      }
+    },
+    "source_knn_mean": {
+      "cos_mean": 0.9920010747285882,
+      "cos_std": 0.002232871564384043,
+      "variance_ratio": 0.9849462344600332,
+      "hit_at_5": 0.075,
+      "bootstrap_minus_global_mean": {
+        "diff": -0.0007891621788003192,
+        "ci95_low": -0.0009268146704344639,
+        "ci95_high": -0.0006548756506817885,
+        "resamples": 1000,
+        "unit": "group"
+      }
+    },
+    "ridge": {
+      "cos_mean": 0.9919794210574595,
+      "cos_std": 0.0021206887935784615,
+      "variance_ratio": 0.9876038925334947,
+      "hit_at_5": 0.0875,
+      "bootstrap_minus_global_mean": {
+        "diff": -0.0008108158499290335,
+        "ci95_low": -0.0009926701352648473,
+        "ci95_high": -0.0006549342052596227,
+        "resamples": 1000,
+        "unit": "group"
+      }
+    }
+  },
+  "standardized_space": {
+    "identity": {
+      "cos_mean": -0.014415120574095702,
+      "cos_std": 0.17526355158544113,
+      "variance_ratio": 0.9406877313445069,
+      "hit_at_5": 0.0375,
+      "bootstrap_minus_global_mean": {
+        "diff": -0.013534666397095779,
+        "ci95_low": -0.044847632402655976,
+        "ci95_high": 0.018667469231643856,
+        "resamples": 1000,
+        "unit": "group"
+      }
+    },
+    "global_mean": {
+      "cos_mean": -0.0008804541769999282,
+      "cos_std": 0.006830567064644199,
+      "variance_ratio": 2.949394504549452e-29,
+      "hit_at_5": 0.0625,
+      "bootstrap_minus_global_mean": {
+        "diff": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "resamples": 1000,
+        "unit": "group"
+      }
+    },
+    "source_knn_mean": {
+      "cos_mean": 0.0015444120850106268,
+      "cos_std": 0.18664056019383993,
+      "variance_ratio": 0.09761266487708158,
+      "hit_at_5": 0.05,
+      "bootstrap_minus_global_mean": {
+        "diff": 0.002424866262010557,
+        "ci95_low": -0.025141721622748064,
+        "ci95_high": 0.02958499649820172,
+        "resamples": 1000,
+        "unit": "group"
+      }
+    },
+    "ridge": {
+      "cos_mean": -0.006563758345507103,
+      "cos_std": 0.17051231405852363,
+      "variance_ratio": 0.10460751957408032,
+      "hit_at_5": 0.0375,
+      "bootstrap_minus_global_mean": {
+        "diff": -0.005683304168507171,
+        "ci95_low": -0.0444929644053655,
+        "ci95_high": 0.030808571713778626,
+        "resamples": 1000,
+        "unit": "group"
+      }
+    }
+  },
+  "gate_notes": [
+    "Increment over global_mean is supported only when the paired 95% CI does not cross 0.",
+    "Random row split is a smoke test; formal generalization claims need group or time split.",
+    "Cosine / variance ratio are process metrics; downstream retrieval or task success are primary."
+  ],
+  "data_source": "synthetic",
+  "disclaimer": "【合成实验】本报告全部数据由 atb 包内合成器生成；不代表真实 Agent 轨迹、真实嵌入或已训练的 JEPA 模型。指标仅用于验证离线评测管线与基线行为。",
+  "report_meta": {
+    "stage": "p0_audit",
+    "synthetic": true,
+    "disclaimer": "【合成实验】本报告全部数据由 atb 包内合成器生成；不代表真实 Agent 轨迹、真实嵌入或已训练的 JEPA 模型。指标仅用于验证离线评测管线与基线行为。",
+    "timestamp": "20261227-221424",
+    "seed": 42,
+    "package": "atb"
+  }
+}

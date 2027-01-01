@@ -1,0 +1,365 @@
+{
+  "overall_status": "PASS",
+  "exit_code": 0,
+  "checks": [
+    {
+      "id": "data.required_fields",
+      "name": "必需字段完整（轨迹 id / 状态 / 下一状态）",
+      "status": "PASS",
+      "severity": "BLOCK",
+      "measured": {
+        "missing": [],
+        "n_rows": 18
+      },
+      "threshold": "trajectory_id, state, next_state 均存在",
+      "evidence": "所有记录含必需字段。",
+      "remediation": "—"
+    },
+    {
+      "id": "data.finite_vectors",
+      "name": "向量无 NaN / Inf",
+      "status": "PASS",
+      "severity": "BLOCK",
+      "measured": {
+        "non_finite": []
+      },
+      "threshold": "state / next_state 全部有限",
+      "evidence": "向量全部有限。",
+      "remediation": "—"
+    },
+    {
+      "id": "data.dimension_consistent",
+      "name": "向量维度一致",
+      "status": "PASS",
+      "severity": "BLOCK",
+      "measured": {
+        "dimensions": [
+          6
+        ]
+      },
+      "threshold": "单一固定维度",
+      "evidence": "维度 [6] 一致。",
+      "remediation": "—"
+    },
+    {
+      "id": "data.duplicate_step_keys",
+      "name": "(轨迹 id, step) 无重复",
+      "status": "PASS",
+      "severity": "BLOCK",
+      "measured": {
+        "duplicates": [],
+        "rows_without_step": 0
+      },
+      "threshold": "每个 (trajectory_id, step) 唯一",
+      "evidence": "步骤键唯一。",
+      "remediation": "—"
+    },
+    {
+      "id": "data.split_no_leakage",
+      "name": "train / test 轨迹不重叠",
+      "status": "PASS",
+      "severity": "BLOCK",
+      "measured": {
+        "overlap": [],
+        "n_train": 4,
+        "n_test": 2
+      },
+      "threshold": "交集为空",
+      "evidence": "训练 / 测试轨迹不相交。",
+      "remediation": "—"
+    },
+    {
+      "id": "data.time_order",
+      "name": "轨迹内时间顺序单调",
+      "status": "PASS",
+      "severity": "BLOCK",
+      "measured": {
+        "violations": []
+      },
+      "threshold": "时间戳单调不减",
+      "evidence": "轨迹内时间顺序正常。",
+      "remediation": "—"
+    },
+    {
+      "id": "data.sample_size",
+      "name": "样本量 / 轨迹量达到下限",
+      "status": "PASS",
+      "severity": "BLOCK",
+      "measured": {
+        "n_rows": 18,
+        "n_trajectories": 6
+      },
+      "threshold": "rows ≥ 8，trajectories ≥ 3",
+      "evidence": "rows=18，trajectories=6。",
+      "remediation": "—"
+    },
+    {
+      "id": "health.state_spread",
+      "name": "状态向量离散度（坍塌检测）",
+      "status": "PASS",
+      "severity": "WARN",
+      "measured": {
+        "mean_per_dim_std": 0.8989090517719859
+      },
+      "threshold": "≥ 0.05",
+      "evidence": "平均逐维标准差 0.8989。",
+      "remediation": "—"
+    },
+    {
+      "id": "health.effective_rank",
+      "name": "嵌入有效秩（participation ratio）",
+      "status": "PASS",
+      "severity": "WARN",
+      "measured": {
+        "effective_rank": 4.374751441995946
+      },
+      "threshold": "≥ 1.5",
+      "evidence": "有效秩 4.3748。",
+      "remediation": "—"
+    },
+    {
+      "id": "health.mean_pairwise_cosine",
+      "name": "成对余弦相似度（近常数检测）",
+      "status": "PASS",
+      "severity": "WARN",
+      "measured": {
+        "mean_off_diagonal_cosine": 0.035054178242610305
+      },
+      "threshold": "≤ 0.95",
+      "evidence": "平均离对角余弦 0.0351。",
+      "remediation": "—"
+    },
+    {
+      "id": "health.duplicate_ratio",
+      "name": "近重复向量比例",
+      "status": "PASS",
+      "severity": "WARN",
+      "measured": {
+        "duplicate_ratio": 0.0,
+        "cosine_threshold": 0.999
+      },
+      "threshold": "≤ 0.05",
+      "evidence": "近重复比例 0.0000。",
+      "remediation": "—"
+    },
+    {
+      "id": "prediction.baselines_present",
+      "name": "强基线齐备",
+      "status": "PASS",
+      "severity": "WARN",
+      "measured": {
+        "present": [
+          "action_ridge",
+          "global_mean",
+          "identity",
+          "state_only_ridge"
+        ]
+      },
+      "threshold": "包含 ['global_mean', 'identity', 'state_only_ridge', 'action_ridge']",
+      "evidence": "全部要求基线存在。",
+      "remediation": "—"
+    },
+    {
+      "id": "prediction.main_metrics_finite",
+      "name": "主指标有限（cosine / MSE / hit@5）",
+      "status": "PASS",
+      "severity": "WARN",
+      "measured": {
+        "cosine": 0.38,
+        "mse": 0.5,
+        "hit_at_5": 0.7
+      },
+      "threshold": "cosine, mse, hit_at_5 有限",
+      "evidence": "主指标全部有限。",
+      "remediation": "—"
+    },
+    {
+      "id": "prediction.action_vs_state_gain",
+      "name": "动作条件增益（轨迹级 CI）",
+      "status": "PASS",
+      "severity": "WARN",
+      "measured": {
+        "state_only_cosine": 0.22,
+        "action_cosine": 0.38,
+        "cosine_gain": 0.16,
+        "ci95_low": 0.05,
+        "ci95_high": 0.27,
+        "bootstrap_unit": "trajectory"
+      },
+      "threshold": "CI 下界 > 0 且增益 ≥ 0.0",
+      "evidence": "增益 0.1600，CI=[0.0500, 0.2700]（轨迹级）。",
+      "remediation": "—"
+    },
+    {
+      "id": "prediction.neural_optional",
+      "name": "可选神经编码器指标（P5 复用）",
+      "status": "SKIP",
+      "severity": "WARN",
+      "measured": null,
+      "threshold": "神经指标存在且有限",
+      "evidence": "未提供 / 未运行神经模型；检查跳过，不伪造数值。",
+      "remediation": "—"
+    },
+    {
+      "id": "prediction.sigreg_reference",
+      "name": "SIGReg 坍塌参考（不替代预测增益门禁）",
+      "status": "SKIP",
+      "severity": "WARN",
+      "measured": null,
+      "threshold": "—",
+      "evidence": "未提供 SIGReg 结果；参考检查跳过。",
+      "remediation": "—"
+    },
+    {
+      "id": "coverage.unseen_action",
+      "name": "未见动作类别比例",
+      "status": "PASS",
+      "severity": "WARN",
+      "measured": {
+        "unseen_action_count": 0,
+        "ratio": 0.0,
+        "n_test_rows": 6
+      },
+      "threshold": "≤ 0.1",
+      "evidence": "未见动作比例 0.0000（0/6）。",
+      "remediation": "—"
+    },
+    {
+      "id": "coverage.unseen_tool",
+      "name": "未见工具类别比例",
+      "status": "PASS",
+      "severity": "WARN",
+      "measured": {
+        "unseen_tool_count": 0,
+        "ratio": 0.0,
+        "n_test_rows": 6
+      },
+      "threshold": "≤ 0.1",
+      "evidence": "未见工具比例 0.0000（0/6）。",
+      "remediation": "—"
+    },
+    {
+      "id": "coverage.zero_onehot",
+      "name": "动作 one-hot 全零比例",
+      "status": "PASS",
+      "severity": "WARN",
+      "measured": {
+        "zero_onehot_ratio": 0.0
+      },
+      "threshold": "≤ 0.2",
+      "evidence": "全零 one-hot 比例 0.0000。",
+      "remediation": "—"
+    }
+  ],
+  "meta": {
+    "data_source": "built_in_fixture",
+    "synthetic": true,
+    "experiment_kind": "real_vector_gate_fixture",
+    "timestamp": "20261227-230428",
+    "config_source": "default_thresholds"
+  },
+  "config_used": {
+    "min_rows": 8,
+    "min_trajectories": 3,
+    "check_time_order": true,
+    "min_state_std": 0.05,
+    "min_eff_rank": 1.5,
+    "max_mean_cosine": 0.95,
+    "max_duplicate_ratio": 0.05,
+    "duplicate_cosine": 0.999,
+    "min_cosine_gain": 0.0,
+    "min_bootstrap_trajectories": 2,
+    "required_baselines": [
+      "global_mean",
+      "identity",
+      "state_only_ridge",
+      "action_ridge"
+    ],
+    "max_unseen_action_ratio": 0.1,
+    "max_unseen_tool_ratio": 0.1,
+    "max_zero_onehot_ratio": 0.2,
+    "severity": {
+      "state_spread": "WARN",
+      "effective_rank": "WARN",
+      "mean_pairwise_cosine": "WARN",
+      "duplicate_ratio": "WARN",
+      "unseen_action": "WARN",
+      "unseen_tool": "WARN",
+      "zero_onehot": "WARN"
+    }
+  },
+  "threshold_note": "阈值为教学 / CI 占位默认值，需按真实数据与任务校准；不构成通用科学标准。",
+  "metrics": {
+    "methods": {
+      "global_mean": {
+        "cosine": {
+          "mean": 0.1
+        },
+        "mse": {
+          "mean": 0.8
+        },
+        "hit_at_5": {
+          "mean": 0.5
+        }
+      },
+      "identity": {
+        "cosine": {
+          "mean": 0.05
+        },
+        "mse": {
+          "mean": 0.9
+        },
+        "hit_at_5": {
+          "mean": 0.4
+        }
+      },
+      "state_only_ridge": {
+        "cosine": {
+          "mean": 0.22
+        },
+        "mse": {
+          "mean": 0.6
+        },
+        "hit_at_5": {
+          "mean": 0.6
+        }
+      },
+      "action_ridge": {
+        "cosine": {
+          "mean": 0.38
+        },
+        "mse": {
+          "mean": 0.5
+        },
+        "hit_at_5": {
+          "mean": 0.7
+        }
+      }
+    },
+    "bootstrap_trajectory": {
+      "diff": 0.16,
+      "ci95_low": 0.05,
+      "ci95_high": 0.27,
+      "unit": "trajectory"
+    },
+    "n_test_trajectories": 2,
+    "split": {
+      "train_trajectories": [
+        "fx_a",
+        "fx_b",
+        "fx_c",
+        "fx_d"
+      ],
+      "test_trajectories": [
+        "fx_e",
+        "fx_f"
+      ]
+    },
+    "coverage": {
+      "unseen_action_count": 0,
+      "unseen_tool_count": 0,
+      "zero_onehot_ratio": 0.0,
+      "n_test_rows": 6
+    }
+  }
+}

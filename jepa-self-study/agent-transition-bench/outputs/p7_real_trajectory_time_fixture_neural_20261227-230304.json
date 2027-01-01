@@ -1,0 +1,400 @@
+{
+  "config": {
+    "mode": "time",
+    "seeds": [
+      2
+    ],
+    "test_ratio": 0.25,
+    "ridge_alpha": 1.0,
+    "knn_k": 8,
+    "horizon": 3,
+    "bootstrap": 300,
+    "data_source": "built_in_fixture",
+    "teacher_forced": true,
+    "closed_loop": false,
+    "world_model_trained": true,
+    "neural_enabled": true
+  },
+  "data_summary": {
+    "n_trajectories": 3,
+    "n_vector_rows": 7,
+    "n_label_rows": 0,
+    "n_dropped": 3,
+    "dropped_by_reason": {
+      "bad_json": 1,
+      "missing_next_vector": 1,
+      "dimension_mismatch": 1
+    },
+    "dropped_rows": [
+      {
+        "line_no": 8,
+        "reason": "bad_json",
+        "detail": "JSON decode failed: Expecting property name enclosed in double quotes"
+      },
+      {
+        "line_no": 9,
+        "reason": "missing_next_vector",
+        "detail": "none of next_state_vector/next_observation_vector/next_state/next_observation/state_after/target present"
+      },
+      {
+        "line_no": 10,
+        "reason": "dimension_mismatch",
+        "detail": "state dim 4 != next dim 3"
+      }
+    ],
+    "vector_dim": 4,
+    "missing_field_counts": {
+      "timestamp": 0,
+      "action_name": 0,
+      "tool": 0,
+      "action_params": 2,
+      "tool_result": 4,
+      "error": 7,
+      "success": 0,
+      "reward": 0
+    },
+    "vocab_sizes": {
+      "action_name": 2,
+      "tool": 2,
+      "relation_type": 2,
+      "action_feature_dim": 6
+    },
+    "unseen": {
+      "test_unseen_action_count": 2,
+      "test_unseen_tool_count": 2
+    },
+    "label_availability": {
+      "n_with_success": 7,
+      "n_with_reward": 7
+    },
+    "split_info": {
+      "mode": "time",
+      "test_ratio": 0.25,
+      "trajectories_may_be_split": true,
+      "note": "Time split orders rows by timestamp/step; it does not guarantee each trajectory stays on one side."
+    },
+    "n_train_rows": 5,
+    "n_test_rows": 2
+  },
+  "single_step": {
+    "action_knn": {
+      "mse": {
+        "mean": 1.0859351567065,
+        "std": 0.0
+      },
+      "cosine": {
+        "mean": -0.07920009350543625,
+        "std": 0.0
+      },
+      "hit_at_5": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    },
+    "action_ridge": {
+      "mse": {
+        "mean": 0.8132316109497041,
+        "std": 0.0
+      },
+      "cosine": {
+        "mean": 0.3963373526266219,
+        "std": 0.0
+      },
+      "hit_at_5": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    },
+    "global_mean": {
+      "mse": {
+        "mean": 1.0859351567065,
+        "std": 0.0
+      },
+      "cosine": {
+        "mean": -0.07920009350543625,
+        "std": 0.0
+      },
+      "hit_at_5": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    },
+    "identity": {
+      "mse": {
+        "mean": 1.9358782335374998,
+        "std": 0.0
+      },
+      "cosine": {
+        "mean": -0.14919326088662893,
+        "std": 0.0
+      },
+      "hit_at_5": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    },
+    "state_only_knn": {
+      "mse": {
+        "mean": 1.0859351567065,
+        "std": 0.0
+      },
+      "cosine": {
+        "mean": -0.07920009350543622,
+        "std": 0.0
+      },
+      "hit_at_5": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    },
+    "state_only_ridge": {
+      "mse": {
+        "mean": 4.025517588509617,
+        "std": 0.0
+      },
+      "cosine": {
+        "mean": 0.2549172973392754,
+        "std": 0.0
+      },
+      "hit_at_5": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    }
+  },
+  "rollout_curve": [
+    {
+      "horizon": 1,
+      "mse": {
+        "mean": 1.1706683141269958,
+        "std": 0.0
+      },
+      "cosine": {
+        "mean": 0.27863094534654886,
+        "std": 0.0
+      },
+      "multi_hop_hit_at_5": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "path_hit_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    },
+    {
+      "horizon": 2,
+      "mse": {
+        "mean": 0.40851825438167055,
+        "std": 0.0
+      },
+      "cosine": {
+        "mean": 0.002429323763452229,
+        "std": 0.0
+      },
+      "multi_hop_hit_at_5": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "path_hit_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  ],
+  "bootstrap_trajectory": {
+    "diff": 0.1414200552873465,
+    "ci95_low": 0.1414200552873465,
+    "ci95_high": 0.1414200552873465,
+    "resamples": 300,
+    "unit": "trajectory",
+    "note": "Primary bootstrap unit: whole trajectories resampled; steps inside a trajectory are correlated."
+  },
+  "bootstrap_row_auxiliary": {
+    "diff": 0.1414200552873465,
+    "ci95_low": -0.16569609174782302,
+    "ci95_high": 0.448536202322516,
+    "resamples": 300,
+    "unit": "row_auxiliary",
+    "note": "Auxiliary row-level bootstrap; secondary to trajectory resampling."
+  },
+  "label_stats": {
+    "n_label_rows": 7,
+    "n_with_success": 7,
+    "n_with_reward": 7,
+    "success_rate": 0.8571428571428571,
+    "reward_mean": 0.34285714285714286,
+    "reward_std": 0.16781914463529615,
+    "reward_min": 0.0,
+    "reward_max": 0.5,
+    "success_rate_by_tool": {
+      "browser": {
+        "n": 2,
+        "success_rate": 1.0
+      },
+      "search": {
+        "n": 2,
+        "success_rate": 1.0
+      },
+      "web": {
+        "n": 3,
+        "success_rate": 0.6666666666666666
+      }
+    },
+    "label_only_world_model_trained": false,
+    "note": "Scalar reward/success statistics only; no state transition model or world model is trained from label-only data."
+  },
+  "neural": {
+    "enabled": true,
+    "reason_code": null,
+    "reason": "",
+    "config": {
+      "z_dim": 6,
+      "hidden": 16,
+      "steps": 150,
+      "batch": 16,
+      "lr": 0.001,
+      "ema_tau": 0.99,
+      "grad_clip": 1.0
+    },
+    "metrics": {
+      "train_loss_tail": {
+        "mean": 0.0029134865788707936,
+        "std": 0.0
+      },
+      "mse": {
+        "mean": 0.6073759113595613,
+        "std": 0.0
+      },
+      "cosine": {
+        "mean": 0.12934816439520458,
+        "std": 0.0
+      },
+      "var_ratio": {
+        "mean": 1.0962660335303978,
+        "std": 0.0
+      },
+      "eff_rank": {
+        "mean": 1.0000000000000002,
+        "std": 0.0
+      },
+      "probe_r2": {
+        "mean": -0.48599142550248,
+        "std": 0.0
+      },
+      "hit_at_5": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    },
+    "per_seed": [
+      {
+        "seed": 2,
+        "metrics": {
+          "mse": 0.6073759113595613,
+          "cosine": 0.12934816439520458,
+          "var_ratio": 1.0962660335303978,
+          "eff_rank": 1.0000000000000002,
+          "probe_r2": -0.48599142550248,
+          "hit_at_5": 1.0,
+          "train_loss_tail": 0.0029134865788707936
+        },
+        "skipped": false
+      }
+    ],
+    "note": "Mini P5-style encoder/predictor trained on cached offline vectors; teacher-forced offline evaluation; not a real Agent world model."
+  },
+  "per_seed": [
+    {
+      "seed": 2,
+      "single_step": {
+        "global_mean": {
+          "mse": 1.0859351567065,
+          "cosine": -0.07920009350543625,
+          "hit_at_5": 1.0
+        },
+        "identity": {
+          "mse": 1.9358782335374998,
+          "cosine": -0.14919326088662893,
+          "hit_at_5": 1.0
+        },
+        "state_only_ridge": {
+          "mse": 4.025517588509617,
+          "cosine": 0.2549172973392754,
+          "hit_at_5": 1.0
+        },
+        "state_only_knn": {
+          "mse": 1.0859351567065,
+          "cosine": -0.07920009350543622,
+          "hit_at_5": 1.0
+        },
+        "action_ridge": {
+          "mse": 0.8132316109497041,
+          "cosine": 0.3963373526266219,
+          "hit_at_5": 1.0
+        },
+        "action_knn": {
+          "mse": 1.0859351567065,
+          "cosine": -0.07920009350543625,
+          "hit_at_5": 1.0
+        }
+      },
+      "rollout": [
+        {
+          "horizon": 1,
+          "mse": 1.1706683141269958,
+          "cosine": 0.27863094534654886,
+          "multi_hop_hit_at_5": 1.0,
+          "path_hit_rate": 0.0
+        },
+        {
+          "horizon": 2,
+          "mse": 0.40851825438167055,
+          "cosine": 0.002429323763452229,
+          "multi_hop_hit_at_5": 1.0,
+          "path_hit_rate": 0.0
+        }
+      ],
+      "bootstrap_trajectory": {
+        "diff": 0.1414200552873465,
+        "ci95_low": 0.1414200552873465,
+        "ci95_high": 0.1414200552873465,
+        "resamples": 300,
+        "unit": "trajectory",
+        "note": "Primary bootstrap unit: whole trajectories resampled; steps inside a trajectory are correlated."
+      },
+      "bootstrap_row_auxiliary": {
+        "diff": 0.1414200552873465,
+        "ci95_low": -0.16569609174782302,
+        "ci95_high": 0.448536202322516,
+        "resamples": 300,
+        "unit": "row_auxiliary",
+        "note": "Auxiliary row-level bootstrap; secondary to trajectory resampling."
+      },
+      "n_train": 5,
+      "n_test": 2,
+      "unseen": {
+        "test_unseen_action_count": 2,
+        "test_unseen_tool_count": 2
+      }
+    }
+  ],
+  "boundary_notes": [
+    "Teacher-forced rollout feeds recorded actions; this is not autonomous planning or closed-loop control (closed_loop=false).",
+    "Action one-hot vocabulary is fitted on training trajectories only; unseen test categories produce an all-zero block and are counted explicitly.",
+    "Built-in fixture rows are synthetic and must not be reported as real Agent trajectories.",
+    "No external model, network call, or local embedding inference occurs."
+  ],
+  "report_meta": {
+    "stage": "p7_real_trajectory",
+    "synthetic": true,
+    "data_source": "built_in_fixture",
+    "closed_loop": false,
+    "teacher_forced": true,
+    "experiment_kind": "real_trajectory_ingestion_fixture",
+    "disclaimer": "【内置夹具实验】本报告使用 atb 包内合成夹具行；不是真实 Agent 轨迹、真实嵌入或已训练模型。指标仅用于校验离线接入管线与基线行为。",
+    "timestamp": "20261227-230304",
+    "seed": 2,
+    "package": "atb"
+  }
+}

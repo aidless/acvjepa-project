@@ -1,0 +1,670 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "p9.frozen_mse_tail",
+      "file": "p9_ttt_shift_shift0.6_20261229-111240.json",
+      "pointer": "/aggregate/one_step/source_frozen/mse/mean",
+      "expected": 0.1711,
+      "tol": 6e-05
+    },
+    {
+      "id": "p9.ttt_mse_tail",
+      "file": "p9_ttt_shift_shift0.6_20261229-111240.json",
+      "pointer": "/aggregate/one_step/ttt_online/mse/mean",
+      "expected": 0.0781,
+      "tol": 6e-05
+    },
+    {
+      "id": "p9.ttt_minus_frozen_mean",
+      "file": "p9_ttt_shift_shift0.6_20261229-111240.json",
+      "pointer": "/aggregate/one_step/ttt_vs_frozen_bootstrap_mse_diff/mean",
+      "expected": -0.0931,
+      "tol": 6e-05
+    },
+    {
+      "id": "p9.ttt_minus_frozen_std",
+      "file": "p9_ttt_shift_shift0.6_20261229-111240.json",
+      "pointer": "/aggregate/one_step/ttt_vs_frozen_bootstrap_mse_diff/std",
+      "expected": 0.0175,
+      "tol": 6e-05
+    },
+    {
+      "id": "p9.ood_auroc",
+      "file": "p9_ttt_shift_shift0.6_20261229-111240.json",
+      "pointer": "/aggregate/ood/auroc/mean",
+      "expected": 0.9893,
+      "tol": 6e-05
+    },
+    {
+      "id": "p9.n_seeds_ci_below_zero",
+      "file": "p9_ttt_shift_shift0.6_20261229-111240.json",
+      "pointer": "/aggregate/one_step/n_seeds_bootstrap_ci_below_zero",
+      "expected": 5,
+      "tol": 0
+    },
+    {
+      "id": "p9b.mlp_ttt_mse_tail",
+      "file": "p9b_neural_ttt_shift0.6_20261229-115041.json",
+      "pointer": "/aggregate/one_step/mlp_ttt/mse_tail/mean",
+      "expected": 0.0156,
+      "tol": 6e-05
+    },
+    {
+      "id": "p9b.ridge_ttt_mse_tail",
+      "file": "p9b_neural_ttt_shift0.6_20261229-115041.json",
+      "pointer": "/aggregate/one_step/ridge_ttt/mse_tail/mean",
+      "expected": 0.0781,
+      "tol": 6e-05
+    },
+    {
+      "id": "p9b.mlp_minus_ridge_mean",
+      "file": "p9b_neural_ttt_shift0.6_20261229-115041.json",
+      "pointer": "/aggregate/paired/mlp_ttt_minus_ridge_ttt/diff/mean",
+      "expected": -0.0626,
+      "tol": 6e-05
+    },
+    {
+      "id": "p9b.mlp_minus_ridge_std",
+      "file": "p9b_neural_ttt_shift0.6_20261229-115041.json",
+      "pointer": "/aggregate/paired/mlp_ttt_minus_ridge_ttt/diff/std",
+      "expected": 0.0099,
+      "tol": 6e-05
+    },
+    {
+      "id": "p9b.ood_auroc_ridge",
+      "file": "p9b_neural_ttt_shift0.6_20261229-115041.json",
+      "pointer": "/aggregate/ood/ridge/auroc/mean",
+      "expected": 0.9893,
+      "tol": 6e-05
+    },
+    {
+      "id": "p9b.ood_auroc_mlp",
+      "file": "p9b_neural_ttt_shift0.6_20261229-115041.json",
+      "pointer": "/aggregate/ood/mlp/auroc/mean",
+      "expected": 0.9997,
+      "tol": 6e-05
+    },
+    {
+      "id": "p9b.control.mlp_ttt_mse_tail",
+      "file": "p9b_neural_ttt_shift0.12_20261229-115043.json",
+      "pointer": "/aggregate/one_step/mlp_ttt/mse_tail/mean",
+      "expected": 0.0092,
+      "tol": 6e-05
+    },
+    {
+      "id": "p9b.control.ridge_ttt_mse_tail",
+      "file": "p9b_neural_ttt_shift0.12_20261229-115043.json",
+      "pointer": "/aggregate/one_step/ridge_ttt/mse_tail/mean",
+      "expected": 0.014,
+      "tol": 6e-05
+    },
+    {
+      "id": "p9b.control.mlp_minus_ridge_mean",
+      "file": "p9b_neural_ttt_shift0.12_20261229-115043.json",
+      "pointer": "/aggregate/paired/mlp_ttt_minus_ridge_ttt/diff/mean",
+      "expected": -0.0048,
+      "tol": 6e-05
+    },
+    {
+      "id": "p9b.control.mlp_minus_ridge_std",
+      "file": "p9b_neural_ttt_shift0.12_20261229-115043.json",
+      "pointer": "/aggregate/paired/mlp_ttt_minus_ridge_ttt/diff/std",
+      "expected": 0.0012,
+      "tol": 6e-05
+    },
+    {
+      "id": "p9b.control.ood_auroc_ridge",
+      "file": "p9b_neural_ttt_shift0.12_20261229-115043.json",
+      "pointer": "/aggregate/ood/ridge/auroc/mean",
+      "expected": 0.5476,
+      "tol": 6e-05
+    },
+    {
+      "id": "p9b.control.ood_auroc_mlp",
+      "file": "p9b_neural_ttt_shift0.12_20261229-115043.json",
+      "pointer": "/aggregate/ood/mlp/auroc/mean",
+      "expected": 0.72,
+      "tol": 6e-05
+    },
+    {
+      "id": "p9c.control.mlp_pooled_threshold",
+      "file": "p9c_ood_calibration_shift0.12_20261229-120609.json",
+      "pointer": "/aggregate/models/mlp/threshold/pooled_source_eval/mean",
+      "expected": 0.0183,
+      "tol": 6e-05
+    },
+    {
+      "id": "p9c.control.mlp_loeo_threshold",
+      "file": "p9c_ood_calibration_shift0.12_20261229-120609.json",
+      "pointer": "/aggregate/models/mlp/threshold/leave_one_env_out/mean",
+      "expected": 0.0286,
+      "tol": 6e-05
+    },
+    {
+      "id": "p9c.control.mlp_flag_pooled",
+      "file": "p9c_ood_calibration_shift0.12_20261229-120609.json",
+      "pointer": "/aggregate/models/mlp/flag_rate/pooled_source_eval/target/mean",
+      "expected": 0.2418,
+      "tol": 6e-05
+    },
+    {
+      "id": "p9c.control.mlp_flag_loeo",
+      "file": "p9c_ood_calibration_shift0.12_20261229-120609.json",
+      "pointer": "/aggregate/models/mlp/flag_rate/leave_one_env_out/target/mean",
+      "expected": 0.0423,
+      "tol": 6e-05
+    },
+    {
+      "id": "p9c.control.mlp_auroc",
+      "file": "p9c_ood_calibration_shift0.12_20261229-120609.json",
+      "pointer": "/aggregate/models/mlp/auroc_pooled_reference/mean",
+      "expected": 0.72,
+      "tol": 6e-05
+    },
+    {
+      "id": "p9c.control.ridge_flag_pooled",
+      "file": "p9c_ood_calibration_shift0.12_20261229-120609.json",
+      "pointer": "/aggregate/models/ridge/flag_rate/pooled_source_eval/target/mean",
+      "expected": 0.0035,
+      "tol": 6e-05
+    },
+    {
+      "id": "p9c.control.ridge_flag_loeo",
+      "file": "p9c_ood_calibration_shift0.12_20261229-120609.json",
+      "pointer": "/aggregate/models/ridge/flag_rate/leave_one_env_out/target/mean",
+      "expected": 0.0025,
+      "tol": 6e-05
+    },
+    {
+      "id": "p9c.control.ridge_auroc",
+      "file": "p9c_ood_calibration_shift0.12_20261229-120609.json",
+      "pointer": "/aggregate/models/ridge/auroc_pooled_reference/mean",
+      "expected": 0.5476,
+      "tol": 6e-05
+    },
+    {
+      "id": "p9c.shift.mlp_flag_pooled",
+      "file": "p9c_ood_calibration_shift0.6_20261229-120611.json",
+      "pointer": "/aggregate/models/mlp/flag_rate/pooled_source_eval/target/mean",
+      "expected": 0.9988,
+      "tol": 6e-05
+    },
+    {
+      "id": "p9c.shift.mlp_flag_loeo",
+      "file": "p9c_ood_calibration_shift0.6_20261229-120611.json",
+      "pointer": "/aggregate/models/mlp/flag_rate/leave_one_env_out/target/mean",
+      "expected": 0.9965,
+      "tol": 6e-05
+    },
+    {
+      "id": "p9c.shift.ridge_flag_pooled",
+      "file": "p9c_ood_calibration_shift0.6_20261229-120611.json",
+      "pointer": "/aggregate/models/ridge/flag_rate/pooled_source_eval/target/mean",
+      "expected": 0.9793,
+      "tol": 6e-05
+    },
+    {
+      "id": "p9c.shift.ridge_flag_loeo",
+      "file": "p9c_ood_calibration_shift0.6_20261229-120611.json",
+      "pointer": "/aggregate/models/ridge/flag_rate/leave_one_env_out/target/mean",
+      "expected": 0.9635,
+      "tol": 6e-05
+    },
+    {
+      "id": "sweep.drop_pct_first",
+      "file": "p9_shift_sweep_n10_20261229-115233.json",
+      "pointer": "/rows/0/ttt_drop_pct",
+      "expected": 32.4,
+      "tol": 0.06
+    },
+    {
+      "id": "sweep.drop_pct_last",
+      "file": "p9_shift_sweep_n10_20261229-115233.json",
+      "pointer": "/rows/9/ttt_drop_pct",
+      "expected": 55.5,
+      "tol": 0.06
+    },
+    {
+      "id": "sweep.ood_auroc_first",
+      "file": "p9_shift_sweep_n10_20261229-115233.json",
+      "pointer": "/rows/0/ood_auroc/mean",
+      "expected": 0.3067,
+      "tol": 6e-05
+    },
+    {
+      "id": "sweep.ood_auroc_last",
+      "file": "p9_shift_sweep_n10_20261229-115233.json",
+      "pointer": "/rows/9/ood_auroc/mean",
+      "expected": 0.9981,
+      "tol": 6e-05
+    },
+    {
+      "id": "sweep.spearman_drop",
+      "file": "p9_shift_sweep_n10_20261229-115233.json",
+      "pointer": "/trend/spearman_shift_vs_drop_pct",
+      "expected": 1.0,
+      "tol": 6e-05
+    },
+    {
+      "id": "sweep.spearman_auroc",
+      "file": "p9_shift_sweep_n10_20261229-115233.json",
+      "pointer": "/trend/spearman_shift_vs_ood_auroc",
+      "expected": 1.0,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10.latent_frozen",
+      "file": "p10_rep_ttt_shift0.6_20261229-121625.json",
+      "pointer": "/aggregate/one_step_latent/rep_frozen/mse_tail/mean",
+      "expected": 0.0791,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10.latent_readout",
+      "file": "p10_rep_ttt_shift0.6_20261229-121625.json",
+      "pointer": "/aggregate/one_step_latent/rep_readout_ttt/mse_tail/mean",
+      "expected": 0.0292,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10.latent_predictor",
+      "file": "p10_rep_ttt_shift0.6_20261229-121625.json",
+      "pointer": "/aggregate/one_step_latent/rep_predictor_ttt/mse_tail/mean",
+      "expected": 0.0255,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10.obs_frozen",
+      "file": "p10_rep_ttt_shift0.6_20261229-121625.json",
+      "pointer": "/aggregate/one_step_obs/rep_frozen/mse_tail/mean",
+      "expected": 0.2332,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10.obs_readout",
+      "file": "p10_rep_ttt_shift0.6_20261229-121625.json",
+      "pointer": "/aggregate/one_step_obs/rep_readout_ttt/mse_tail/mean",
+      "expected": 0.1527,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10.obs_predictor",
+      "file": "p10_rep_ttt_shift0.6_20261229-121625.json",
+      "pointer": "/aggregate/one_step_obs/rep_predictor_ttt/mse_tail/mean",
+      "expected": 0.1475,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10.direct_frozen",
+      "file": "p10_rep_ttt_shift0.6_20261229-121625.json",
+      "pointer": "/aggregate/one_step_obs/direct_obs_frozen/mse_tail/mean",
+      "expected": 0.191,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10.direct_ttt",
+      "file": "p10_rep_ttt_shift0.6_20261229-121625.json",
+      "pointer": "/aggregate/one_step_obs/direct_obs_ttt/mse_tail/mean",
+      "expected": 0.0449,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10.readout_minus_direct_mean",
+      "file": "p10_rep_ttt_shift0.6_20261229-121625.json",
+      "pointer": "/aggregate/paired/rep_readout_ttt_minus_direct_obs_ttt/diff/mean",
+      "expected": 0.1078,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10.readout_minus_direct_std",
+      "file": "p10_rep_ttt_shift0.6_20261229-121625.json",
+      "pointer": "/aggregate/paired/rep_readout_ttt_minus_direct_obs_ttt/diff/std",
+      "expected": 0.0236,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10.n_seeds_ci_below_zero",
+      "file": "p10_rep_ttt_shift0.6_20261229-121625.json",
+      "pointer": "/aggregate/paired/rep_readout_ttt_minus_direct_obs_ttt/n_seeds_ci95_high_below_zero",
+      "expected": 0,
+      "tol": 0
+    },
+    {
+      "id": "p10c.floor_large",
+      "file": "p10c_capacity_shift0.6_z8to16_20261229-122944.json",
+      "pointer": "/arms/cap_large/floor_linear_target_true/mean",
+      "expected": 0.0561,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10c.readout_large",
+      "file": "p10c_capacity_shift0.6_z8to16_20261229-122944.json",
+      "pointer": "/arms/cap_large/obs_readout_linear/mean",
+      "expected": 0.0955,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10c.paired_floor",
+      "file": "p10c_capacity_shift0.6_z8to16_20261229-122944.json",
+      "pointer": "/paired_large_minus_small/floor_linear_target_true/large_minus_small/mean",
+      "expected": -0.0804,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10c.gap_large",
+      "file": "p10c_capacity_shift0.6_z8to16_20261229-122944.json",
+      "pointer": "/arms/cap_large/readout_minus_direct/diff/mean",
+      "expected": 0.0506,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10d.floor_large",
+      "file": "p10d_capacity32_shift0.6_z16to32_20261229-123610.json",
+      "pointer": "/arms/cap_large/floor_linear_target_true/mean",
+      "expected": 0.0095,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10d.readout_large",
+      "file": "p10d_capacity32_shift0.6_z16to32_20261229-123610.json",
+      "pointer": "/arms/cap_large/obs_readout_linear/mean",
+      "expected": 0.0717,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10d.paired_floor",
+      "file": "p10d_capacity32_shift0.6_z16to32_20261229-123610.json",
+      "pointer": "/paired_large_minus_small/floor_linear_target_true/large_minus_small/mean",
+      "expected": -0.0467,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10d.gap_large",
+      "file": "p10d_capacity32_shift0.6_z16to32_20261229-123610.json",
+      "pointer": "/arms/cap_large/readout_minus_direct/diff/mean",
+      "expected": 0.0268,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10d.continuity_max_abs_diff",
+      "file": "p10d_capacity32_shift0.6_z16to32_20261229-123610.json",
+      "pointer": "/config/continuity_with_p10c/max_abs_diff",
+      "expected": 0.0,
+      "tol": 0
+    },
+    {
+      "id": "p10d.control.floor_large",
+      "file": "p10d_capacity32_shift0.12_z16to32_20261229-123616.json",
+      "pointer": "/arms/cap_large/floor_linear_target_true/mean",
+      "expected": 0.0062,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10d.control.readout_large",
+      "file": "p10d_capacity32_shift0.12_z16to32_20261229-123616.json",
+      "pointer": "/arms/cap_large/obs_readout_linear/mean",
+      "expected": 0.0356,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10d.control.gap_large",
+      "file": "p10d_capacity32_shift0.12_z16to32_20261229-123616.json",
+      "pointer": "/arms/cap_large/readout_minus_direct/diff/mean",
+      "expected": -0.0002,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10b.floor_linear",
+      "file": "p10b_gap_diag_shift0.6_20261229-122347.json",
+      "pointer": "/aggregate/floors/linear/target_true_mse/mean",
+      "expected": 0.1366,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10b.floor_mlp",
+      "file": "p10b_gap_diag_shift0.6_20261229-122347.json",
+      "pointer": "/aggregate/floors/mlp/target_true_mse/mean",
+      "expected": 0.137,
+      "tol": 6e-05
+    },
+    {
+      "id": "loeo.threshold",
+      "file": "p9_real_stream_gate_fixture_loeo_20261229-124137.json",
+      "pointer": "/metrics/ood/threshold_p95_source",
+      "expected": 0.0501,
+      "tol": 6e-05
+    },
+    {
+      "id": "loeo.pooled_threshold",
+      "file": "p9_real_stream_gate_fixture_loeo_20261229-124137.json",
+      "pointer": "/metrics/ood/pooled_threshold_p95",
+      "expected": 0.0417,
+      "tol": 6e-05
+    },
+    {
+      "id": "loeo.auroc",
+      "file": "p9_real_stream_gate_fixture_loeo_20261229-124137.json",
+      "pointer": "/metrics/ood/auroc",
+      "expected": 0.9969,
+      "tol": 6e-05
+    },
+    {
+      "id": "loeo.target_flag_rate",
+      "file": "p9_real_stream_gate_fixture_loeo_20261229-124137.json",
+      "pointer": "/metrics/ood/target_flag_rate",
+      "expected": 1.0,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10e.latent_obs_readout",
+      "file": "p10e_readout_loss_shift0.6_latentvsobs_20261229-125733.json",
+      "pointer": "/arms/latent/obs_readout_mse_tail/mean",
+      "expected": 0.1527,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10e.obs_obs_readout",
+      "file": "p10e_readout_loss_shift0.6_latentvsobs_20261229-125733.json",
+      "pointer": "/arms/obs/obs_readout_mse_tail/mean",
+      "expected": 0.101,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10e.paired_obs_minus_latent_mean",
+      "file": "p10e_readout_loss_shift0.6_latentvsobs_20261229-125733.json",
+      "pointer": "/paired_obs_minus_latent/obs_readout_mse_tail/obs_minus_latent/mean",
+      "expected": -0.0518,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10e.paired_obs_minus_latent_std",
+      "file": "p10e_readout_loss_shift0.6_latentvsobs_20261229-125733.json",
+      "pointer": "/paired_obs_minus_latent/obs_readout_mse_tail/obs_minus_latent/std",
+      "expected": 0.0217,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10e.gap_latent",
+      "file": "p10e_readout_loss_shift0.6_latentvsobs_20261229-125733.json",
+      "pointer": "/arms/latent/readout_minus_direct_diff/mean",
+      "expected": 0.1078,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10e.gap_obs",
+      "file": "p10e_readout_loss_shift0.6_latentvsobs_20261229-125733.json",
+      "pointer": "/arms/obs/readout_minus_direct_diff/mean",
+      "expected": 0.0561,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10e.control.latent_obs_readout",
+      "file": "p10e_readout_loss_shift0.12_latentvsobs_20261229-125738.json",
+      "pointer": "/arms/latent/obs_readout_mse_tail/mean",
+      "expected": 0.0965,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10e.control.obs_obs_readout",
+      "file": "p10e_readout_loss_shift0.12_latentvsobs_20261229-125738.json",
+      "pointer": "/arms/obs/obs_readout_mse_tail/mean",
+      "expected": 0.0735,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10e.control.gap_latent",
+      "file": "p10e_readout_loss_shift0.12_latentvsobs_20261229-125738.json",
+      "pointer": "/arms/latent/readout_minus_direct_diff/mean",
+      "expected": 0.0608,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10e.control.gap_obs",
+      "file": "p10e_readout_loss_shift0.12_latentvsobs_20261229-125738.json",
+      "pointer": "/arms/obs/readout_minus_direct_diff/mean",
+      "expected": 0.0377,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10f.latent_readout",
+      "file": "p10f_combined_shift0.6_z32_interaction_20261229-130740.json",
+      "pointer": "/arms/latent/obs_readout_mse_tail/mean",
+      "expected": 0.0717,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10f.obs_readout",
+      "file": "p10f_combined_shift0.6_z32_interaction_20261229-130740.json",
+      "pointer": "/arms/obs/obs_readout_mse_tail/mean",
+      "expected": 0.1068,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10f.paired_obs_minus_latent_mean",
+      "file": "p10f_combined_shift0.6_z32_interaction_20261229-130740.json",
+      "pointer": "/paired_obs_minus_latent/obs_readout_mse_tail/obs_minus_latent/mean",
+      "expected": 0.0351,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10f.paired_obs_minus_latent_std",
+      "file": "p10f_combined_shift0.6_z32_interaction_20261229-130740.json",
+      "pointer": "/paired_obs_minus_latent/obs_readout_mse_tail/obs_minus_latent/std",
+      "expected": 0.0212,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10f.gap_latent",
+      "file": "p10f_combined_shift0.6_z32_interaction_20261229-130740.json",
+      "pointer": "/arms/latent/readout_minus_direct_diff/mean",
+      "expected": 0.0268,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10f.gap_obs",
+      "file": "p10f_combined_shift0.6_z32_interaction_20261229-130740.json",
+      "pointer": "/arms/obs/readout_minus_direct_diff/mean",
+      "expected": 0.0619,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10f.continuity_max_abs_diff",
+      "file": "p10f_combined_shift0.6_z32_interaction_20261229-130740.json",
+      "pointer": "/config/continuity_with_p10d/max_abs_diff",
+      "expected": 0.0,
+      "tol": 0
+    },
+    {
+      "id": "p10f.control.latent_readout",
+      "file": "p10f_combined_shift0.12_z32_interaction_20261229-130746.json",
+      "pointer": "/arms/latent/obs_readout_mse_tail/mean",
+      "expected": 0.0356,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10f.control.obs_readout",
+      "file": "p10f_combined_shift0.12_z32_interaction_20261229-130746.json",
+      "pointer": "/arms/obs/obs_readout_mse_tail/mean",
+      "expected": 0.0628,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10f.control.paired_mean",
+      "file": "p10f_combined_shift0.12_z32_interaction_20261229-130746.json",
+      "pointer": "/paired_obs_minus_latent/obs_readout_mse_tail/obs_minus_latent/mean",
+      "expected": 0.0272,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10g.enc_obs_readout",
+      "file": "p10g_encoder_ttt_shift0.6_enc_ttt_20261229-132544.json",
+      "pointer": "/metrics/enc_obs_mse_tail/mean",
+      "expected": 0.1616,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10g.predictor_obs",
+      "file": "p10g_encoder_ttt_shift0.6_enc_ttt_20261229-132544.json",
+      "pointer": "/metrics/predictor_obs_mse_tail/mean",
+      "expected": 0.1475,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10g.enc_minus_direct",
+      "file": "p10g_encoder_ttt_shift0.6_enc_ttt_20261229-132544.json",
+      "pointer": "/paired/enc_minus_direct/diff/mean",
+      "expected": 0.1166,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10g.enc_minus_predictor",
+      "file": "p10g_encoder_ttt_shift0.6_enc_ttt_20261229-132544.json",
+      "pointer": "/paired/enc_minus_predictor/diff/mean",
+      "expected": 0.0141,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10g.enc_minus_readout",
+      "file": "p10g_encoder_ttt_shift0.6_enc_ttt_20261229-132544.json",
+      "pointer": "/paired/enc_minus_readout/diff/mean",
+      "expected": 0.0088,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10g.enc_minus_frozen",
+      "file": "p10g_encoder_ttt_shift0.6_enc_ttt_20261229-132544.json",
+      "pointer": "/paired/enc_minus_frozen/diff/mean",
+      "expected": -0.0716,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10g.control.enc_obs",
+      "file": "p10g_encoder_ttt_shift0.12_enc_ttt_20261229-132547.json",
+      "pointer": "/metrics/enc_obs_mse_tail/mean",
+      "expected": 0.1114,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10g.control.enc_minus_predictor",
+      "file": "p10g_encoder_ttt_shift0.12_enc_ttt_20261229-132547.json",
+      "pointer": "/paired/enc_minus_predictor/diff/mean",
+      "expected": 0.0129,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10g.control.enc_minus_direct",
+      "file": "p10g_encoder_ttt_shift0.12_enc_ttt_20261229-132547.json",
+      "pointer": "/paired/enc_minus_direct/diff/mean",
+      "expected": 0.0756,
+      "tol": 6e-05
+    },
+    {
+      "id": "p10g.control.enc_minus_frozen",
+      "file": "p10g_encoder_ttt_shift0.12_enc_ttt_20261229-132547.json",
+      "pointer": "/paired/enc_minus_frozen/diff/mean",
+      "expected": 0.0176,
+      "tol": 6e-05
+    }
+  ]
+}

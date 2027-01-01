@@ -1,0 +1,421 @@
+{
+  "config": {
+    "package_version": "0.1.0",
+    "mode": "held_out_action",
+    "seeds": [
+      60,
+      61,
+      62
+    ],
+    "n_data": 2048,
+    "s_dim": 8,
+    "a_dim": 4,
+    "o_dim": 48,
+    "z_dim": 12,
+    "hidden": 32,
+    "steps": 300,
+    "batch": 256,
+    "lr": 0.001,
+    "ema_tau": 0.996,
+    "sigreg_w": 1.0,
+    "var_w": 25.0,
+    "cov_w": 1.0,
+    "gamma": 1.0,
+    "grad_clip": 1.0,
+    "n_projections": 24,
+    "grid_points": 17,
+    "grid_range": [
+      -5.0,
+      5.0
+    ],
+    "target_feature": "exp(-0.5 t^2) standard Gaussian characteristic function",
+    "head_enabled": true,
+    "teacher_forced": "not_applicable",
+    "closed_loop": false,
+    "experiment_kind": "synthetic_toy_sigreg",
+    "semantics": "Offline self-supervised embedding regularizer comparison; no action is selected by the model, no control signal is issued, and no closed-loop episode is executed.",
+    "elapsed_seconds": 10.0247
+  },
+  "aggregate": {
+    "none": {
+      "config": {
+        "objective": "none",
+        "use_action": true,
+        "ema": true
+      },
+      "mean": {
+        "train_loss_tail": {
+          "mean": 0.19543671876805582,
+          "std": 0.005846993766960866
+        },
+        "mse": {
+          "mean": 0.3293987979145681,
+          "std": 0.089821194411031
+        },
+        "cosine": {
+          "mean": 0.38123193411148776,
+          "std": 0.16724927831882047
+        },
+        "var_ratio": {
+          "mean": 3.428777294615104,
+          "std": 0.6056130915483132
+        },
+        "eff_rank": {
+          "mean": 3.5067756321337193,
+          "std": 0.6726395985057291
+        },
+        "probe_r2": {
+          "mean": 0.6615368296282751,
+          "std": 0.02002436777745672
+        },
+        "reg_value": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      }
+    },
+    "vicreg": {
+      "config": {
+        "objective": "vicreg",
+        "use_action": true,
+        "ema": true
+      },
+      "mean": {
+        "train_loss_tail": {
+          "mean": 2.5213355306347207,
+          "std": 0.07178123316839997
+        },
+        "mse": {
+          "mean": 0.6250522568200044,
+          "std": 0.16320698770721498
+        },
+        "cosine": {
+          "mean": 0.3245055791305333,
+          "std": 0.17039722986728187
+        },
+        "var_ratio": {
+          "mean": 3.366036576862987,
+          "std": 0.684639775237031
+        },
+        "eff_rank": {
+          "mean": 3.879426719155239,
+          "std": 0.5536669698853343
+        },
+        "probe_r2": {
+          "mean": 0.5950696408224921,
+          "std": 0.019038162493287235
+        },
+        "reg_value": {
+          "mean": 2.1959256209692692,
+          "std": 0.07957414836855241
+        }
+      }
+    },
+    "sigreg": {
+      "config": {
+        "objective": "sigreg",
+        "use_action": true,
+        "ema": true
+      },
+      "mean": {
+        "train_loss_tail": {
+          "mean": 0.030566191085940265,
+          "std": 0.00063271181591462
+        },
+        "mse": {
+          "mean": 1.4346931155527916,
+          "std": 0.24555344492928802
+        },
+        "cosine": {
+          "mean": -0.020044542523725607,
+          "std": 0.0914577510708409
+        },
+        "var_ratio": {
+          "mean": 2.741600694789201,
+          "std": 0.28983862029280005
+        },
+        "eff_rank": {
+          "mean": 5.115197767231645,
+          "std": 0.8412943088144689
+        },
+        "probe_r2": {
+          "mean": 0.7211441009169279,
+          "std": 0.009941607283605668
+        },
+        "reg_value": {
+          "mean": 0.030566191085940265,
+          "std": 0.00063271181591462
+        }
+      }
+    },
+    "sigreg_pred": {
+      "config": {
+        "objective": "sigreg_pred",
+        "use_action": true,
+        "ema": true
+      },
+      "mean": {
+        "train_loss_tail": {
+          "mean": 0.23314808129919254,
+          "std": 0.004869570660310405
+        },
+        "mse": {
+          "mean": 0.3106777911605743,
+          "std": 0.055058990003464224
+        },
+        "cosine": {
+          "mean": 0.40472772237827154,
+          "std": 0.11888827238683765
+        },
+        "var_ratio": {
+          "mean": 2.888206157583696,
+          "std": 0.45358719695845257
+        },
+        "eff_rank": {
+          "mean": 4.8580751013801065,
+          "std": 0.6283015239134166
+        },
+        "probe_r2": {
+          "mean": 0.7038585913379531,
+          "std": 0.022978015651073953
+        },
+        "reg_value": {
+          "mean": 0.033187498784190306,
+          "std": 0.0003862862083914686
+        }
+      }
+    }
+  },
+  "per_seed": {
+    "none": [
+      {
+        "seed": 60,
+        "variant": "none",
+        "metrics": {
+          "mse": 0.45384219627111266,
+          "cosine": 0.14941566121830574,
+          "var_ratio": 4.282913253085397,
+          "eff_rank": 2.595398841430909,
+          "probe_r2": 0.6373079766072416,
+          "hit_at_5": 0.03954802259887006,
+          "reg_value": 0.0,
+          "_sigreg": 0.26258675354865546,
+          "_vicreg": 2.482626388935979,
+          "train_loss_tail": 0.18726054132430592,
+          "train_loss_head": 1.1588291164917428
+        }
+      },
+      {
+        "seed": 61,
+        "variant": "none",
+        "metrics": {
+          "mse": 0.2892485939788507,
+          "cosine": 0.4564658359164195,
+          "var_ratio": 2.9470316387826108,
+          "eff_rank": 4.19849432902098,
+          "probe_r2": 0.6609553919187342,
+          "hit_at_5": 0.08167330677290836,
+          "reg_value": 0.0,
+          "_sigreg": 0.1112275484909198,
+          "_vicreg": 4.29100207731424,
+          "train_loss_tail": 0.1984554170221616,
+          "train_loss_head": 1.1206482859508198
+        }
+      },
+      {
+        "seed": 62,
+        "variant": "none",
+        "metrics": {
+          "mse": 0.24510560349374105,
+          "cosine": 0.5378143051997379,
+          "var_ratio": 3.056386991977304,
+          "eff_rank": 3.726433725949268,
+          "probe_r2": 0.6863471203588494,
+          "hit_at_5": 0.12915129151291513,
+          "reg_value": 0.0,
+          "_sigreg": 0.15998630817366974,
+          "_vicreg": 3.3404082738703886,
+          "train_loss_tail": 0.2005941979576999,
+          "train_loss_head": 0.9875031088176631
+        }
+      }
+    ],
+    "vicreg": [
+      {
+        "seed": 60,
+        "variant": "vicreg",
+        "metrics": {
+          "mse": 0.85137381852929,
+          "cosine": 0.08435729368575674,
+          "var_ratio": 3.88159877407252,
+          "eff_rank": 3.502042907563037,
+          "probe_r2": 0.6156452081725218,
+          "hit_at_5": 0.04143126177024482,
+          "reg_value": 2.254420624261235,
+          "_sigreg": 0.29988173936117873,
+          "_vicreg": 1.2058067589634591,
+          "train_loss_tail": 2.5709517225860026,
+          "train_loss_head": 8.073163909824645
+        }
+      },
+      {
+        "seed": 61,
+        "variant": "vicreg",
+        "metrics": {
+          "mse": 0.5511176698133138,
+          "cosine": 0.4272758301485811,
+          "var_ratio": 2.398506122244932,
+          "eff_rank": 4.662262348619374,
+          "probe_r2": 0.5697431747633883,
+          "hit_at_5": 0.07768924302788845,
+          "reg_value": 2.083420575669421,
+          "_sigreg": 0.2325361778600099,
+          "_vicreg": 0.9375739429413426,
+          "train_loss_tail": 2.4198300209154957,
+          "train_loss_head": 7.648353499597821
+        }
+      },
+      {
+        "seed": 62,
+        "variant": "vicreg",
+        "metrics": {
+          "mse": 0.4726652821174098,
+          "cosine": 0.461883613557262,
+          "var_ratio": 3.8180048342715085,
+          "eff_rank": 3.473974901283306,
+          "probe_r2": 0.5998205395315663,
+          "hit_at_5": 0.07933579335793357,
+          "reg_value": 2.249935662977151,
+          "_sigreg": 0.45923934361745683,
+          "_vicreg": 1.6093112479820046,
+          "train_loss_tail": 2.573224848402663,
+          "train_loss_head": 7.567027302976475
+        }
+      }
+    ],
+    "sigreg": [
+      {
+        "seed": 60,
+        "variant": "sigreg",
+        "metrics": {
+          "mse": 1.5369949221256047,
+          "cosine": -0.05707682834440561,
+          "var_ratio": 3.1361121016717264,
+          "eff_rank": 4.072285361710378,
+          "probe_r2": 0.7110003808170988,
+          "hit_at_5": 0.013182674199623353,
+          "reg_value": 0.030480512073104822,
+          "_sigreg": 0.020095568558094294,
+          "_vicreg": 2.40758009646756,
+          "train_loss_tail": 0.030480512073104822,
+          "train_loss_head": 0.126413397470928
+        }
+      },
+      {
+        "seed": 61,
+        "variant": "sigreg",
+        "metrics": {
+          "mse": 1.6709365350250565,
+          "cosine": -0.1088514525963093,
+          "var_ratio": 2.4480111909478257,
+          "eff_rank": 6.132551597404233,
+          "probe_r2": 0.7346469775113882,
+          "hit_at_5": 0.00796812749003984,
+          "reg_value": 0.031380380508457435,
+          "_sigreg": 0.02238002984580137,
+          "_vicreg": 1.9518184838266692,
+          "train_loss_tail": 0.031380380508457435,
+          "train_loss_head": 0.0638495305899014
+        }
+      },
+      {
+        "seed": 62,
+        "variant": "sigreg",
+        "metrics": {
+          "mse": 1.0961478895077137,
+          "cosine": 0.10579465336953808,
+          "var_ratio": 2.6406787917480505,
+          "eff_rank": 5.140756342580323,
+          "probe_r2": 0.7177849444222966,
+          "hit_at_5": 0.012915129151291513,
+          "reg_value": 0.029837680676258544,
+          "_sigreg": 0.01976785622240534,
+          "_vicreg": 1.9858408440234143,
+          "train_loss_tail": 0.029837680676258544,
+          "train_loss_head": 0.1292602984139414
+        }
+      }
+    ],
+    "sigreg_pred": [
+      {
+        "seed": 60,
+        "variant": "sigreg_pred",
+        "metrics": {
+          "mse": 0.3853222169116396,
+          "cosine": 0.2438664762205303,
+          "var_ratio": 3.506227866757151,
+          "eff_rank": 3.972551446460144,
+          "probe_r2": 0.6718189550106941,
+          "hit_at_5": 0.05273069679849341,
+          "reg_value": 0.033698837763942134,
+          "_sigreg": 0.026898522711521405,
+          "_vicreg": 3.089957376892939,
+          "train_loss_tail": 0.22824077952415756,
+          "train_loss_head": 1.328507142423997
+        }
+      },
+      {
+        "seed": 61,
+        "variant": "sigreg_pred",
+        "metrics": {
+          "mse": 0.2925492191205538,
+          "cosine": 0.4427982630667091,
+          "var_ratio": 2.430370261052811,
+          "eff_rank": 5.364319996352423,
+          "probe_r2": 0.7151794646302065,
+          "hit_at_5": 0.08565737051792828,
+          "reg_value": 0.033098337216137814,
+          "_sigreg": 0.021925618970304123,
+          "_vicreg": 3.6825337568836565,
+          "train_loss_tail": 0.2314174915638266,
+          "train_loss_head": 1.2091263514608854
+        }
+      },
+      {
+        "seed": 62,
+        "variant": "sigreg_pred",
+        "metrics": {
+          "mse": 0.2541619374495296,
+          "cosine": 0.5275184278475753,
+          "var_ratio": 2.7280203449411267,
+          "eff_rank": 5.237353861327754,
+          "probe_r2": 0.724577354372959,
+          "hit_at_5": 0.13099630996309963,
+          "reg_value": 0.03276532137249097,
+          "_sigreg": 0.02371769681885766,
+          "_vicreg": 1.5324354055614804,
+          "train_loss_tail": 0.23978597280959343,
+          "train_loss_head": 1.1438690149856663
+        }
+      }
+    ]
+  },
+  "boundary_note": "Held-out action: the unseen action's one-hot row is all-zero at test time. Lower action-conditioned performance on this split is a coverage boundary, not a SIGReg or encoder failure.",
+  "head_note": "Encoder uses a bounded tanh activation, whose embedding cannot match an unbounded N(0,1) distribution exactly. The optional unbounded linear head produces the SIGReg embedding when --head is set; without the head, SIGReg matches a bounded tanh marginal rather than a standard Gaussian.",
+  "interpretation": [
+    "SIGReg matches the Gaussian characteristic function on S random unit projections; it is not a variance/covariance regularizer.",
+    "The sigreg_pred variant keeps prediction MSE as the main objective and adds SIGReg as an embedding regularizer.",
+    "VICReg comparison uses separate variance hinge and covariance decorrelation terms.",
+    "Embedded variance ratio and effective rank report collapse symptoms; probe R² reports how recoverable the latent state remains.",
+    "Toy NumPy approximation; not the official PyTorch SIGReg/JEPA implementation."
+  ],
+  "disclaimer": "【合成玩具实验】本报告由 atb 包内合成数据与手写 NumPy 小模型生成；SIGReg 为小规模教学近似复现，不是官方 PyTorch 实现，不代表 ImageNet 或真实视觉结果，也不构成真实 Agent 世界模型训练。指标仅用于验证离线训练管线、正则对照与基线行为。",
+  "report_meta": {
+    "stage": "p6_sigreg",
+    "synthetic": true,
+    "disclaimer": "【合成实验】本报告全部数据由 atb 包内合成器生成；不代表真实 Agent 轨迹、真实嵌入或已训练的 JEPA 模型。指标仅用于验证离线评测管线与基线行为。",
+    "timestamp": "20261227-230427",
+    "seed": 60,
+    "package": "atb"
+  }
+}

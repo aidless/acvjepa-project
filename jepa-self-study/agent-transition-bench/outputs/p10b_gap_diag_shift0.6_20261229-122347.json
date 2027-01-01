@@ -1,0 +1,712 @@
+{
+  "config": {
+    "package_version": "0.1.0",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "dim": 8,
+    "n_actions": 5,
+    "source_envs": 4,
+    "source_n": 150,
+    "source_eval_n": 100,
+    "source_var": 0.12,
+    "shift": 0.6,
+    "trajectories": 40,
+    "horizon": 20,
+    "warmup": 20,
+    "eval_trajectories": 20,
+    "ridge_alpha": 1.0,
+    "noise": 0.05,
+    "bootstrap": 500,
+    "o_dim": 32,
+    "obs_noise": 0.1,
+    "z_dim": 8,
+    "rep_hidden": 32,
+    "rep_steps": 400,
+    "rep_batch": 64,
+    "rep_lr": 0.005,
+    "ema_tau": 0.99,
+    "rep_ttt_lr": 0.01,
+    "direct_hidden": 32,
+    "direct_steps": 400,
+    "direct_batch": 64,
+    "direct_lr": 0.02,
+    "direct_ttt_lr": 0.01,
+    "grad_clip": 5.0,
+    "decoder_alpha": 0.01,
+    "dec_hidden": 32,
+    "dec_steps": 400,
+    "dec_batch": 64,
+    "dec_lr": 0.02,
+    "experiment_kind": "synthetic_dynamics_shift_representation_gap_diagnostics",
+    "closed_loop": false,
+    "semantics": "Offline synthetic gap diagnostics on the P10 observation stream. Decoder floors decode the true target embedding; they are lower bounds for any latent predictor using that decoder. P10 arms and the direct observation MLP are scored on the same target rows.",
+    "elapsed_seconds": 3.0435
+  },
+  "aggregate": {
+    "floors": {
+      "linear": {
+        "source_eval_mse": {
+          "mean": 0.11222756760847914,
+          "std": 0.021491049425101667
+        },
+        "target_true_mse": {
+          "mean": 0.13658588818804865,
+          "std": 0.025667973013617996
+        }
+      },
+      "mlp": {
+        "source_eval_mse": {
+          "mean": 0.11339297745611374,
+          "std": 0.019716727742845472
+        },
+        "target_true_mse": {
+          "mean": 0.13704234113006475,
+          "std": 0.02435226647339884
+        }
+      }
+    },
+    "p10_latent_tail_mse": {
+      "frozen": {
+        "mean": 0.07906931224162769,
+        "std": 0.016555379789446826
+      },
+      "readout_ttt": {
+        "mean": 0.02918422614350526,
+        "std": 0.0019205684697812977
+      },
+      "predictor_ttt": {
+        "mean": 0.025504425814030552,
+        "std": 0.001801024738053492
+      }
+    },
+    "p10_obs_tail": {
+      "frozen": {
+        "linear": {
+          "mse_tail": {
+            "mean": 0.23315871057354612,
+            "std": 0.014540231167282489
+          },
+          "cosine_tail": {
+            "mean": 0.5661321440597945,
+            "std": 0.0689348647622109
+          }
+        },
+        "mlp": {
+          "mse_tail": {
+            "mean": 0.23561944707826704,
+            "std": 0.015885889413745975
+          },
+          "cosine_tail": {
+            "mean": 0.5648519293069614,
+            "std": 0.07052682006551884
+          }
+        }
+      },
+      "readout_ttt": {
+        "linear": {
+          "mse_tail": {
+            "mean": 0.15273770829659616,
+            "std": 0.02461149706963728
+          },
+          "cosine_tail": {
+            "mean": 0.755968322949116,
+            "std": 0.05149885591513132
+          }
+        },
+        "mlp": {
+          "mse_tail": {
+            "mean": 0.15388776567612394,
+            "std": 0.022000251339240804
+          },
+          "cosine_tail": {
+            "mean": 0.7521005645545338,
+            "std": 0.04340694619772669
+          }
+        }
+      },
+      "predictor_ttt": {
+        "linear": {
+          "mse_tail": {
+            "mean": 0.14749136997969467,
+            "std": 0.02531804862822496
+          },
+          "cosine_tail": {
+            "mean": 0.7658912599391685,
+            "std": 0.05401663543268548
+          }
+        },
+        "mlp": {
+          "mse_tail": {
+            "mean": 0.14873330870885285,
+            "std": 0.02323548648307868
+          },
+          "cosine_tail": {
+            "mean": 0.7621855716119305,
+            "std": 0.046664464637432714
+          }
+        }
+      }
+    },
+    "direct_obs": {
+      "frozen_mse_tail": {
+        "mean": 0.19104542984072148,
+        "std": 0.01888348603536258
+      },
+      "ttt_mse_tail": {
+        "mean": 0.04491015646049691,
+        "std": 0.0036537362409249812
+      },
+      "frozen_cosine_tail": {
+        "mean": 0.6735004331743337,
+        "std": 0.08000143108547542
+      },
+      "ttt_cosine_tail": {
+        "mean": 0.9348239722073828,
+        "std": 0.007706680343704006
+      }
+    },
+    "paired": {
+      "readout_ttt__linear_minus_direct_obs_ttt": {
+        "diff": {
+          "mean": 0.10782755183609927,
+          "std": 0.023581806650817477
+        },
+        "n_seeds_ci95_high_below_zero": 0,
+        "n_seeds": 5
+      },
+      "readout_ttt__mlp_minus_direct_obs_ttt": {
+        "diff": {
+          "mean": 0.10897760921562702,
+          "std": 0.02045205401095909
+        },
+        "n_seeds_ci95_high_below_zero": 0,
+        "n_seeds": 5
+      },
+      "predictor_ttt__mlp_minus_direct_obs_ttt": {
+        "diff": {
+          "mean": 0.1038231522483559,
+          "std": 0.022184683636829274
+        },
+        "n_seeds_ci95_high_below_zero": 0,
+        "n_seeds": 5
+      },
+      "readout_ttt__mlp_minus_linear": {
+        "diff": {
+          "mean": 0.0011500573795277407,
+          "std": 0.006444484655097457
+        },
+        "n_seeds_ci95_high_below_zero": 1,
+        "n_seeds": 5
+      },
+      "frozen__mlp_minus_linear": {
+        "diff": {
+          "mean": 0.0024607365047209064,
+          "std": 0.009586196044857248
+        },
+        "n_seeds_ci95_high_below_zero": 1,
+        "n_seeds": 5
+      }
+    },
+    "counts": {
+      "n_source_rows": 600,
+      "n_target_rows": 800
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 42,
+      "n_source_rows": 600,
+      "n_target_rows": 800,
+      "floors": {
+        "linear": {
+          "source_eval_mse": 0.09491784495918519,
+          "target_true_mse": 0.10123844913650779
+        },
+        "mlp": {
+          "source_eval_mse": 0.09975343414336287,
+          "target_true_mse": 0.1155544266655724
+        }
+      },
+      "p10_latent_tail_mse": {
+        "frozen": 0.08515410011295269,
+        "readout_ttt": 0.027889600255256615,
+        "predictor_ttt": 0.023110117011363226
+      },
+      "p10_obs_tail": {
+        "frozen": {
+          "linear": {
+            "mse_tail": 0.2315727387480452,
+            "cosine_tail": 0.549177022244193
+          },
+          "mlp": {
+            "mse_tail": 0.24765578403204158,
+            "cosine_tail": 0.5321900249452589
+          }
+        },
+        "readout_ttt": {
+          "linear": {
+            "mse_tail": 0.11470091582752807,
+            "cosine_tail": 0.8326541275264282
+          },
+          "mlp": {
+            "mse_tail": 0.1272758806626814,
+            "cosine_tail": 0.8074131082319641
+          }
+        },
+        "predictor_ttt": {
+          "linear": {
+            "mse_tail": 0.10701180328030517,
+            "cosine_tail": 0.8443030202345883
+          },
+          "mlp": {
+            "mse_tail": 0.12065210420151395,
+            "cosine_tail": 0.817316488946044
+          }
+        }
+      },
+      "direct_obs": {
+        "frozen_mse_tail": 0.21822811704496267,
+        "ttt_mse_tail": 0.04628845550064266,
+        "frozen_cosine_tail": 0.5980722349837176,
+        "ttt_cosine_tail": 0.9355721477092962
+      },
+      "paired": {
+        "readout_ttt__linear_minus_direct_obs_ttt": {
+          "diff": 0.06841246032688543,
+          "ci95_low": 0.061688679209759255,
+          "ci95_high": 0.0756083237896784,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "readout_ttt__mlp_minus_direct_obs_ttt": {
+          "diff": 0.08098742516203875,
+          "ci95_low": 0.0729024423675568,
+          "ci95_high": 0.08939600807969801,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "predictor_ttt__mlp_minus_direct_obs_ttt": {
+          "diff": 0.0743636487008713,
+          "ci95_low": 0.06608042633090629,
+          "ci95_high": 0.08268644875220481,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "readout_ttt__mlp_minus_linear": {
+          "diff": 0.012574964835153316,
+          "ci95_low": 0.009686350016460085,
+          "ci95_high": 0.015928843975302802,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "frozen__mlp_minus_linear": {
+          "diff": 0.016083045283996306,
+          "ci95_low": 0.013816252617295268,
+          "ci95_high": 0.018376912380472156,
+          "resamples": 500,
+          "unit": "group"
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "n_source_rows": 600,
+      "n_target_rows": 800,
+      "floors": {
+        "linear": {
+          "source_eval_mse": 0.14466748344325034,
+          "target_true_mse": 0.14822649005977323
+        },
+        "mlp": {
+          "source_eval_mse": 0.14178558050926157,
+          "target_true_mse": 0.1468109399520769
+        }
+      },
+      "p10_latent_tail_mse": {
+        "frozen": 0.07200293985223019,
+        "readout_ttt": 0.030302889025674063,
+        "predictor_ttt": 0.025942075223649916
+      },
+      "p10_obs_tail": {
+        "frozen": {
+          "linear": {
+            "mse_tail": 0.23638373661366088,
+            "cosine_tail": 0.6656621816166288
+          },
+          "mlp": {
+            "mse_tail": 0.23628690176513809,
+            "cosine_tail": 0.6611127361021225
+          }
+        },
+        "readout_ttt": {
+          "linear": {
+            "mse_tail": 0.17387391682129305,
+            "cosine_tail": 0.7827136282606807
+          },
+          "mlp": {
+            "mse_tail": 0.17534306966755658,
+            "cosine_tail": 0.7750287296288461
+          }
+        },
+        "predictor_ttt": {
+          "linear": {
+            "mse_tail": 0.1625711100132104,
+            "cosine_tail": 0.7957307173385424
+          },
+          "mlp": {
+            "mse_tail": 0.16316031432224073,
+            "cosine_tail": 0.7886234438672968
+          }
+        }
+      },
+      "direct_obs": {
+        "frozen_mse_tail": 0.170002300913744,
+        "ttt_mse_tail": 0.04988451950043822,
+        "frozen_cosine_tail": 0.7741461669377341,
+        "ttt_cosine_tail": 0.9424342971249127
+      },
+      "paired": {
+        "readout_ttt__linear_minus_direct_obs_ttt": {
+          "diff": 0.12398939732085483,
+          "ci95_low": 0.11782932059486047,
+          "ci95_high": 0.13041527154724575,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "readout_ttt__mlp_minus_direct_obs_ttt": {
+          "diff": 0.12545855016711835,
+          "ci95_low": 0.11883569257855779,
+          "ci95_high": 0.13234549976440568,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "predictor_ttt__mlp_minus_direct_obs_ttt": {
+          "diff": 0.1132757948218025,
+          "ci95_low": 0.10730316141236174,
+          "ci95_high": 0.1193315296065272,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "readout_ttt__mlp_minus_linear": {
+          "diff": 0.001469152846263494,
+          "ci95_low": -0.0009099126197246494,
+          "ci95_high": 0.0037768575269167323,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "frozen__mlp_minus_linear": {
+          "diff": -9.683484852280592e-05,
+          "ci95_low": -0.0013505300689588468,
+          "ci95_high": 0.0012894236717121484,
+          "resamples": 500,
+          "unit": "group"
+        }
+      }
+    },
+    {
+      "seed": 44,
+      "n_source_rows": 600,
+      "n_target_rows": 800,
+      "floors": {
+        "linear": {
+          "source_eval_mse": 0.10547494422415106,
+          "target_true_mse": 0.1385092750322624
+        },
+        "mlp": {
+          "source_eval_mse": 0.10125333327159552,
+          "target_true_mse": 0.13604252251363402
+        }
+      },
+      "p10_latent_tail_mse": {
+        "frozen": 0.06485367543275045,
+        "readout_ttt": 0.02602804650823744,
+        "predictor_ttt": 0.02457557668982952
+      },
+      "p10_obs_tail": {
+        "frozen": {
+          "linear": {
+            "mse_tail": 0.2071989647080509,
+            "cosine_tail": 0.46316524532807307
+          },
+          "mlp": {
+            "mse_tail": 0.2052852281469615,
+            "cosine_tail": 0.47727439125638865
+          }
+        },
+        "readout_ttt": {
+          "linear": {
+            "mse_tail": 0.14986876952688769,
+            "cosine_tail": 0.676339569406961
+          },
+          "mlp": {
+            "mse_tail": 0.1501848037862302,
+            "cosine_tail": 0.6782034147795726
+          }
+        },
+        "predictor_ttt": {
+          "linear": {
+            "mse_tail": 0.14880917404713032,
+            "cosine_tail": 0.6814397823263518
+          },
+          "mlp": {
+            "mse_tail": 0.14951777137784494,
+            "cosine_tail": 0.6834583023492632
+          }
+        }
+      },
+      "direct_obs": {
+        "frozen_mse_tail": 0.19536484749075916,
+        "ttt_mse_tail": 0.0395040320739823,
+        "frozen_cosine_tail": 0.5836050855471167,
+        "ttt_cosine_tail": 0.9208180514473497
+      },
+      "paired": {
+        "readout_ttt__linear_minus_direct_obs_ttt": {
+          "diff": 0.11036473745290538,
+          "ci95_low": 0.10384272719298117,
+          "ci95_high": 0.11805087681114117,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "readout_ttt__mlp_minus_direct_obs_ttt": {
+          "diff": 0.1106807717122479,
+          "ci95_low": 0.10303423636495294,
+          "ci95_high": 0.11853146567820842,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "predictor_ttt__mlp_minus_direct_obs_ttt": {
+          "diff": 0.11001373930386263,
+          "ci95_low": 0.10257094947550725,
+          "ci95_high": 0.11793002247515735,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "readout_ttt__mlp_minus_linear": {
+          "diff": 0.00031603425934251456,
+          "ci95_low": -0.0027736777277379077,
+          "ci95_high": 0.0034940164626082034,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "frozen__mlp_minus_linear": {
+          "diff": -0.0019137365610894048,
+          "ci95_low": -0.003955460664941126,
+          "ci95_high": 0.00010202722228220454,
+          "resamples": 500,
+          "unit": "group"
+        }
+      }
+    },
+    {
+      "seed": 45,
+      "n_source_rows": 600,
+      "n_target_rows": 800,
+      "floors": {
+        "linear": {
+          "source_eval_mse": 0.12897513421600112,
+          "target_true_mse": 0.1763594446905003
+        },
+        "mlp": {
+          "source_eval_mse": 0.1320960645690881,
+          "target_true_mse": 0.17750557811750256
+        }
+      },
+      "p10_latent_tail_mse": {
+        "frozen": 0.06469199698868887,
+        "readout_ttt": 0.030815683739288703,
+        "predictor_ttt": 0.028570195551639394
+      },
+      "p10_obs_tail": {
+        "frozen": {
+          "linear": {
+            "mse_tail": 0.25142311594201405,
+            "cosine_tail": 0.6134514075518877
+          },
+          "mlp": {
+            "mse_tail": 0.2399120681094536,
+            "cosine_tail": 0.6341993597385525
+          }
+        },
+        "readout_ttt": {
+          "linear": {
+            "mse_tail": 0.18420306538306164,
+            "cosine_tail": 0.7395603527651706
+          },
+          "mlp": {
+            "mse_tail": 0.1827978876662636,
+            "cosine_tail": 0.7364118576755764
+          }
+        },
+        "predictor_ttt": {
+          "linear": {
+            "mse_tail": 0.1824159511302403,
+            "cosine_tail": 0.7457779478106646
+          },
+          "mlp": {
+            "mse_tail": 0.1836226684355387,
+            "cosine_tail": 0.7389994476845211
+          }
+        }
+      },
+      "direct_obs": {
+        "frozen_mse_tail": 0.16956992685802288,
+        "ttt_mse_tail": 0.04672061253244513,
+        "frozen_cosine_tail": 0.7606544140463032,
+        "ttt_cosine_tail": 0.9412791630040992
+      },
+      "paired": {
+        "readout_ttt__linear_minus_direct_obs_ttt": {
+          "diff": 0.1374824528506165,
+          "ci95_low": 0.1286523556766674,
+          "ci95_high": 0.14490488208638183,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "readout_ttt__mlp_minus_direct_obs_ttt": {
+          "diff": 0.13607727513381848,
+          "ci95_low": 0.12880364007249417,
+          "ci95_high": 0.14299673111368122,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "predictor_ttt__mlp_minus_direct_obs_ttt": {
+          "diff": 0.1369020559030936,
+          "ci95_low": 0.12998182869147096,
+          "ci95_high": 0.14271770048279747,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "readout_ttt__mlp_minus_linear": {
+          "diff": -0.0014051777167980212,
+          "ci95_low": -0.005011904255860284,
+          "ci95_high": 0.0017229432960782559,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "frozen__mlp_minus_linear": {
+          "diff": -0.011511047832560524,
+          "ci95_low": -0.014534853357687252,
+          "ci95_high": -0.008885321995615543,
+          "resamples": 500,
+          "unit": "group"
+        }
+      }
+    },
+    {
+      "seed": 46,
+      "n_source_rows": 600,
+      "n_target_rows": 800,
+      "floors": {
+        "linear": {
+          "source_eval_mse": 0.08710243119980796,
+          "target_true_mse": 0.11859578202119944
+        },
+        "mlp": {
+          "source_eval_mse": 0.09207647478726066,
+          "target_true_mse": 0.10929823840153788
+        }
+      },
+      "p10_latent_tail_mse": {
+        "frozen": 0.10864384882151625,
+        "readout_ttt": 0.03088491118906948,
+        "predictor_ttt": 0.02532416459367071
+      },
+      "p10_obs_tail": {
+        "frozen": {
+          "linear": {
+            "mse_tail": 0.2392149968559595,
+            "cosine_tail": 0.5392048635581903
+          },
+          "mlp": {
+            "mse_tail": 0.24895725333774044,
+            "cosine_tail": 0.5194831344924841
+          }
+        },
+        "readout_ttt": {
+          "linear": {
+            "mse_tail": 0.14104187392421047,
+            "cosine_tail": 0.7485739367863397
+          },
+          "mlp": {
+            "mse_tail": 0.13383718659788785,
+            "cosine_tail": 0.76344571245671
+          }
+        },
+        "predictor_ttt": {
+          "linear": {
+            "mse_tail": 0.13664881142758709,
+            "cosine_tail": 0.7622048319856953
+          },
+          "mlp": {
+            "mse_tail": 0.12671368520712573,
+            "cosine_tail": 0.7825301752125271
+          }
+        }
+      },
+      "direct_obs": {
+        "frozen_mse_tail": 0.20206195689611875,
+        "ttt_mse_tail": 0.042153162694976196,
+        "frozen_cosine_tail": 0.6510242643567971,
+        "ttt_cosine_tail": 0.9340162017512555
+      },
+      "paired": {
+        "readout_ttt__linear_minus_direct_obs_ttt": {
+          "diff": 0.09888871122923425,
+          "ci95_low": 0.09424887744192675,
+          "ci95_high": 0.10369411213494119,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "readout_ttt__mlp_minus_direct_obs_ttt": {
+          "diff": 0.09168402390291167,
+          "ci95_low": 0.08673856752060087,
+          "ci95_high": 0.09655124934168982,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "predictor_ttt__mlp_minus_direct_obs_ttt": {
+          "diff": 0.0845605225121495,
+          "ci95_low": 0.08051851290194334,
+          "ci95_high": 0.0885695653303769,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "readout_ttt__mlp_minus_linear": {
+          "diff": -0.0072046873263226004,
+          "ci95_low": -0.008982271502255779,
+          "ci95_high": -0.005338844794492898,
+          "resamples": 500,
+          "unit": "group"
+        },
+        "frozen__mlp_minus_linear": {
+          "diff": 0.00974225648178096,
+          "ci95_low": 0.006943194893628213,
+          "ci95_high": 0.01239436233244485,
+          "resamples": 500,
+          "unit": "group"
+        }
+      }
+    }
+  ],
+  "interpretation": [
+    "Decoder floor = MSE of decoding the true target embedding E_t(o_{t+1}) to the observed o_{t+1}; no latent predictor can do better than that floor with the same decoder on those rows.",
+    "If the linear-decoder floor exceeds the direct observation MLP-TTT error, the linear decoder alone makes the P10 observation-space comparison hard; a nonlinear decoder is tested as the other arm.",
+    "If the nonlinear-decoder floor falls below the direct baseline but P10 decoded predictions still exceed it, the remaining gap is latent prediction/readout capacity, not the decoder.",
+    "All numbers are synthetic toy results; no statement about real JEPA encoders or real environments."
+  ],
+  "disclaimer": "【合成玩具实验】本报告由 atb 包内合成动力学、随机观测投影、NumPy 手写小 encoder/predictor 与 Ridge 解码器生成；不代表真实 Agent 轨迹、真实嵌入或已训练的 JEPA 世界模型，也不代表任何真实环境中的测试时适应。指标仅用于验证离线评测管线、对照设计与统计口径。",
+  "report_meta": {
+    "stage": "p10b_gap_diag",
+    "synthetic": true,
+    "disclaimer": "【合成实验】本报告全部数据由 atb 包内合成器生成；不代表真实 Agent 轨迹、真实嵌入或已训练的 JEPA 模型。指标仅用于验证离线评测管线与基线行为。",
+    "timestamp": "20261229-122347",
+    "seed": 42,
+    "package": "atb"
+  }
+}

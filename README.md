@@ -22,6 +22,7 @@
 
 - **核心裁决科学**（服务「路线之争可证伪裁决」）：`PROJECT_PLAN.md`、`HYPOTHESES.md`、`BLUEPRINT.md`、`M3_MPC_EVALUATION_DESIGN.md`、`DATA_MANIFEST.md`、`实验记录与负结果报告_2026-08-17.md`、`M2_M3_REAL_RUNBOOK.md`、`现状评审_2026-08-17.md`、`H-M1_主动外联包_2026-08-17.md`、`最小真实数据集方案_2026-08-17.md`、`WAM生态学习报告_2026-08-15.md`、`C9_*.md`、`jepa_agent_project_findings.md`、`m3_mpc_eval.py` / `scripts/` 评测链、`experiments/`。
 - **继承工程基建**（阶段二工程实现，服务「可运行 AC-VJEPA 体系」）：DDP / 混沌工程 / 弹性恢复 / 监控 / HITL 账本 / K8s / GitOps 仲裁等约 70 篇运维手册与对应模块（`ac_vjepa_core.py`、`heterogeneous_microbatch_*`、`checkpoint_cache_*`、`monitoring/`、`k8s/` 等）。
+- **JEPA 自学与 atb（2026-12-29 接入）**：`jepa-self-study/` —— JEPA 完整自学指南、深度研究二～五（含 TTT/OOD、表征学习版 TTT 的 P10–P10g 诊断）、`agent-transition-bench`（NumPy 离线评测包，154 tests OK，证据台账 95/95）与 owner 状态/交接摘要；全部为合成玩具协议，详见其 README。
 
 > 现状评审（2026-08-17）：工程基建完成度极高，但核心裁决目标仍卡在真实数据——详见 `现状评审_2026-08-17.md`。
 
