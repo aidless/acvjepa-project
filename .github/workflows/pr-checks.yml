@@ -36,7 +36,9 @@ jobs:
       - name: Install the offline test dependencies
         run: |
           python -m venv "$RUNNER_TEMP/atb-tests"
-          "$RUNNER_TEMP/atb-tests/bin/python" -m pip install pytest -r jepa-self-study/agent-transition-bench/requirements.txt
+          "$RUNNER_TEMP/atb-tests/bin/python" -m pip install pytest prometheus-client==0.26.0 -r jepa-self-study/agent-transition-bench/requirements.txt
+          # Root integration modules import torch during collection. No CUDA runner is needed.
+          "$RUNNER_TEMP/atb-tests/bin/python" -m pip install "torch==2.5.1+cpu" --index-url https://download.pytorch.org/whl/cpu
 
       - name: Test the root and nested projects (empty collection fails)
         env:
