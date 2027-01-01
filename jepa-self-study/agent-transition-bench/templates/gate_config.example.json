@@ -1,0 +1,31 @@
+{
+  "_comment": "P8 real vector gate threshold example. All default thresholds below are teaching / CI placeholders that must be calibrated against real data and the task; they are not universal scientific standards. Severity per health/coverage check may be BLOCK or WARN.",
+
+  "min_rows": 8,
+  "min_trajectories": 3,
+  "check_time_order": true,
+
+  "min_state_std": 0.05,
+  "min_eff_rank": 1.5,
+  "max_mean_cosine": 0.95,
+  "max_duplicate_ratio": 0.05,
+  "duplicate_cosine": 0.999,
+
+  "min_cosine_gain": 0.0,
+  "min_bootstrap_trajectories": 2,
+  "required_baselines": ["global_mean", "identity", "state_only_ridge", "action_ridge"],
+
+  "max_unseen_action_ratio": 0.10,
+  "max_unseen_tool_ratio": 0.10,
+  "max_zero_onehot_ratio": 0.20,
+
+  "severity": {
+    "state_spread": "WARN",
+    "effective_rank": "WARN",
+    "mean_pairwise_cosine": "WARN",
+    "duplicate_ratio": "WARN",
+    "unseen_action": "WARN",
+    "unseen_tool": "WARN",
+    "zero_onehot": "WARN"
+  }
+}

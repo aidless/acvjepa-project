@@ -1,0 +1,515 @@
+{
+  "config": {
+    "package_version": "0.1.0",
+    "mode": "random",
+    "seeds": [
+      45,
+      46,
+      47
+    ],
+    "n_data": 2048,
+    "s_dim": 8,
+    "a_dim": 4,
+    "o_dim": 48,
+    "z_dim": 12,
+    "hidden": 32,
+    "steps": 400,
+    "batch": 256,
+    "lr": 0.001,
+    "ema_tau": 0.996,
+    "var_w": 0.0,
+    "cov_w": 0.0,
+    "gamma": 1.0,
+    "grad_clip": 1.0,
+    "teacher_forced": "not_applicable",
+    "closed_loop": false,
+    "experiment_kind": "synthetic_toy_neural_jepa",
+    "semantics": "Self-supervised latent prediction: predictor outputs a target encoder embedding for the next observation; no action is selected by the model, no control signal is issued, and no closed-loop episode is executed.",
+    "elapsed_seconds": 2.2081
+  },
+  "aggregate": {
+    "state_no_ema": {
+      "config": {
+        "action": false,
+        "ema": false
+      },
+      "mean": {
+        "train_loss_tail": {
+          "mean": 0.19495432838808036,
+          "std": 0.004429189106754306
+        },
+        "mse": {
+          "mean": 0.20709870347669865,
+          "std": 0.0019195019257631713
+        },
+        "cosine": {
+          "mean": 0.5850982910016819,
+          "std": 0.03753258551117635
+        },
+        "var_ratio": {
+          "mean": 0.5284960620835676,
+          "std": 0.01690578751749127
+        },
+        "eff_rank": {
+          "mean": 2.5831312837777753,
+          "std": 0.5165408729046815
+        },
+        "probe_r2": {
+          "mean": 0.6057381155917454,
+          "std": 0.043742397768629225
+        },
+        "hit_at_5": {
+          "mean": 0.0902439024390244,
+          "std": 0.017361102848831404
+        }
+      }
+    },
+    "state_ema": {
+      "config": {
+        "action": false,
+        "ema": true
+      },
+      "mean": {
+        "train_loss_tail": {
+          "mean": 0.20338653052847408,
+          "std": 0.00834124468864335
+        },
+        "mse": {
+          "mean": 0.21393034110494893,
+          "std": 0.007362933503552534
+        },
+        "cosine": {
+          "mean": 0.5854699384060101,
+          "std": 0.0526376583960681
+        },
+        "var_ratio": {
+          "mean": 0.5120300522280549,
+          "std": 0.01733957344478583
+        },
+        "eff_rank": {
+          "mean": 2.973954103892107,
+          "std": 0.3320787271937725
+        },
+        "probe_r2": {
+          "mean": 0.6249999689812639,
+          "std": 0.036953519327346765
+        },
+        "hit_at_5": {
+          "mean": 0.12195121951219512,
+          "std": 0.024873265919964804
+        }
+      }
+    },
+    "action_no_ema": {
+      "config": {
+        "action": true,
+        "ema": false
+      },
+      "mean": {
+        "train_loss_tail": {
+          "mean": 0.15329505996247192,
+          "std": 0.010236777135257455
+        },
+        "mse": {
+          "mean": 0.16011528794390936,
+          "std": 0.0112291141468711
+        },
+        "cosine": {
+          "mean": 0.7003274893144562,
+          "std": 0.027357728329666157
+        },
+        "var_ratio": {
+          "mean": 0.6473276991196587,
+          "std": 0.029757220826619725
+        },
+        "eff_rank": {
+          "mean": 3.0924014583262305,
+          "std": 0.37800957600083207
+        },
+        "probe_r2": {
+          "mean": 0.6225734123934624,
+          "std": 0.024342163162720382
+        },
+        "hit_at_5": {
+          "mean": 0.2105691056910569,
+          "std": 0.03243892250936586
+        }
+      }
+    },
+    "action_ema": {
+      "config": {
+        "action": true,
+        "ema": true
+      },
+      "mean": {
+        "train_loss_tail": {
+          "mean": 0.16414501883463872,
+          "std": 0.009710392863077661
+        },
+        "mse": {
+          "mean": 0.1717776303582046,
+          "std": 0.011263687057034465
+        },
+        "cosine": {
+          "mean": 0.6845277107046286,
+          "std": 0.01114415937954987
+        },
+        "var_ratio": {
+          "mean": 0.6347985796081655,
+          "std": 0.01565739916488489
+        },
+        "eff_rank": {
+          "mean": 3.129059412783315,
+          "std": 0.13339552534992044
+        },
+        "probe_r2": {
+          "mean": 0.6321609723205579,
+          "std": 0.027812709471528432
+        },
+        "hit_at_5": {
+          "mean": 0.22520325203252034,
+          "std": 0.003041997875425971
+        }
+      }
+    }
+  },
+  "per_seed": {
+    "state_no_ema": [
+      {
+        "seed": 45,
+        "variant": "state_no_ema",
+        "metrics": {
+          "mse": 0.2047680039687349,
+          "cosine": 0.6339547416330323,
+          "var_ratio": 0.5487337970964592,
+          "eff_rank": 3.1643817417718365,
+          "probe_r2": 0.6555373576307116,
+          "hit_at_5": 0.11463414634146342,
+          "train_loss_tail": 0.19552924345376205,
+          "train_loss_head": 0.9050926050076061
+        },
+        "target_keys": [
+          "E_W",
+          "E_b"
+        ],
+        "online_keys": [
+          "E_W",
+          "E_b",
+          "P_W1",
+          "P_W2",
+          "P_b1",
+          "P_b2"
+        ]
+      },
+      {
+        "seed": 46,
+        "variant": "state_no_ema",
+        "metrics": {
+          "mse": 0.20705880997009118,
+          "cosine": 0.5427026538938075,
+          "var_ratio": 0.529401442331088,
+          "eff_rank": 1.9093185825390675,
+          "probe_r2": 0.5490560676183336,
+          "hit_at_5": 0.07560975609756097,
+          "train_loss_tail": 0.18926514162141767,
+          "train_loss_head": 0.8675234712248464
+        },
+        "target_keys": [
+          "E_W",
+          "E_b"
+        ],
+        "online_keys": [
+          "E_W",
+          "E_b",
+          "P_W1",
+          "P_W2",
+          "P_b1",
+          "P_b2"
+        ]
+      },
+      {
+        "seed": 47,
+        "variant": "state_no_ema",
+        "metrics": {
+          "mse": 0.20946929649126983,
+          "cosine": 0.5786374774782058,
+          "var_ratio": 0.5073529468231555,
+          "eff_rank": 2.675693527022422,
+          "probe_r2": 0.6126209215261909,
+          "hit_at_5": 0.08048780487804878,
+          "train_loss_tail": 0.20006860008906138,
+          "train_loss_head": 0.9324374835942771
+        },
+        "target_keys": [
+          "E_W",
+          "E_b"
+        ],
+        "online_keys": [
+          "E_W",
+          "E_b",
+          "P_W1",
+          "P_W2",
+          "P_b1",
+          "P_b2"
+        ]
+      }
+    ],
+    "state_ema": [
+      {
+        "seed": 45,
+        "variant": "state_ema",
+        "metrics": {
+          "mse": 0.20356680949514214,
+          "cosine": 0.6363696099321674,
+          "var_ratio": 0.5328375581197071,
+          "eff_rank": 3.1754562945284714,
+          "probe_r2": 0.6616753224640928,
+          "hit_at_5": 0.13170731707317074,
+          "train_loss_tail": 0.1964342107655951,
+          "train_loss_head": 0.9007792739457539
+        },
+        "target_keys": [
+          "E_W",
+          "E_b"
+        ],
+        "online_keys": [
+          "E_W",
+          "E_b",
+          "P_W1",
+          "P_W2",
+          "P_b1",
+          "P_b2"
+        ]
+      },
+      {
+        "seed": 46,
+        "variant": "state_ema",
+        "metrics": {
+          "mse": 0.21823626782873873,
+          "cosine": 0.5129775453035531,
+          "var_ratio": 0.49038899601154473,
+          "eff_rank": 2.5058311643091336,
+          "probe_r2": 0.5744205069109156,
+          "hit_at_5": 0.08780487804878048,
+          "train_loss_tail": 0.19860960117801113,
+          "train_loss_head": 0.870160767135528
+        },
+        "target_keys": [
+          "E_W",
+          "E_b"
+        ],
+        "online_keys": [
+          "E_W",
+          "E_b",
+          "P_W1",
+          "P_W2",
+          "P_b1",
+          "P_b2"
+        ]
+      },
+      {
+        "seed": 47,
+        "variant": "state_ema",
+        "metrics": {
+          "mse": 0.21998794599096597,
+          "cosine": 0.6070626599823101,
+          "var_ratio": 0.5128636025529126,
+          "eff_rank": 3.240574852838715,
+          "probe_r2": 0.6389040775687831,
+          "hit_at_5": 0.14634146341463414,
+          "train_loss_tail": 0.21511577964181594,
+          "train_loss_head": 0.9299908909264267
+        },
+        "target_keys": [
+          "E_W",
+          "E_b"
+        ],
+        "online_keys": [
+          "E_W",
+          "E_b",
+          "P_W1",
+          "P_W2",
+          "P_b1",
+          "P_b2"
+        ]
+      }
+    ],
+    "action_no_ema": [
+      {
+        "seed": 45,
+        "variant": "action_no_ema",
+        "metrics": {
+          "mse": 0.15806966566874503,
+          "cosine": 0.7203773301399756,
+          "var_ratio": 0.6553192599231512,
+          "eff_rank": 3.6041452614065537,
+          "probe_r2": 0.6038853411148881,
+          "hit_at_5": 0.25609756097560976,
+          "train_loss_tail": 0.15419164645549963,
+          "train_loss_head": 0.8616676350774828
+        },
+        "target_keys": [
+          "E_W",
+          "E_b"
+        ],
+        "online_keys": [
+          "E_W",
+          "E_b",
+          "P_W1",
+          "P_W2",
+          "P_b1",
+          "P_b2"
+        ]
+      },
+      {
+        "seed": 46,
+        "variant": "action_no_ema",
+        "metrics": {
+          "mse": 0.14749987782959414,
+          "cosine": 0.7189586478587559,
+          "var_ratio": 0.6791137507549864,
+          "eff_rank": 2.7026431522142875,
+          "probe_r2": 0.6068799091146382,
+          "hit_at_5": 0.1926829268292683,
+          "train_loss_tail": 0.14033339352281846,
+          "train_loss_head": 0.7823806914047815
+        },
+        "target_keys": [
+          "E_W",
+          "E_b"
+        ],
+        "online_keys": [
+          "E_W",
+          "E_b",
+          "P_W1",
+          "P_W2",
+          "P_b1",
+          "P_b2"
+        ]
+      },
+      {
+        "seed": 47,
+        "variant": "action_no_ema",
+        "metrics": {
+          "mse": 0.17477632033338886,
+          "cosine": 0.6616464899446369,
+          "var_ratio": 0.6075500866808383,
+          "eff_rank": 2.97041596135785,
+          "probe_r2": 0.6569549869508611,
+          "hit_at_5": 0.18292682926829268,
+          "train_loss_tail": 0.16536013990909768,
+          "train_loss_head": 0.9753506400482529
+        },
+        "target_keys": [
+          "E_W",
+          "E_b"
+        ],
+        "online_keys": [
+          "E_W",
+          "E_b",
+          "P_W1",
+          "P_W2",
+          "P_b1",
+          "P_b2"
+        ]
+      }
+    ],
+    "action_ema": [
+      {
+        "seed": 45,
+        "variant": "action_ema",
+        "metrics": {
+          "mse": 0.17090303293672976,
+          "cosine": 0.6875398218128735,
+          "var_ratio": 0.6292158270319221,
+          "eff_rank": 3.3174854101363396,
+          "probe_r2": 0.6267540600397107,
+          "hit_at_5": 0.22195121951219512,
+          "train_loss_tail": 0.1642806776706097,
+          "train_loss_head": 0.8729663797830162
+        },
+        "target_keys": [
+          "E_W",
+          "E_b"
+        ],
+        "online_keys": [
+          "E_W",
+          "E_b",
+          "P_W1",
+          "P_W2",
+          "P_b1",
+          "P_b2"
+        ]
+      },
+      {
+        "seed": 46,
+        "variant": "action_ema",
+        "metrics": {
+          "mse": 0.1584405950127718,
+          "cosine": 0.6964188124019124,
+          "var_ratio": 0.6561467842397068,
+          "eff_rank": 3.0428014072689837,
+          "probe_r2": 0.6011243308483205,
+          "hit_at_5": 0.22926829268292684,
+          "train_loss_tail": 0.1521850158624567,
+          "train_loss_head": 0.7857934453713911
+        },
+        "target_keys": [
+          "E_W",
+          "E_b"
+        ],
+        "online_keys": [
+          "E_W",
+          "E_b",
+          "P_W1",
+          "P_W2",
+          "P_b1",
+          "P_b2"
+        ]
+      },
+      {
+        "seed": 47,
+        "variant": "action_ema",
+        "metrics": {
+          "mse": 0.18598926312511224,
+          "cosine": 0.6696244978991001,
+          "var_ratio": 0.6190331275528675,
+          "eff_rank": 3.0268914209446214,
+          "probe_r2": 0.6686045260736424,
+          "hit_at_5": 0.22439024390243903,
+          "train_loss_tail": 0.17596936297084978,
+          "train_loss_head": 0.9752792463750115
+        },
+        "target_keys": [
+          "E_W",
+          "E_b"
+        ],
+        "online_keys": [
+          "E_W",
+          "E_b",
+          "P_W1",
+          "P_W2",
+          "P_b1",
+          "P_b2"
+        ]
+      }
+    ]
+  },
+  "boundary_note": "",
+  "interpretation": [
+    "High-dim observations carry noise; the encoder compresses to a low-dim latent embedding.",
+    "On the random split the action-conditioned predictor should reduce MSE and raise cosine versus the state-only variant.",
+    "EMA keeps the target encoder as a slowly-moving, stable prediction target; the no-EMA variant tracks the online encoder step by step.",
+    "Optional variance/covariance regularization defaults to weight 0; enable only with small weights for collapse checks.",
+    "Held-out action degradation reflects one-hot coverage, not a failure of the latent representation."
+  ],
+  "disclaimer": "【合成玩具实验】本报告由 atb 包内合成数据与手写 NumPy 小模型生成；不代表真实 I-JEPA / V-JEPA / LeJEPA 规模结果，不构成真实 Agent 世界模型训练，也不代表任何真实轨迹嵌入。指标仅用于验证离线训练管线、消融对照与基线行为。",
+  "report_meta": {
+    "stage": "p5_neural_jepa",
+    "synthetic": true,
+    "disclaimer": "【合成实验】本报告全部数据由 atb 包内合成器生成；不代表真实 Agent 轨迹、真实嵌入或已训练的 JEPA 模型。指标仅用于验证离线评测管线与基线行为。",
+    "timestamp": "20261227-221544",
+    "seed": 45,
+    "package": "atb"
+  }
+}

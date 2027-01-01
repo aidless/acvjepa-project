@@ -1,0 +1,85 @@
+{
+  "config": {
+    "package_version": "0.1.0",
+    "n_records": 200,
+    "seed": 42,
+    "bootstrap": 500,
+    "mode": "shadow_offline_only",
+    "authorization": "The model predicts risk in passing; it does not control the Agent or receive action authorization."
+  },
+  "overall": {
+    "auc_roc": 0.9399466666666667,
+    "brier": 0.11843231371496547,
+    "ece": 0.1668975114111234,
+    "n": 200,
+    "failure_rate": 0.375
+  },
+  "in_distribution": {
+    "n": 151,
+    "auc_roc": 0.9938907980145093,
+    "brier": 0.07708298646700411,
+    "ece": 0.22188541832584627
+  },
+  "ood": {
+    "n": 49,
+    "auc_roc": 0.6156462585034014,
+    "brier": 0.24585575074439736,
+    "ece": 0.1298181374036461
+  },
+  "coverage_risk_curve": [
+    {
+      "abstain_uncertainty_threshold": 0.3,
+      "coverage_answered": 0.55,
+      "failure_rate_answered": 0.6727272727272727,
+      "failure_rate_abstained": 0.5666666666666667,
+      "n_answered": 110,
+      "n_abstained": 90
+    },
+    {
+      "abstain_uncertainty_threshold": 0.5,
+      "coverage_answered": 0.8,
+      "failure_rate_answered": 0.65,
+      "failure_rate_abstained": 0.525,
+      "n_answered": 160,
+      "n_abstained": 40
+    },
+    {
+      "abstain_uncertainty_threshold": 0.7,
+      "coverage_answered": 0.88,
+      "failure_rate_answered": 0.6477272727272727,
+      "failure_rate_abstained": 0.4583333333333333,
+      "n_answered": 176,
+      "n_abstained": 24
+    },
+    {
+      "abstain_uncertainty_threshold": 0.85,
+      "coverage_answered": 0.945,
+      "failure_rate_answered": 0.6455026455026455,
+      "failure_rate_abstained": 0.2727272727272727,
+      "n_answered": 189,
+      "n_abstained": 11
+    }
+  ],
+  "bootstrap_answered": {
+    "mean": 0.46441114781037496,
+    "std": 0.27011236897691104,
+    "ci95_low": 0.4261910715125332,
+    "ci95_high": 0.5040700007611075,
+    "resamples": 500,
+    "unit": "row"
+  },
+  "gate_notes": [
+    "Shadow mode: predictions are logged alongside the baseline execution; no action authorization is granted.",
+    "OOD samples should produce high uncertainty and abstain rather than forced high-confidence predictions.",
+    "Every prediction must be traceable via state_id and model_version."
+  ],
+  "disclaimer": "【合成实验】本报告全部数据由 atb 包内合成器生成；不代表真实 Agent 轨迹、真实嵌入或已训练的 JEPA 模型。指标仅用于验证离线评测管线与基线行为。",
+  "report_meta": {
+    "stage": "p3_shadow",
+    "synthetic": true,
+    "disclaimer": "【合成实验】本报告全部数据由 atb 包内合成器生成；不代表真实 Agent 轨迹、真实嵌入或已训练的 JEPA 模型。指标仅用于验证离线评测管线与基线行为。",
+    "timestamp": "20261227-222334",
+    "seed": 42,
+    "package": "atb"
+  }
+}

@@ -1,0 +1,454 @@
+{
+  "config": {
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_per_seed": 2048,
+    "dim": 64,
+    "n_actions": 4,
+    "test_ratio": 0.2,
+    "ridge_alpha": 1.0
+  },
+  "random_split_aggregate": {
+    "global_mean": {
+      "mse": {
+        "mean": 0.5928498075171577,
+        "std": 0.059760796192438154
+      },
+      "cosine": {
+        "mean": 0.4897746152903787,
+        "std": 0.029506673700963864
+      },
+      "hit_at_5": {
+        "mean": 0.012224938875305624,
+        "std": 0.0
+      }
+    },
+    "identity": {
+      "mse": {
+        "mean": 0.6985951611533024,
+        "std": 0.05599111049340666
+      },
+      "cosine": {
+        "mean": 0.3249969730119041,
+        "std": 0.019753473867633736
+      },
+      "hit_at_5": {
+        "mean": 0.7388753056234718,
+        "std": 0.05249383628486902
+      }
+    },
+    "action_mean": {
+      "mse": {
+        "mean": 0.07706870333735696,
+        "std": 0.0004413001881633183
+      },
+      "cosine": {
+        "mean": 0.948739004083118,
+        "std": 0.0044262246761273116
+      },
+      "hit_at_5": {
+        "mean": 0.0488997555012225,
+        "std": 0.0
+      }
+    },
+    "source_only_ridge": {
+      "mse": {
+        "mean": 0.5478363447950546,
+        "std": 0.06004145159980898
+      },
+      "cosine": {
+        "mean": 0.5465952923923286,
+        "std": 0.029353691972264756
+      },
+      "hit_at_5": {
+        "mean": 0.3960880195599022,
+        "std": 0.04271387345119307
+      }
+    },
+    "action_conditioned_ridge": {
+      "mse": {
+        "mean": 0.01493067629926941,
+        "std": 0.00011611473326175216
+      },
+      "cosine": {
+        "mean": 0.9902575062085983,
+        "std": 0.0007672064184708698
+      },
+      "hit_at_5": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    }
+  },
+  "held_out_action_aggregate": {
+    "global_mean": {
+      "mse": {
+        "mean": 0.9395815481910834,
+        "std": 0.15487095068802195
+      },
+      "cosine": {
+        "mean": 0.029571883321211485,
+        "std": 0.09671162097584778
+      },
+      "hit_at_5": {
+        "mean": 0.00988257237139389,
+        "std": 0.00036352898081367405
+      }
+    },
+    "identity": {
+      "mse": {
+        "mean": 0.6183222498094232,
+        "std": 0.09883562139845944
+      },
+      "cosine": {
+        "mean": 0.3484957123024086,
+        "std": 0.05223023889385221
+      },
+      "hit_at_5": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    },
+    "action_mean": {
+      "mse": {
+        "mean": 0.9395815481910834,
+        "std": 0.15487095068802195
+      },
+      "cosine": {
+        "mean": 0.029571883321211485,
+        "std": 0.09671162097584778
+      },
+      "hit_at_5": {
+        "mean": 0.00988257237139389,
+        "std": 0.00036352898081367405
+      }
+    },
+    "source_only_ridge": {
+      "mse": {
+        "mean": 0.8946783566115952,
+        "std": 0.15655551942451448
+      },
+      "cosine": {
+        "mean": 0.15309526213344263,
+        "std": 0.09119587675187667
+      },
+      "hit_at_5": {
+        "mean": 0.7711360044566169,
+        "std": 0.06976715076855401
+      }
+    },
+    "action_conditioned_ridge": {
+      "mse": {
+        "mean": 0.8760141948862398,
+        "std": 0.15319473058539246
+      },
+      "cosine": {
+        "mean": 0.15796103336534667,
+        "std": 0.09231688190313304
+      },
+      "hit_at_5": {
+        "mean": 0.7958125477907112,
+        "std": 0.06610979712650394
+      }
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 42,
+      "random_split": {
+        "global_mean": {
+          "mse": 0.6462423065747677,
+          "cosine": 0.4594665711650361,
+          "hit_at_5": 0.012224938875305624
+        },
+        "identity": {
+          "mse": 0.7504436907899151,
+          "cosine": 0.30125303636901263,
+          "hit_at_5": 0.7628361858190709
+        },
+        "action_mean": {
+          "mse": 0.07641185473635284,
+          "cosine": 0.9514859965194653,
+          "hit_at_5": 0.0488997555012225
+        },
+        "source_only_ridge": {
+          "mse": 0.5924773020263909,
+          "cosine": 0.5261226088281931,
+          "hit_at_5": 0.4352078239608802
+        },
+        "action_conditioned_ridge": {
+          "mse": 0.01503057224416771,
+          "cosine": 0.9906293032638237,
+          "hit_at_5": 1.0
+        }
+      },
+      "held_out_action_split": {
+        "global_mean": {
+          "mse": 1.047183035029442,
+          "cosine": -0.09023313700159034,
+          "hit_at_5": 0.010570824524312896
+        },
+        "identity": {
+          "mse": 0.6384546065545402,
+          "cosine": 0.2955049417416408,
+          "hit_at_5": 1.0
+        },
+        "action_mean": {
+          "mse": 1.047183035029442,
+          "cosine": -0.09023313700159034,
+          "hit_at_5": 0.010570824524312896
+        },
+        "source_only_ridge": {
+          "mse": 1.0047396194484892,
+          "cosine": 0.04452574614950834,
+          "hit_at_5": 0.7484143763213531
+        },
+        "action_conditioned_ridge": {
+          "mse": 0.9889286162668828,
+          "cosine": 0.04263540780140784,
+          "hit_at_5": 0.7484143763213531
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "random_split": {
+        "global_mean": {
+          "mse": 0.5987394237779806,
+          "cosine": 0.4725831841607197,
+          "hit_at_5": 0.012224938875305624
+        },
+        "identity": {
+          "mse": 0.7008335239761414,
+          "cosine": 0.30566397671794493,
+          "hit_at_5": 0.7090464547677262
+        },
+        "action_mean": {
+          "mse": 0.0770008686977542,
+          "cosine": 0.9486016312149274,
+          "hit_at_5": 0.0488997555012225
+        },
+        "source_only_ridge": {
+          "mse": 0.5524059138882407,
+          "cosine": 0.5332390126536493,
+          "hit_at_5": 0.37163814180929094
+        },
+        "action_conditioned_ridge": {
+          "mse": 0.01507193486822638,
+          "cosine": 0.9900951081492557,
+          "hit_at_5": 1.0
+        }
+      },
+      "held_out_action_split": {
+        "global_mean": {
+          "mse": 1.0788277423734929,
+          "cosine": -0.032902312131503075,
+          "hit_at_5": 0.009671179883945842
+        },
+        "identity": {
+          "mse": 0.7526115428685366,
+          "cosine": 0.2896488352053815,
+          "hit_at_5": 1.0
+        },
+        "action_mean": {
+          "mse": 1.0788277423734929,
+          "cosine": -0.032902312131503075,
+          "hit_at_5": 0.009671179883945842
+        },
+        "source_only_ridge": {
+          "mse": 1.0321126267939065,
+          "cosine": 0.09511798601699009,
+          "hit_at_5": 0.8201160541586073
+        },
+        "action_conditioned_ridge": {
+          "mse": 1.0108331973725937,
+          "cosine": 0.101891947432938,
+          "hit_at_5": 0.8491295938104448
+        }
+      }
+    },
+    {
+      "seed": 44,
+      "random_split": {
+        "global_mean": {
+          "mse": 0.5723719780995389,
+          "cosine": 0.5303896271779079,
+          "hit_at_5": 0.012224938875305624
+        },
+        "identity": {
+          "mse": 0.6994380936373369,
+          "cosine": 0.35519558344904006,
+          "hit_at_5": 0.6992665036674817
+        },
+        "action_mean": {
+          "mse": 0.07756994884885828,
+          "cosine": 0.9494519635004341,
+          "hit_at_5": 0.0488997555012225
+        },
+        "source_only_ridge": {
+          "mse": 0.5258330559099129,
+          "cosine": 0.5842277610718285,
+          "hit_at_5": 0.3960880195599022
+        },
+        "action_conditioned_ridge": {
+          "mse": 0.014741916132553884,
+          "cosine": 0.9905638378321733,
+          "hit_at_5": 1.0
+        }
+      },
+      "held_out_action_split": {
+        "global_mean": {
+          "mse": 0.8301950715409271,
+          "cosine": 0.1159697586970444,
+          "hit_at_5": 0.009765625
+        },
+        "identity": {
+          "mse": 0.5082009407132633,
+          "cosine": 0.4316856719655142,
+          "hit_at_5": 1.0
+        },
+        "action_mean": {
+          "mse": 0.8301950715409271,
+          "cosine": 0.1159697586970444,
+          "hit_at_5": 0.009765625
+        },
+        "source_only_ridge": {
+          "mse": 0.7846712254405626,
+          "cosine": 0.22788281436811603,
+          "hit_at_5": 0.67578125
+        },
+        "action_conditioned_ridge": {
+          "mse": 0.7675301874318072,
+          "cosine": 0.23234886577036334,
+          "hit_at_5": 0.69921875
+        }
+      }
+    },
+    {
+      "seed": 45,
+      "random_split": {
+        "global_mean": {
+          "mse": 0.6565111627854653,
+          "cosine": 0.4661445455117986,
+          "hit_at_5": 0.012224938875305624
+        },
+        "identity": {
+          "mse": 0.7468679163525582,
+          "cosine": 0.3283883720781805,
+          "hit_at_5": 0.6919315403422983
+        },
+        "action_mean": {
+          "mse": 0.07681885036589395,
+          "cosine": 0.9535724974574005,
+          "hit_at_5": 0.0488997555012225
+        },
+        "source_only_ridge": {
+          "mse": 0.6212870824296822,
+          "cosine": 0.5108760948289727,
+          "hit_at_5": 0.33007334963325186
+        },
+        "action_conditioned_ridge": {
+          "mse": 0.014919922391979229,
+          "cosine": 0.99112915277646,
+          "hit_at_5": 1.0
+        }
+      },
+      "held_out_action_split": {
+        "global_mean": {
+          "mse": 1.0546229265189981,
+          "cosine": -0.013174302138935688,
+          "hit_at_5": 0.009881422924901186
+        },
+        "identity": {
+          "mse": 0.6891653895835668,
+          "cosine": 0.35845503093162107,
+          "hit_at_5": 1.0
+        },
+        "action_mean": {
+          "mse": 1.0546229265189981,
+          "cosine": -0.013174302138935688,
+          "hit_at_5": 0.009881422924901186
+        },
+        "source_only_ridge": {
+          "mse": 1.0130081970237381,
+          "cosine": 0.10778365903407029,
+          "hit_at_5": 0.7351778656126482
+        },
+        "action_conditioned_ridge": {
+          "mse": 0.9866023019145025,
+          "cosine": 0.11721881697432644,
+          "hit_at_5": 0.8003952569169961
+        }
+      }
+    },
+    {
+      "seed": 46,
+      "random_split": {
+        "global_mean": {
+          "mse": 0.4903841663480358,
+          "cosine": 0.5202891484364311,
+          "hit_at_5": 0.012224938875305624
+        },
+        "identity": {
+          "mse": 0.5953925810105605,
+          "cosine": 0.33448389644534254,
+          "hit_at_5": 0.8312958435207825
+        },
+        "action_mean": {
+          "mse": 0.07754199403792553,
+          "cosine": 0.9405829317233633,
+          "hit_at_5": 0.0488997555012225
+        },
+        "source_only_ridge": {
+          "mse": 0.4471783697210461,
+          "cosine": 0.5785109845789995,
+          "hit_at_5": 0.4474327628361858
+        },
+        "action_conditioned_ridge": {
+          "mse": 0.014889035859419848,
+          "cosine": 0.9888701290212787,
+          "hit_at_5": 1.0
+        }
+      },
+      "held_out_action_split": {
+        "global_mean": {
+          "mse": 0.6870789654925568,
+          "cosine": 0.16819940918104212,
+          "hit_at_5": 0.009523809523809525
+        },
+        "identity": {
+          "mse": 0.5031787693272086,
+          "cosine": 0.3671840816678855,
+          "hit_at_5": 1.0
+        },
+        "action_mean": {
+          "mse": 0.6870789654925568,
+          "cosine": 0.16819940918104212,
+          "hit_at_5": 0.009523809523809525
+        },
+        "source_only_ridge": {
+          "mse": 0.6388601143512801,
+          "cosine": 0.2901661050985284,
+          "hit_at_5": 0.8761904761904762
+        },
+        "action_conditioned_ridge": {
+          "mse": 0.6261766714454121,
+          "cosine": 0.29571012884769765,
+          "hit_at_5": 0.8819047619047619
+        }
+      }
+    }
+  ],
+  "interpretation": [
+    "Synthetic data contain a persistent state component and an action-specific transition component.",
+    "A state-only predictor can recover the persistent component but must average over unseen action branches.",
+    "An action-conditioned predictor should improve when the same action semantics are present at train and test.",
+    "Held-out actions expose an encoder/action-space coverage problem: one-hot action conditioning cannot invent an unseen action effect.",
+    "This is a controlled identifiability smoke test, not evidence that a large JEPA model generalizes."
+  ]
+}

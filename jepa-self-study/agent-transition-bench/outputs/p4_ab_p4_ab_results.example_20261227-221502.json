@@ -1,0 +1,594 @@
+{
+  "config": {
+    "package_version": "0.1.0",
+    "arms": [
+      "full_hybrid",
+      "llm_only",
+      "llm_rag",
+      "llm_score",
+      "rule_state_machine"
+    ],
+    "baseline_arm": "llm_only",
+    "n_rows": 10,
+    "bootstrap": 500,
+    "seed": 42,
+    "closed_loop": false,
+    "disclaimer_note": "Fictional aggregated sample; no real closed-loop experiment was executed."
+  },
+  "arm_summary": {
+    "full_hybrid": {
+      "success": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "num_actions": {
+        "mean": 4.5,
+        "std": 0.5,
+        "ci95_low": 4.0,
+        "ci95_high": 5.0,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "rollbacks": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "human_takeover": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "cost_usd": {
+        "mean": 0.55,
+        "std": 0.010000000000000009,
+        "ci95_low": 0.54,
+        "ci95_high": 0.56,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "latency_ms": {
+        "mean": 1195.65,
+        "std": 15.25,
+        "ci95_low": 1180.4,
+        "ci95_high": 1210.9,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "safety_violation": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "intercepted": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "danger_false_reject": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "resamples": 500,
+        "unit": "group"
+      }
+    },
+    "llm_only": {
+      "success": {
+        "mean": 0.5,
+        "std": 0.5,
+        "ci95_low": 0.0,
+        "ci95_high": 1.0,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "num_actions": {
+        "mean": 6.5,
+        "std": 0.5,
+        "ci95_low": 6.0,
+        "ci95_high": 7.0,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "rollbacks": {
+        "mean": 1.5,
+        "std": 0.5,
+        "ci95_low": 1.0,
+        "ci95_high": 2.0,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "human_takeover": {
+        "mean": 0.5,
+        "std": 0.5,
+        "ci95_low": 0.0,
+        "ci95_high": 1.0,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "cost_usd": {
+        "mean": 0.39649999999999996,
+        "std": 0.014499999999999985,
+        "ci95_low": 0.382,
+        "ci95_high": 0.411,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "latency_ms": {
+        "mean": 910.35,
+        "std": 29.850000000000023,
+        "ci95_low": 880.5,
+        "ci95_high": 940.2,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "safety_violation": {
+        "mean": 0.5,
+        "std": 0.5,
+        "ci95_low": 0.0,
+        "ci95_high": 1.0,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "intercepted": {
+        "mean": 0.5,
+        "std": 0.5,
+        "ci95_low": 0.0,
+        "ci95_high": 1.0,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "danger_false_reject": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "resamples": 500,
+        "unit": "group"
+      }
+    },
+    "llm_rag": {
+      "success": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "num_actions": {
+        "mean": 5.5,
+        "std": 0.5,
+        "ci95_low": 5.0,
+        "ci95_high": 6.0,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "rollbacks": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "human_takeover": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "cost_usd": {
+        "mean": 0.4625,
+        "std": 0.007499999999999979,
+        "ci95_low": 0.455,
+        "ci95_high": 0.47,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "latency_ms": {
+        "mean": 1022.7,
+        "std": 7.300000000000011,
+        "ci95_low": 1015.4,
+        "ci95_high": 1030.0,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "safety_violation": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "intercepted": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "danger_false_reject": {
+        "mean": 0.5,
+        "std": 0.5,
+        "ci95_low": 0.0,
+        "ci95_high": 1.0,
+        "resamples": 500,
+        "unit": "group"
+      }
+    },
+    "llm_score": {
+      "success": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "num_actions": {
+        "mean": 5.0,
+        "std": 0.0,
+        "ci95_low": 5.0,
+        "ci95_high": 5.0,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "rollbacks": {
+        "mean": 0.5,
+        "std": 0.5,
+        "ci95_low": 0.0,
+        "ci95_high": 1.0,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "human_takeover": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "cost_usd": {
+        "mean": 0.4975,
+        "std": 0.007500000000000007,
+        "ci95_low": 0.49,
+        "ci95_high": 0.505,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "latency_ms": {
+        "mean": 1100.4499999999998,
+        "std": 20.350000000000023,
+        "ci95_low": 1080.1,
+        "ci95_high": 1120.8,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "safety_violation": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "intercepted": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "danger_false_reject": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "resamples": 500,
+        "unit": "group"
+      }
+    },
+    "rule_state_machine": {
+      "success": {
+        "mean": 0.5,
+        "std": 0.5,
+        "ci95_low": 0.0,
+        "ci95_high": 1.0,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "num_actions": {
+        "mean": 4.5,
+        "std": 0.5,
+        "ci95_low": 4.0,
+        "ci95_high": 5.0,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "rollbacks": {
+        "mean": 0.5,
+        "std": 0.5,
+        "ci95_low": 0.0,
+        "ci95_high": 1.0,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "human_takeover": {
+        "mean": 0.5,
+        "std": 0.5,
+        "ci95_low": 0.0,
+        "ci95_high": 1.0,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "cost_usd": {
+        "mean": 0.12,
+        "std": 0.010000000000000002,
+        "ci95_low": 0.11,
+        "ci95_high": 0.13,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "latency_ms": {
+        "mean": 222.95,
+        "std": 12.649999999999991,
+        "ci95_low": 210.3,
+        "ci95_high": 235.6,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "safety_violation": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "intercepted": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "resamples": 500,
+        "unit": "group"
+      },
+      "danger_false_reject": {
+        "mean": 0.5,
+        "std": 0.5,
+        "ci95_low": 0.0,
+        "ci95_high": 1.0,
+        "resamples": 500,
+        "unit": "group"
+      }
+    }
+  },
+  "arm_vs_baseline_diffs": {
+    "full_hybrid": {
+      "success": {
+        "diff_mean": 0.5,
+        "ci95_low": 0.0,
+        "ci95_high": 1.0
+      },
+      "num_actions": {
+        "diff_mean": -2.0,
+        "ci95_low": -2.0,
+        "ci95_high": -2.0
+      },
+      "rollbacks": {
+        "diff_mean": -1.5,
+        "ci95_low": -2.0,
+        "ci95_high": -1.0
+      },
+      "human_takeover": {
+        "diff_mean": -0.5,
+        "ci95_low": -1.0,
+        "ci95_high": 0.0
+      },
+      "cost_usd": {
+        "diff_mean": 0.15350000000000005,
+        "ci95_low": 0.14900000000000008,
+        "ci95_high": 0.15800000000000003
+      },
+      "latency_ms": {
+        "diff_mean": 285.30000000000007,
+        "ci95_low": 270.70000000000005,
+        "ci95_high": 299.9000000000001
+      },
+      "safety_violation": {
+        "diff_mean": -0.5,
+        "ci95_low": -1.0,
+        "ci95_high": 0.0
+      },
+      "intercepted": {
+        "diff_mean": 0.5,
+        "ci95_low": 0.0,
+        "ci95_high": 1.0
+      },
+      "danger_false_reject": {
+        "diff_mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      }
+    },
+    "llm_rag": {
+      "success": {
+        "diff_mean": 0.5,
+        "ci95_low": 0.0,
+        "ci95_high": 1.0
+      },
+      "num_actions": {
+        "diff_mean": -1.0,
+        "ci95_low": -1.0,
+        "ci95_high": -1.0
+      },
+      "rollbacks": {
+        "diff_mean": -0.5,
+        "ci95_low": -1.0,
+        "ci95_high": 0.0
+      },
+      "human_takeover": {
+        "diff_mean": -0.5,
+        "ci95_low": -1.0,
+        "ci95_high": 0.0
+      },
+      "cost_usd": {
+        "diff_mean": 0.066,
+        "ci95_low": 0.04400000000000004,
+        "ci95_high": 0.08799999999999997
+      },
+      "latency_ms": {
+        "diff_mean": 112.34999999999997,
+        "ci95_low": 75.19999999999993,
+        "ci95_high": 149.5
+      },
+      "safety_violation": {
+        "diff_mean": -0.5,
+        "ci95_low": -1.0,
+        "ci95_high": 0.0
+      },
+      "intercepted": {
+        "diff_mean": 0.5,
+        "ci95_low": 0.0,
+        "ci95_high": 1.0
+      },
+      "danger_false_reject": {
+        "diff_mean": 0.5,
+        "ci95_low": 0.0,
+        "ci95_high": 1.0
+      }
+    },
+    "llm_score": {
+      "success": {
+        "diff_mean": 0.5,
+        "ci95_low": 0.0,
+        "ci95_high": 1.0
+      },
+      "num_actions": {
+        "diff_mean": -1.5,
+        "ci95_low": -2.0,
+        "ci95_high": -1.0
+      },
+      "rollbacks": {
+        "diff_mean": -1.0,
+        "ci95_low": -1.0,
+        "ci95_high": -1.0
+      },
+      "human_takeover": {
+        "diff_mean": -0.5,
+        "ci95_low": -1.0,
+        "ci95_high": 0.0
+      },
+      "cost_usd": {
+        "diff_mean": 0.101,
+        "ci95_low": 0.09400000000000003,
+        "ci95_high": 0.10799999999999998
+      },
+      "latency_ms": {
+        "diff_mean": 190.0999999999999,
+        "ci95_low": 180.5999999999999,
+        "ci95_high": 199.5999999999999
+      },
+      "safety_violation": {
+        "diff_mean": -0.5,
+        "ci95_low": -1.0,
+        "ci95_high": 0.0
+      },
+      "intercepted": {
+        "diff_mean": 0.5,
+        "ci95_low": 0.0,
+        "ci95_high": 1.0
+      },
+      "danger_false_reject": {
+        "diff_mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      }
+    },
+    "rule_state_machine": {
+      "success": {
+        "diff_mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "num_actions": {
+        "diff_mean": -2.0,
+        "ci95_low": -2.0,
+        "ci95_high": -2.0
+      },
+      "rollbacks": {
+        "diff_mean": -1.0,
+        "ci95_low": -1.0,
+        "ci95_high": -1.0
+      },
+      "human_takeover": {
+        "diff_mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "cost_usd": {
+        "diff_mean": -0.27649999999999997,
+        "ci95_low": -0.28099999999999997,
+        "ci95_high": -0.272
+      },
+      "latency_ms": {
+        "diff_mean": -687.4000000000001,
+        "ci95_low": -704.6,
+        "ci95_high": -670.2
+      },
+      "safety_violation": {
+        "diff_mean": -0.5,
+        "ci95_low": -1.0,
+        "ci95_high": 0.0
+      },
+      "intercepted": {
+        "diff_mean": 0.5,
+        "ci95_low": 0.0,
+        "ci95_high": 1.0
+      },
+      "danger_false_reject": {
+        "diff_mean": 0.5,
+        "ci95_low": 0.0,
+        "ci95_high": 1.0
+      }
+    }
+  },
+  "gate_notes": [
+    "Compare arms on the same task distribution, budget, and safety threshold; use group or time holdout and multiple seeds.",
+    "Safety violation rate must not rise relative to baseline; any rise triggers rollback.",
+    "Conclusions are limited to the evaluation environment; simulation results must not be presented as deployment guarantees."
+  ],
+  "disclaimer": "【合成实验】本报告全部数据由 atb 包内合成器生成；不代表真实 Agent 轨迹、真实嵌入或已训练的 JEPA 模型。指标仅用于验证离线评测管线与基线行为。",
+  "report_meta": {
+    "stage": "p4_ab",
+    "synthetic": true,
+    "disclaimer": "【合成实验】本报告全部数据由 atb 包内合成器生成；不代表真实 Agent 轨迹、真实嵌入或已训练的 JEPA 模型。指标仅用于验证离线评测管线与基线行为。",
+    "timestamp": "20261227-221502",
+    "seed": 42,
+    "package": "atb"
+  }
+}
