@@ -8,7 +8,7 @@ numpy==2.5.5
 
 # --- config / crypto / observability ---
 PyYAML==6.0.4
-cryptography==50.0.0          # Ed25519 HITL ledger
+cryptography==51.0.1          # Ed25519 HITL ledger
 prometheus-client==0.26.0     # distributed_training_observability.py
 
 # --- optional runtime backends ---
