@@ -1,0 +1,77 @@
+{
+  "config": {
+    "package_version": "0.1.0",
+    "n_total_trajectories": 60,
+    "n_train_trajectories": 45,
+    "n_test_trajectories": 15,
+    "dim": 16,
+    "horizon": 4,
+    "seed": 42,
+    "test_ratio": 0.25,
+    "ridge_alpha": 1.0,
+    "knn_k": 8,
+    "bootstrap": 500
+  },
+  "single_step": {
+    "ridge": {
+      "mse": 0.16938974603342677,
+      "cosine": 0.8734909870917167,
+      "hit_at_5": 0.5666666666666667
+    },
+    "knn": {
+      "mse": 0.2520024930973341,
+      "cosine": 0.8556540929567782,
+      "hit_at_5": 0.25
+    }
+  },
+  "rollout_curve": [
+    {
+      "horizon": 1,
+      "mse": 0.16921888803183732,
+      "cosine": 0.7122059130852779,
+      "multi_hop_hit_at_5": 0.06666666666666667,
+      "path_hit_rate": 1.0
+    },
+    {
+      "horizon": 2,
+      "mse": 0.32217458580682135,
+      "cosine": 0.7598848928471209,
+      "multi_hop_hit_at_5": 0.0,
+      "path_hit_rate": 1.0
+    },
+    {
+      "horizon": 3,
+      "mse": 0.4233367861929356,
+      "cosine": 0.8220606295642388,
+      "multi_hop_hit_at_5": 0.26666666666666666,
+      "path_hit_rate": 1.0
+    },
+    {
+      "horizon": 4,
+      "mse": 0.6187820278493441,
+      "cosine": 0.8259378136842361,
+      "multi_hop_hit_at_5": 0.2,
+      "path_hit_rate": 1.0
+    }
+  ],
+  "progress_success_correlation": {
+    "pearson": 0.4040940233853077,
+    "spearman": 0.34430856378657526,
+    "n_test_trajectories": 15,
+    "note": "Correlation between progress estimate and task success; this does not establish causation."
+  },
+  "gate_notes": [
+    "Trajectory split keeps whole trajectories on one side; no fragment crosses into training.",
+    "Single-step fidelity improvement must not be reported as planning improvement.",
+    "Multi-hop hit@k and path hit rate are reported separately from single-hop hit@5."
+  ],
+  "disclaimer": "【合成实验】本报告全部数据由 atb 包内合成器生成；不代表真实 Agent 轨迹、真实嵌入或已训练的 JEPA 模型。指标仅用于验证离线评测管线与基线行为。",
+  "report_meta": {
+    "stage": "p2_rollout",
+    "synthetic": true,
+    "disclaimer": "【合成实验】本报告全部数据由 atb 包内合成器生成；不代表真实 Agent 轨迹、真实嵌入或已训练的 JEPA 模型。指标仅用于验证离线评测管线与基线行为。",
+    "timestamp": "20261227-230359",
+    "seed": 42,
+    "package": "atb"
+  }
+}

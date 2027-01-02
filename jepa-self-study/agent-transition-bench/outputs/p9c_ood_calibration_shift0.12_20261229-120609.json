@@ -1,0 +1,522 @@
+{
+  "config": {
+    "package_version": "0.1.0",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "dim": 8,
+    "n_actions": 5,
+    "source_envs": 4,
+    "source_n": 150,
+    "source_eval_n": 100,
+    "source_var": 0.12,
+    "shift": 0.12,
+    "trajectories": 40,
+    "horizon": 20,
+    "eval_trajectories": 20,
+    "ridge_alpha": 1.0,
+    "noise": 0.05,
+    "mlp_hidden": 32,
+    "mlp_source_steps": 400,
+    "mlp_batch": 64,
+    "mlp_lr": 0.02,
+    "grad_clip": 5.0,
+    "experiment_kind": "synthetic_dynamics_shift_ood_calibration",
+    "closed_loop": false,
+    "elapsed_seconds": 1.6666
+  },
+  "aggregate": {
+    "models": {
+      "ridge": {
+        "auroc_pooled_reference": {
+          "mean": 0.54759875,
+          "std": 0.09432660028790922
+        },
+        "threshold": {
+          "pooled_source_eval": {
+            "mean": 0.05868603750160972,
+            "std": 0.008477869712490647
+          },
+          "leave_one_env_out": {
+            "mean": 0.06619345885846299,
+            "std": 0.010021529391265918
+          },
+          "loeo_over_pooled": {
+            "mean": 1.1288622927228915,
+            "std": 0.0543810942093947
+          }
+        },
+        "flag_rate": {
+          "pooled_source_eval": {
+            "source_eval": {
+              "mean": 0.05,
+              "std": 0.0
+            },
+            "target": {
+              "mean": 0.0035000000000000005,
+              "std": 0.002
+            }
+          },
+          "leave_one_env_out": {
+            "loeo_source": {
+              "mean": 0.05,
+              "std": 0.0
+            },
+            "source_eval": {
+              "mean": 0.04000000000000001,
+              "std": 0.004743416490252568
+            },
+            "target": {
+              "mean": 0.0024999999999999996,
+              "std": 0.0022360679774997894
+            }
+          }
+        },
+        "residual_mean": {
+          "pooled_source_eval": {
+            "mean": 0.02564193413957878,
+            "std": 0.004551374691221863
+          },
+          "loeo_source": {
+            "mean": 0.030669870168678743,
+            "std": 0.004106470106425197
+          },
+          "target": {
+            "mean": 0.023595981735384523,
+            "std": 0.0030452803554112512
+          }
+        }
+      },
+      "mlp": {
+        "auroc_pooled_reference": {
+          "mean": 0.7199793750000001,
+          "std": 0.06547003986199527
+        },
+        "threshold": {
+          "pooled_source_eval": {
+            "mean": 0.018263814275687646,
+            "std": 0.0007854822553488326
+          },
+          "leave_one_env_out": {
+            "mean": 0.028589211078804737,
+            "std": 0.0031750082434382804
+          },
+          "loeo_over_pooled": {
+            "mean": 1.5625738616655602,
+            "std": 0.12568768715506487
+          }
+        },
+        "flag_rate": {
+          "pooled_source_eval": {
+            "source_eval": {
+              "mean": 0.05,
+              "std": 0.0
+            },
+            "target": {
+              "mean": 0.24175000000000005,
+              "std": 0.11348898624976786
+            }
+          },
+          "leave_one_env_out": {
+            "loeo_source": {
+              "mean": 0.05,
+              "std": 0.0
+            },
+            "source_eval": {
+              "mean": 0.0055,
+              "std": 0.003674234614174767
+            },
+            "target": {
+              "mean": 0.04225,
+              "std": 0.045376205218153706
+            }
+          }
+        },
+        "residual_mean": {
+          "pooled_source_eval": {
+            "mean": 0.008647988650769167,
+            "std": 0.0004998772209008133
+          },
+          "loeo_source": {
+            "mean": 0.01318992665014356,
+            "std": 0.001235354523213943
+          },
+          "target": {
+            "mean": 0.013746290559101416,
+            "std": 0.002828648909800381
+          }
+        }
+      }
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 42,
+      "n_source_envs": 4,
+      "n_target_rows": 800,
+      "n_pooled_source_eval_rows": 400,
+      "n_loeo_calibration_rows": 400,
+      "models": {
+        "ridge": {
+          "auroc_pooled_reference": 0.7197125,
+          "auroc_loeo_reference": 0.7197125,
+          "threshold": {
+            "pooled_source_eval": 0.04348773629962641,
+            "leave_one_env_out": 0.05079999755844967,
+            "loeo_over_pooled": 1.1681453642112447
+          },
+          "flag_rate": {
+            "pooled_source_eval": {
+              "source_eval": 0.05,
+              "target": 0.005
+            },
+            "leave_one_env_out": {
+              "loeo_source": 0.05,
+              "source_eval": 0.04,
+              "target": 0.00375
+            }
+          },
+          "residual_mean": {
+            "pooled_source_eval": 0.017458801386806208,
+            "loeo_source": 0.02365504249856907,
+            "target": 0.02172484306935458,
+            "loeo_by_env": [
+              0.026519286115120916,
+              0.023514710196892784,
+              0.019947214736679646,
+              0.024638958945582923
+            ]
+          }
+        },
+        "mlp": {
+          "auroc_pooled_reference": 0.834159375,
+          "auroc_loeo_reference": 0.834159375,
+          "threshold": {
+            "pooled_source_eval": 0.019682017300115807,
+            "leave_one_env_out": 0.03389247406960546,
+            "loeo_over_pooled": 1.7220020464775243
+          },
+          "flag_rate": {
+            "pooled_source_eval": {
+              "source_eval": 0.05,
+              "target": 0.44
+            },
+            "leave_one_env_out": {
+              "loeo_source": 0.05,
+              "source_eval": 0.0,
+              "target": 0.04875
+            }
+          },
+          "residual_mean": {
+            "pooled_source_eval": 0.00942440416773456,
+            "loeo_source": 0.015447416042247648,
+            "target": 0.019080167146948306,
+            "loeo_by_env": [
+              0.019273417902618394,
+              0.013719132094296906,
+              0.011947087183160298,
+              0.016850026988914996
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "n_source_envs": 4,
+      "n_target_rows": 800,
+      "n_pooled_source_eval_rows": 400,
+      "n_loeo_calibration_rows": 400,
+      "models": {
+        "ridge": {
+          "auroc_pooled_reference": 0.557346875,
+          "auroc_loeo_reference": 0.557346875,
+          "threshold": {
+            "pooled_source_eval": 0.0638359955011235,
+            "leave_one_env_out": 0.0757363373673863,
+            "loeo_over_pooled": 1.1864205574432276
+          },
+          "flag_rate": {
+            "pooled_source_eval": {
+              "source_eval": 0.05,
+              "target": 0.00125
+            },
+            "leave_one_env_out": {
+              "loeo_source": 0.05,
+              "source_eval": 0.035,
+              "target": 0.0
+            }
+          },
+          "residual_mean": {
+            "pooled_source_eval": 0.031057296367349968,
+            "loeo_source": 0.036114666348016286,
+            "target": 0.028160050811337517,
+            "loeo_by_env": [
+              0.04175865353716469,
+              0.03218745105531747,
+              0.0359952734055559,
+              0.034517287394027076
+            ]
+          }
+        },
+        "mlp": {
+          "auroc_pooled_reference": 0.65184375,
+          "auroc_loeo_reference": 0.65184375,
+          "threshold": {
+            "pooled_source_eval": 0.0181027134168524,
+            "leave_one_env_out": 0.024200394152866615,
+            "loeo_over_pooled": 1.3368379422245997
+          },
+          "flag_rate": {
+            "pooled_source_eval": {
+              "source_eval": 0.05,
+              "target": 0.235
+            },
+            "leave_one_env_out": {
+              "loeo_source": 0.05,
+              "source_eval": 0.01,
+              "target": 0.1275
+            }
+          },
+          "residual_mean": {
+            "pooled_source_eval": 0.008191980923225307,
+            "loeo_source": 0.012183445556675322,
+            "target": 0.01255716485397563,
+            "loeo_by_env": [
+              0.011731317101360604,
+              0.012911366161570776,
+              0.009904619699255414,
+              0.014186479264514482
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seed": 44,
+      "n_source_envs": 4,
+      "n_target_rows": 800,
+      "n_pooled_source_eval_rows": 400,
+      "n_loeo_calibration_rows": 400,
+      "models": {
+        "ridge": {
+          "auroc_pooled_reference": 0.460934375,
+          "auroc_loeo_reference": 0.460934375,
+          "threshold": {
+            "pooled_source_eval": 0.06121374971852335,
+            "leave_one_env_out": 0.06335702237466662,
+            "loeo_over_pooled": 1.035012928729225
+          },
+          "flag_rate": {
+            "pooled_source_eval": {
+              "source_eval": 0.05,
+              "target": 0.00625
+            },
+            "leave_one_env_out": {
+              "loeo_source": 0.05,
+              "source_eval": 0.0475,
+              "target": 0.00625
+            }
+          },
+          "residual_mean": {
+            "pooled_source_eval": 0.025614567933691764,
+            "loeo_source": 0.03116223979367283,
+            "target": 0.020635444900661618,
+            "loeo_by_env": [
+              0.03605931561777376,
+              0.02975779580780607,
+              0.02820745661481918,
+              0.030624391134292325
+            ]
+          }
+        },
+        "mlp": {
+          "auroc_pooled_reference": 0.68845,
+          "auroc_loeo_reference": 0.68845,
+          "threshold": {
+            "pooled_source_eval": 0.018432988020715513,
+            "leave_one_env_out": 0.029576992909381507,
+            "loeo_over_pooled": 1.604568552648222
+          },
+          "flag_rate": {
+            "pooled_source_eval": {
+              "source_eval": 0.05,
+              "target": 0.26
+            },
+            "leave_one_env_out": {
+              "loeo_source": 0.05,
+              "source_eval": 0.0025,
+              "target": 0.0225
+            }
+          },
+          "residual_mean": {
+            "pooled_source_eval": 0.009030494908788319,
+            "loeo_source": 0.013583172314313914,
+            "target": 0.0135163477991426,
+            "loeo_by_env": [
+              0.016473408920285055,
+              0.013818004372921988,
+              0.012458570068139843,
+              0.01158270589590876
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seed": 45,
+      "n_source_envs": 4,
+      "n_target_rows": 800,
+      "n_pooled_source_eval_rows": 400,
+      "n_loeo_calibration_rows": 400,
+      "models": {
+        "ridge": {
+          "auroc_pooled_reference": 0.463071875,
+          "auroc_loeo_reference": 0.463071875,
+          "threshold": {
+            "pooled_source_eval": 0.05665016143333305,
+            "leave_one_env_out": 0.06252595882791742,
+            "loeo_over_pooled": 1.1037207528790385
+          },
+          "flag_rate": {
+            "pooled_source_eval": {
+              "source_eval": 0.05,
+              "target": 0.00375
+            },
+            "leave_one_env_out": {
+              "loeo_source": 0.05,
+              "source_eval": 0.035,
+              "target": 0.00125
+            }
+          },
+          "residual_mean": {
+            "pooled_source_eval": 0.025739867054098555,
+            "loeo_source": 0.029685749099228075,
+            "target": 0.02115721902747867,
+            "loeo_by_env": [
+              0.036127745789555965,
+              0.027586495522203353,
+              0.02962700715274331,
+              0.025401747932409662
+            ]
+          }
+        },
+        "mlp": {
+          "auroc_pooled_reference": 0.676303125,
+          "auroc_loeo_reference": 0.676303125,
+          "threshold": {
+            "pooled_source_eval": 0.01751979493836901,
+            "leave_one_env_out": 0.027297416971260497,
+            "loeo_over_pooled": 1.5580899814916285
+          },
+          "flag_rate": {
+            "pooled_source_eval": {
+              "source_eval": 0.05,
+              "target": 0.1
+            },
+            "leave_one_env_out": {
+              "loeo_source": 0.05,
+              "source_eval": 0.0075,
+              "target": 0.005
+            }
+          },
+          "residual_mean": {
+            "pooled_source_eval": 0.008146087350247227,
+            "loeo_source": 0.012281736483627731,
+            "target": 0.010687460402668486,
+            "loeo_by_env": [
+              0.015806090214712396,
+              0.010687289384487047,
+              0.011681810543394915,
+              0.010951755791916581
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seed": 46,
+      "n_source_envs": 4,
+      "n_target_rows": 800,
+      "n_pooled_source_eval_rows": 400,
+      "n_loeo_calibration_rows": 400,
+      "models": {
+        "ridge": {
+          "auroc_pooled_reference": 0.536928125,
+          "auroc_loeo_reference": 0.536928125,
+          "threshold": {
+            "pooled_source_eval": 0.0682425445554423,
+            "leave_one_env_out": 0.078547978163895,
+            "loeo_over_pooled": 1.151011860351723
+          },
+          "flag_rate": {
+            "pooled_source_eval": {
+              "source_eval": 0.05,
+              "target": 0.00125
+            },
+            "leave_one_env_out": {
+              "loeo_source": 0.05,
+              "source_eval": 0.0425,
+              "target": 0.00125
+            }
+          },
+          "residual_mean": {
+            "pooled_source_eval": 0.0283391379559474,
+            "loeo_source": 0.03273165310390744,
+            "target": 0.02630235086809023,
+            "loeo_by_env": [
+              0.029923173238945076,
+              0.03989790364096404,
+              0.028905503612587986,
+              0.03220003192313266
+            ]
+          }
+        },
+        "mlp": {
+          "auroc_pooled_reference": 0.749140625,
+          "auroc_loeo_reference": 0.749140625,
+          "threshold": {
+            "pooled_source_eval": 0.017581557702385498,
+            "leave_one_env_out": 0.02797877729090961,
+            "loeo_over_pooled": 1.5913707854858274
+          },
+          "flag_rate": {
+            "pooled_source_eval": {
+              "source_eval": 0.05,
+              "target": 0.17375
+            },
+            "leave_one_env_out": {
+              "loeo_source": 0.05,
+              "source_eval": 0.0075,
+              "target": 0.0075
+            }
+          },
+          "residual_mean": {
+            "pooled_source_eval": 0.00844697590385042,
+            "loeo_source": 0.012453862853853184,
+            "target": 0.012890312592772048,
+            "loeo_by_env": [
+              0.010055074581971954,
+              0.015580626410861019,
+              0.011569447512116133,
+              0.012610302910463627
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "disclaimer": "【合成玩具实验】本报告由 atb 包内合成动力学、NumPy 线性 Ridge 与手写小 MLP 生成；不代表真实 Agent 轨迹、真实嵌入或已训练的 JEPA 世界模型，也不代表任何真实环境中的测试时适应。指标仅用于验证离线评测管线、有监督/在线适应对照与统计口径。",
+  "report_meta": {
+    "stage": "p9c_ood_calibration",
+    "synthetic": true,
+    "disclaimer": "【合成实验】本报告全部数据由 atb 包内合成器生成；不代表真实 Agent 轨迹、真实嵌入或已训练的 JEPA 模型。指标仅用于验证离线评测管线与基线行为。",
+    "timestamp": "20261229-120609",
+    "seed": 42,
+    "package": "atb"
+  }
+}

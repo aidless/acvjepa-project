@@ -22,8 +22,29 @@
 
 - **核心裁决科学**（服务「路线之争可证伪裁决」）：`PROJECT_PLAN.md`、`HYPOTHESES.md`、`BLUEPRINT.md`、`M3_MPC_EVALUATION_DESIGN.md`、`DATA_MANIFEST.md`、`实验记录与负结果报告_2026-08-17.md`、`M2_M3_REAL_RUNBOOK.md`、`现状评审_2026-08-17.md`、`H-M1_主动外联包_2026-08-17.md`、`最小真实数据集方案_2026-08-17.md`、`WAM生态学习报告_2026-08-15.md`、`C9_*.md`、`jepa_agent_project_findings.md`、`m3_mpc_eval.py` / `scripts/` 评测链、`experiments/`。
 - **继承工程基建**（阶段二工程实现，服务「可运行 AC-VJEPA 体系」）：DDP / 混沌工程 / 弹性恢复 / 监控 / HITL 账本 / K8s / GitOps 仲裁等约 70 篇运维手册与对应模块（`ac_vjepa_core.py`、`heterogeneous_microbatch_*`、`checkpoint_cache_*`、`monitoring/`、`k8s/` 等）。
+- **JEPA 自学与 atb（2026-12-29 接入）**：`jepa-self-study/` —— JEPA 完整自学指南、深度研究二～五（含 TTT/OOD、表征学习版 TTT 的 P10–P10g 诊断）、`agent-transition-bench`（NumPy 离线评测包，154 tests OK，证据台账 95/95）与 owner 状态/交接摘要；全部为合成玩具协议，详见其 README。
 
 > 现状评审（2026-08-17）：工程基建完成度极高，但核心裁决目标仍卡在真实数据——详见 `现状评审_2026-08-17.md`。
+
+## 本项目证明什么 / 不证明什么
+
+**已证明（可复现的本地证据）**：
+
+- **工程链路是通的**：`verify_all.ps1` 给出 59/59 全绿（Windows 11 + Python 3.12.7 + torch 2.5.1+cu121 沙箱，含 5 组单元测试、22 项独立冒烟、6 项配置校验、Gloo 双进程语义回归 4/4、容器与契约 3/3）。本机（Linux + CPU）复核：`python -m unittest discover -s . -p "test_*.py"` → **15 tests OK**，`ac_vjepa_core.py` 冒烟通过（training_loss 1.454，fallback_mode=llm_supervision 按设计回退）。
+- **三条预注册假设已被裁决（且都为 refuted）**，每条都修正了一条技术判断：
+  - H-T2 投影头容量：**refuted（方向反转）**——32–64 头非瓶颈、加宽反而变差（w32=-3.505 / w64=-3.300 / w128=-2.719 / w256=-1.732，比率 4.80）；
+  - H-T4 EMA 无收益：**refuted**——同步目标（硬拷贝）训练崩溃，EMA 是**必要**配置（|Δ|=1715%）；
+  - H-D1 失败轨迹价值：**refuted（合成链路级，地板效应）**——全成功 0.05 vs 失败注入 0.05，p=1.0。
+  - 详见 `实验记录与负结果报告_2026-08-17.md`；负结果被如实记录并明确标注局限。
+- **控制权分层与运行时边界**：AC-VJEPA 不生成电机电流/关节力矩，只在受限动作块上预测短期潜在后果并影响候选排序；LLM 不在运动控制关键路径内（见 `Action-conditioned V-JEPA 双臂部署：运行时边界.md`）。
+
+**不证明（明确未达成 / 超出范围）**：
+
+- **任何路线判定（H1/H0、X/Y/Z）**：核心裁决目标仍卡在**真实数据**——`现状评审` 明确「工程基建完成度极高，但核心裁决目标仍卡在真实数据」；所有已执行实验均为**合成/链路级证据**，明确标注「不进入任何路线判定」。
+- **任何真实世界模型性能**：合成数据（纯随机张量/结构化合成帧）、ImageReach/2D 环境、演示级训练规模（20 epochs）、粗放评分函数——三者共同限制，**不能**解释为对假设的一般性否定。
+- **任何真实机器人控制**：仓库是离线研究与参考实现，不含真实网络扰动、机器人控制、云端操作命令（执行器属受控基础设施职责）。
+- **任何生产部署**：无真实集群/多卡 NCCL 长时间运行记录；DDP 回归为 Gloo 双进程语义级（非 NCCL 硬件/网络行为）。
+- **任何「LLM 是死胡同」的绝对化结论**：阶段一评估结论是「LeCun 问题诊断成立，但绝对化结论超出证据」——更可能是 LLM × JEPA 混合智能体。
 
 ## 快速上手
 
@@ -196,3 +217,24 @@ GitHub's license detector reports this repository as `NOASSERTION` because it re
 a single SPDX id per repository and this one carries two. The split is deliberate:
 the code stays permissively licensed so it can be reused, and the research material
 stays attributable so a citation is required.
+
+## 验收题库与复算
+
+`eval/cases.jsonl` 是 20 条可执行验收题，覆盖本仓七个模块/数据面的关键口径（动态梯度累积计划与 DDP 损失缩放、
+checkpoint 内容寻址与契约校验、分片并行加载计划、缓存装载削峰（single-flight / negative cache / AIMD 预算）、
+shadow-canary 延迟分位、恢复-发布仲裁的 epoch 状态与 generation fencing、DR 权重归一、
+重试退避、以及 `experiments/` 落盘结果的解析）。大部分题目的期望值不是抄文档，而是**调用模块现算**或
+**真读本仓数据文件**：
+
+```bash
+python3 eval/run_cases.py            # 20/20 cases passed
+python3 eval/run_cases.py --save     # 顺带把结果写进 eval/run-report.json
+python3 eval/run_cases.py --selftest # 篡改一条期望值，必须变红（证明这套题会失败）
+```
+
+**数字如何复算**：`eval/run-report.json` 里每条 case 都带 `id` / `axis` / `detail`，
+把 `detail` 与 `cases.jsonl` 的 `verify` 代码一起看，就能从源码复现该数字；
+`--save` 重跑一次即可重建整份报告，不需要手工抄数。
+
+**失败归因**：`run_cases.py` 不只报通过率，失败时按 `axis` 汇总（例如
+`checkpoint_cache/plan: 1 条 —— CC-03`），直接指出是哪个模块的哪个口径坏了。

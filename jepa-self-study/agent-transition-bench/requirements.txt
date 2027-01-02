@@ -1,0 +1,4 @@
+numpy>=1.26,<2.0
+# No torch, pandas, scipy, sklearn, or other third-party dependency.
+# Python standard library only: argparse, json, csv, unittest, pathlib,
+# dataclasses, typing, tempfile.

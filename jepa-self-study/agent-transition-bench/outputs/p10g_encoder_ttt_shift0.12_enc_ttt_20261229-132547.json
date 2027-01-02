@@ -1,0 +1,126 @@
+{
+  "config": {
+    "package_version": "0.1.0",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "dim": 8,
+    "n_actions": 5,
+    "source_envs": 4,
+    "source_n": 150,
+    "source_eval_n": 100,
+    "source_var": 0.12,
+    "shift": 0.12,
+    "trajectories": 40,
+    "horizon": 20,
+    "warmup": 20,
+    "eval_trajectories": 20,
+    "ridge_alpha": 1.0,
+    "noise": 0.05,
+    "bootstrap": 500,
+    "block_size": 25,
+    "rollout_horizon": 4,
+    "o_dim": 32,
+    "obs_noise": 0.1,
+    "z_dim": 8,
+    "rep_hidden": 32,
+    "rep_steps": 400,
+    "rep_batch": 64,
+    "rep_lr": 0.005,
+    "ema_tau": 0.99,
+    "rep_ttt_lr": 0.01,
+    "direct_hidden": 32,
+    "direct_steps": 400,
+    "direct_batch": 64,
+    "direct_lr": 0.02,
+    "direct_ttt_lr": 0.01,
+    "grad_clip": 5.0,
+    "decoder_alpha": 0.01,
+    "readout_loss": "latent",
+    "encoder_ttt": true,
+    "experiment_kind": "synthetic_dynamics_shift_encoder_ttt_diagnostic",
+    "closed_loop": false,
+    "semantics": "Single-factor extension of P10 predictor-TTT: the online encoder E is also updated prequentially on the target stream with the latent-MSE gradient through the predictor; the target encoder stays frozen. Stream, seeds, source training, decoder, learning rate and the direct observation MLP-TTT baseline are identical to P10.",
+    "elapsed_seconds": 3.0908
+  },
+  "metrics": {
+    "enc_obs_mse_tail": {
+      "mean": 0.11138527787116774,
+      "std": 0.02533916604974197
+    },
+    "enc_latent_mse_tail": {
+      "mean": 0.02832213279117816,
+      "std": 0.0023194755435140438
+    },
+    "predictor_obs_mse_tail": {
+      "mean": 0.09843602298471868,
+      "std": 0.02152005056418077
+    },
+    "readout_obs_mse_tail": {
+      "mean": 0.09648817931210482,
+      "std": 0.020749653913973907
+    },
+    "frozen_obs_mse_tail": {
+      "mean": 0.09380792100227675,
+      "std": 0.018119886209438114
+    },
+    "direct_obs_ttt_mse_tail": {
+      "mean": 0.03573561699457521,
+      "std": 0.002886157977284954
+    }
+  },
+  "paired": {
+    "enc_minus_direct": {
+      "diff": {
+        "mean": 0.07564966087659254,
+        "std": 0.02335237577189417
+      },
+      "n_seeds_ci95_high_below_zero": 0,
+      "n_seeds": 5
+    },
+    "enc_minus_predictor": {
+      "diff": {
+        "mean": 0.012949254886449055,
+        "std": 0.005523486353900766
+      },
+      "n_seeds_ci95_high_below_zero": 0,
+      "n_seeds": 5
+    },
+    "enc_minus_readout": {
+      "diff": {
+        "mean": 0.014897098559062924,
+        "std": 0.006265689542993337
+      },
+      "n_seeds_enc_lower": 0,
+      "n_seeds": 5
+    },
+    "enc_minus_frozen": {
+      "diff": {
+        "mean": 0.017577356868891,
+        "std": 0.00887429456623221
+      },
+      "n_seeds_enc_lower": 0,
+      "n_seeds": 5
+    }
+  },
+  "interpretation": [
+    "enc_obs_mse_tail is the primary metric; lower is better.",
+    "enc_minus_direct and enc_minus_predictor use per-seed trajectory-group bootstrap CI; the readout/frozen rows report seed-level mean/std and lower-seed counts only.",
+    "If enc is lower than direct on all seeds (CI<0), adapting the online encoder closes the observed gap.",
+    "If enc improves over predictor-TTT but still loses to direct, encoder adaptation helps but is insufficient; if not, this online encoder adaptation is not the answer in this toy.",
+    "Synthetic toy only: 600 source rows, small NumPy encoder; no real JEPA/data, no closed loop."
+  ],
+  "disclaimer": "【合成玩具实验】本报告由 atb 包内合成动力学、随机观测投影、NumPy 手写小 encoder/predictor 与 Ridge 解码器生成；不代表真实 Agent 轨迹、真实嵌入或已训练的 JEPA 世界模型，也不代表任何真实环境中的测试时适应。指标仅用于验证离线评测管线、对照设计与统计口径。",
+  "report_meta": {
+    "stage": "p10g_encoder_ttt",
+    "synthetic": true,
+    "disclaimer": "【合成实验】本报告全部数据由 atb 包内合成器生成；不代表真实 Agent 轨迹、真实嵌入或已训练的 JEPA 模型。指标仅用于验证离线评测管线与基线行为。",
+    "timestamp": "20261229-132547",
+    "seed": 42,
+    "package": "atb"
+  }
+}

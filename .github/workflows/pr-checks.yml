@@ -1,20 +1,46 @@
 name: PR Checks
+# ci-hardening v2 —— 由 scripts/ci_hardening.py 生成，改动请改模板
 on:
   pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
 permissions:
   contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   checks:
+    timeout-minutes: 30
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: "3.11"
-      - name: Syntax check (compileall)
-        run: python -m compileall -q . || true
-      - name: Tests if present
+
+      # 语法错就是红。旧模板在这一步把失败吞掉（shell 或运算真值），等于语法检查从不生效。
+      - name: Syntax check (compileall, blocking)
+        run: python -m compileall -q .
+
+      # The nested benchmark pins NumPy < 2 while training uses NumPy 2.
+      # Keep discovery across the entire checkout and isolate the test environment.
+      - name: Install the offline test dependencies
         run: |
-          if [ -f requirements.txt ]; then pip install -q -r requirements.txt || true; fi
-          if command -v pytest >/dev/null 2>&1; then pytest -q; else echo "no pytest"; fi
+          python -m venv "$RUNNER_TEMP/atb-tests"
+          "$RUNNER_TEMP/atb-tests/bin/python" -m pip install pytest prometheus-client==0.26.0 -r jepa-self-study/agent-transition-bench/requirements.txt
+          # Root integration modules import torch during collection. No CUDA runner is needed.
+          "$RUNNER_TEMP/atb-tests/bin/python" -m pip install "torch==2.5.1+cpu" --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Test the root and nested projects (empty collection fails)
+        env:
+          PYTHONPATH: ${{ github.workspace }}:${{ github.workspace }}/src:${{ github.workspace }}/jepa-self-study/agent-transition-bench
+        run: '"$RUNNER_TEMP/atb-tests/bin/python" -m pytest -q --maxfail=1'
