@@ -4,7 +4,7 @@
 
 # --- core deep learning ---
 # Keep the measured CUDA 12.1 setup on Windows. Linux CI uses the CPU wheel.
-torch==2.16.0; sys_platform != "linux"
+torch==2.5.1+cu121; sys_platform != "linux"
 torch==2.16.0; sys_platform == "linux"
 numpy==2.6.0
 
