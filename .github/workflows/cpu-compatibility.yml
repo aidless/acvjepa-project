@@ -1,0 +1,52 @@
+name: CPU compatibility
+on:
+  pull_request:
+    paths:
+      - 'requirements.txt'
+      - 'ac_vjepa_core.py'
+      - '.github/workflows/cpu-compatibility.yml'
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Install CPU dependencies
+        run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0
+          python -m pip install 'torch==2.15.0' numpy==2.5.5
+          python -m pip check
+      - name: Check the local API without downloading models
+        env:
+          HF_HUB_OFFLINE: '1'
+          HF_DATASETS_OFFLINE: '1'
+          OMP_NUM_THREADS: '1'
+        run: |
+          python - <<'PYTHON'
+          import torch
+          assert torch.version.cuda is None
+          import tempfile
+          from pathlib import Path
+          import torch.distributed as dist
+          from ac_vjepa_core import TinyFrameEncoder
+          torch.manual_seed(42)
+          with torch.inference_mode():
+              vectors = TinyFrameEncoder(3, 16)(torch.zeros(2, 3, 32, 32))
+              assert vectors.shape == (2, 16) and torch.isfinite(vectors).all()
+          with tempfile.TemporaryDirectory() as d:
+              dist.init_process_group("gloo", rank=0, world_size=1,
+                                      init_method=(Path(d) / "init").as_uri())
+              try:
+                  x = torch.tensor([3., 4.])
+                  dist.all_reduce(x)
+                  assert x.tolist() == [3., 4.]
+              finally:
+                  dist.destroy_process_group()
+          PYTHON
